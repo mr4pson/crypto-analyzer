@@ -205,6 +205,47 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('paper_fills').execute();
     },
   },
+  '009_paper_risk': {
+    async up(db: Kysely<unknown>) {
+      await db.schema.createTable('paper_risk_books').ifNotExists()
+        .addColumn('quote', 'varchar(32)', (c) => c.primaryKey())
+        .execute();
+      await db.schema.createTable('paper_rejections').ifNotExists()
+        .addColumn('candle_event_id', 'bigint', (c) => c.primaryKey())
+        .addColumn('signal_event_id', 'varchar(20)', (c) => c.notNull().unique())
+        .addColumn('symbol_id', 'integer', (c) => c.notNull())
+        .addColumn('timeframe', 'varchar(4)', (c) => c.notNull())
+        .addColumn('open_time', 'bigint', (c) => c.notNull())
+        .addColumn('action', 'varchar(12)', (c) => c.notNull())
+        .addColumn('reason', 'varchar(32)', (c) => c.notNull())
+        .addForeignKeyConstraint('fk_paper_rejection_symbol', ['symbol_id'], 'symbols', ['id'])
+        .addIndex('ix_paper_rejections_time', ['open_time', 'candle_event_id'])
+        .execute();
+
+      const fills = (await db.introspection.getTables()).find((table) => table.name === 'paper_fills');
+      if (fills?.columns.some((column) => column.name === 'stop_price')) return;
+      await sql`
+        ALTER TABLE paper_fills
+          MODIFY COLUMN signal_event_id VARCHAR(20) NULL,
+          ADD COLUMN stop_price DECIMAL(38,12) NULL,
+          ADD COLUMN execution_reason VARCHAR(10) NOT NULL DEFAULT 'signal',
+          DROP PRIMARY KEY,
+          ADD PRIMARY KEY (candle_event_id, side)
+      `.execute(db);
+    },
+    async down(db: Kysely<unknown>) {
+      await sql`
+        ALTER TABLE paper_fills
+          MODIFY COLUMN signal_event_id VARCHAR(20) NOT NULL,
+          DROP COLUMN stop_price,
+          DROP COLUMN execution_reason,
+          DROP PRIMARY KEY,
+          ADD PRIMARY KEY (candle_event_id)
+      `.execute(db);
+      await db.schema.dropTable('paper_rejections').execute();
+      await db.schema.dropTable('paper_risk_books').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {

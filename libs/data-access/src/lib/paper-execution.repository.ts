@@ -1,14 +1,17 @@
-import { timeframeToMs, type CandleClosedEvent, type SignalAction } from '@crypto-analyzer/core';
+import { timeframeToMs, type Candle, type CandleClosedEvent, type SignalAction } from '@crypto-analyzer/core';
+import { sql, type Selectable } from 'kysely';
 import type { Db } from './database';
-import type { PaperFillsTable } from './schema';
+import type { PaperFillsTable, PaperRejectionReason } from './schema';
 
-type Fill = Pick<PaperFillsTable, 'side' | 'market_open' | 'price' | 'quantity' | 'fee' | 'realized_pnl'>;
-type LastFill = Pick<Fill, 'side' | 'price' | 'quantity' | 'fee'>;
-export type PaperFillSimulation = (
-  action: SignalAction,
-  marketOpen: number,
-  lastFill: LastFill | undefined,
-) => Fill | null;
+type Fill = Omit<Selectable<PaperFillsTable>, 'candle_event_id' | 'signal_event_id' | 'symbol_id' | 'timeframe' | 'filled_at'>;
+type OpenPosition = Pick<Fill, 'price' | 'quantity' | 'fee' | 'stop_price'>;
+type Exposure = { positions: number; cost: number };
+export type PaperFillSimulation = (input: {
+  action: SignalAction | null;
+  candle: Candle;
+  position: OpenPosition | undefined;
+  exposure: Exposure | null;
+}) => { fills: Fill[]; rejection?: PaperRejectionReason };
 
 export class PaperExecutionRepository {
   constructor(private readonly db: Db) {}
@@ -34,8 +37,7 @@ export class PaperExecutionRepository {
         .executeTakeFirstOrThrow();
       if (candle.paper_processed) return;
 
-      // Serialize changes to a market's simulated position across workers.
-      await transaction.selectFrom('symbols').select('id')
+      const { symbol } = await transaction.selectFrom('symbols').select('symbol')
         .where('id', '=', candle.symbol_id).forUpdate().executeTakeFirstOrThrow();
 
       const previous = await transaction
@@ -49,39 +51,70 @@ export class PaperExecutionRepository {
         .executeTakeFirst();
 
       const filledAt = Number(candle.open_time);
-      if (previous && Number(previous.open_time) === filledAt - timeframeToMs(candle.timeframe)) {
-        const signal = await transaction
-          .selectFrom('paper_signal_evaluations')
-          .select('action')
-          .where('event_id', '=', String(previous.id))
-          .executeTakeFirstOrThrow();
-        if (signal.action) {
-          const lastFill = await transaction
-            .selectFrom('paper_fills')
-            .select(['side', 'price', 'quantity', 'fee'])
-            .where('symbol_id', '=', candle.symbol_id)
-            .where('timeframe', '=', candle.timeframe)
-            .orderBy('filled_at', 'desc')
-            .limit(1)
-            .executeTakeFirst();
-          const { candle: snapshot } = JSON.parse(candle.payload) as CandleClosedEvent;
-          const fill = simulate(signal.action, snapshot.open, lastFill);
-          if (fill) {
-            await transaction.insertInto('paper_fills').values({
-              ...fill,
-              candle_event_id: eventId,
-              signal_event_id: String(previous.id),
-              symbol_id: candle.symbol_id,
-              timeframe: candle.timeframe,
-              filled_at: filledAt,
-            }).execute();
-          }
+      if (!previous || filledAt > Number(previous.open_time)) {
+        const signalId = previous && Number(previous.open_time) === filledAt - timeframeToMs(candle.timeframe)
+          ? String(previous.id)
+          : null;
+        const signal = signalId === null ? null : await transaction
+          .selectFrom('paper_signal_evaluations').select('action')
+          .where('event_id', '=', signalId).executeTakeFirstOrThrow();
+        const action = signal?.action ?? null;
+
+        const latest = await transaction.selectFrom('paper_fills')
+          .select(['side', 'price', 'quantity', 'fee', 'stop_price'])
+          .where('symbol_id', '=', candle.symbol_id)
+          .where('timeframe', '=', candle.timeframe)
+          .orderBy('filled_at', 'desc').orderBy('side', 'desc')
+          .limit(1).executeTakeFirst();
+        const position = latest?.side === 'buy' ? latest : undefined;
+        const quote = /^[^/:]+\/([A-Z0-9]{1,32})$/i.exec(symbol)?.[1].toUpperCase();
+        let exposure: Exposure | null = null;
+        if (quote && (position || action === 'open_long')) {
+          // The row lock covers both the exposure read and any opening or closing fill.
+          await transaction.insertInto('paper_risk_books').values({ quote })
+            .onDuplicateKeyUpdate({ quote }).execute();
+          if (!position) exposure = await this.readExposure(transaction, quote);
+        }
+
+        const { candle: snapshot } = JSON.parse(candle.payload) as CandleClosedEvent;
+        const { fills, rejection } = simulate({ action, candle: snapshot, position, exposure });
+        const market = { candle_event_id: eventId, symbol_id: candle.symbol_id, timeframe: candle.timeframe };
+        if (fills.length) {
+          await transaction.insertInto('paper_fills').values(fills.map((fill) => ({
+            ...fill,
+            ...market,
+            signal_event_id: fill.execution_reason === 'signal' ? signalId : null,
+            filled_at: filledAt,
+          }))).execute();
+        }
+        if (rejection && signalId && action) {
+          await transaction.insertInto('paper_rejections').values({
+            ...market, signal_event_id: signalId, open_time: filledAt, action, reason: rejection,
+          }).execute();
         }
       }
 
       await transaction.updateTable('candle_closed_outbox')
         .set({ paper_processed: 1 }).where('id', '=', eventId).execute();
     });
+  }
+
+  private async readExposure(db: Db, quote: string): Promise<Exposure> {
+    const result = await db.selectFrom('paper_fills as entry')
+      .innerJoin('symbols as s', 's.id', 'entry.symbol_id')
+      .select((eb) => [
+        eb.fn.countAll().as('positions'),
+        sql<string | null>`sum(${eb.ref('entry.price')} * ${eb.ref('entry.quantity')} + ${eb.ref('entry.fee')})`.as('cost'),
+      ])
+      .where('entry.side', '=', 'buy')
+      .where((eb) => eb(eb.fn<string>('upper', ['s.symbol']), 'like', `%/${quote}`))
+      .where(({ not, exists, selectFrom }) => not(exists(selectFrom('paper_fills as exit')
+        .select('exit.candle_event_id').where('exit.side', '=', 'sell')
+        .whereRef('exit.symbol_id', '=', 'entry.symbol_id')
+        .whereRef('exit.timeframe', '=', 'entry.timeframe')
+        .whereRef('exit.filled_at', '>=', 'entry.filled_at'))))
+      .executeTakeFirstOrThrow();
+    return { positions: Number(result.positions), cost: Number(result.cost ?? 0) };
   }
 
   async listFills(limit: number) {
@@ -92,10 +125,11 @@ export class PaperExecutionRepository {
         'f.candle_event_id as eventId', 'f.signal_event_id as signalEventId',
         's.exchange', 's.symbol', 'f.timeframe', 'f.filled_at as filledAt',
         'f.side', 'f.market_open as marketOpen', 'f.price', 'f.quantity', 'f.fee',
-        'f.realized_pnl as realizedPnl',
+        'f.realized_pnl as realizedPnl', 'f.stop_price as stopPrice', 'f.execution_reason as executionReason',
       ])
       .orderBy('f.filled_at', 'desc')
       .orderBy('f.candle_event_id', 'desc')
+      .orderBy('f.side', 'desc')
       .limit(limit)
       .execute();
     return rows.map((row) => ({
@@ -107,6 +141,19 @@ export class PaperExecutionRepository {
       quantity: Number(row.quantity),
       fee: Number(row.fee),
       realizedPnl: row.realizedPnl === null ? null : Number(row.realizedPnl),
+      stopPrice: row.stopPrice === null ? null : Number(row.stopPrice),
     }));
+  }
+
+  async listRejections(limit: number) {
+    const rows = await this.db.selectFrom('paper_rejections as r')
+      .innerJoin('symbols as s', 's.id', 'r.symbol_id')
+      .select([
+        'r.candle_event_id as eventId', 'r.signal_event_id as signalEventId',
+        's.exchange', 's.symbol', 'r.timeframe', 'r.open_time as openTime', 'r.action', 'r.reason',
+      ])
+      .orderBy('r.open_time', 'desc').orderBy('r.candle_event_id', 'desc')
+      .limit(limit).execute();
+    return rows.map((row) => ({ ...row, eventId: String(row.eventId), openTime: Number(row.openTime) }));
   }
 }

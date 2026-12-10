@@ -51,7 +51,7 @@ export interface PaperSignalEvaluationsTable {
 
 export interface PaperFillsTable {
   candle_event_id: number;
-  signal_event_id: string;
+  signal_event_id: string | null;
   symbol_id: number;
   timeframe: Timeframe;
   filled_at: number;
@@ -61,6 +61,29 @@ export interface PaperFillsTable {
   quantity: number | string;
   fee: number | string;
   realized_pnl: number | string | null;
+  stop_price: number | string | null;
+  execution_reason: Generated<'signal' | 'stop_loss'>;
+}
+
+export type PaperRejectionReason =
+  | 'invalid_market_price'
+  | 'unsupported_market'
+  | 'unsupported_action'
+  | 'position_already_open'
+  | 'no_open_position'
+  | 'position_stopped'
+  | 'position_limit'
+  | 'exposure_limit'
+  | 'position_too_small';
+
+export interface PaperRejectionsTable {
+  candle_event_id: number;
+  signal_event_id: string;
+  symbol_id: number;
+  timeframe: Timeframe;
+  open_time: number;
+  action: SignalAction;
+  reason: PaperRejectionReason;
 }
 
 export interface Database {
@@ -70,4 +93,6 @@ export interface Database {
   candle_closed_outbox: CandleClosedOutboxTable;
   paper_signal_evaluations: PaperSignalEvaluationsTable;
   paper_fills: PaperFillsTable;
+  paper_rejections: PaperRejectionsTable;
+  paper_risk_books: { quote: string };
 }

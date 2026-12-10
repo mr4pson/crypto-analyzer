@@ -1,29 +1,65 @@
+import type { PaperFillSimulation } from '@crypto-analyzer/data-access';
 import { simulatePaperFill } from './simulate-paper-fill';
 
-describe('simulatePaperFill', () => {
-  it('opens and closes the same quantity with adverse slippage and both fees', () => {
-    const buy = simulatePaperFill('open_long', 100, undefined);
-    if (!buy) throw new Error('Expected a buy');
-    expect(buy.side).toBe('buy');
-    expect(buy.price).toBeCloseTo(100.05);
-    const cost = Number(buy.price) * Number(buy.quantity) + Number(buy.fee);
-    expect(cost).toBeLessThanOrEqual(100);
-    expect(cost).toBeCloseTo(100, 9);
+type Input = Parameters<PaperFillSimulation>[0];
 
-    const sell = simulatePaperFill('close_long', 110, buy);
-    if (!sell) throw new Error('Expected a sell');
-    expect(sell.side).toBe('sell');
-    expect(sell.price).toBeCloseTo(109.945);
-    expect(sell.quantity).toBe(buy.quantity);
-    expect(sell.realized_pnl).toBeCloseTo(9.670494, 6);
+function candle(open: number, low = open) {
+  return { openTime: 60_000, open, high: open, low, close: open, volume: 1 };
+}
+
+const enter: Input = {
+  action: 'open_long', candle: candle(100), position: undefined, exposure: { positions: 0, cost: 0 },
+};
+
+describe('simulatePaperFill', () => {
+  it('sizes the trade so a stop at the trigger price costs at most 0.5% including both fees', () => {
+    const { fills: [buy, stop] } = simulatePaperFill({ ...enter, candle: candle(100, 97) });
+    expect(buy).toMatchObject({ side: 'buy', execution_reason: 'signal', stop_price: 98.049 });
+    expect(buy.price).toBeCloseTo(100.05);
+    expect(stop).toMatchObject({ side: 'sell', execution_reason: 'stop_loss', quantity: buy.quantity });
+    expect(stop.price).toBeCloseTo(98.049 * 0.9995);
+    expect(stop.realized_pnl).toBeGreaterThanOrEqual(-5);
+    expect(stop.realized_pnl).toBeCloseTo(-5, 9);
   });
 
-  it('keeps one long position and ignores invalid prices and short signals', () => {
-    const buy = simulatePaperFill('open_long', 100, undefined);
-    if (!buy) throw new Error('Expected a buy');
-    expect(simulatePaperFill('open_long', 101, buy)).toBeNull();
-    expect(simulatePaperFill('close_long', 101, undefined)).toBeNull();
-    expect(simulatePaperFill('open_short', 101, undefined)).toBeNull();
-    expect(simulatePaperFill('open_long', 0, undefined)).toBeNull();
+  it('caps entries by remaining exposure and records rejections at either limit', () => {
+    const { fills: [buy] } = simulatePaperFill({ ...enter, exposure: { positions: 2, cost: 550 } });
+    const cost = Number(buy.price) * Number(buy.quantity) + Number(buy.fee);
+    expect(cost).toBeLessThanOrEqual(50);
+    expect(cost).toBeCloseTo(50, 9);
+    expect(simulatePaperFill({ ...enter, exposure: { positions: 2, cost: 600 } }))
+      .toEqual({ fills: [], rejection: 'exposure_limit' });
+    expect(simulatePaperFill({ ...enter, exposure: { positions: 3, cost: 550 } }))
+      .toEqual({ fills: [], rejection: 'position_limit' });
+  });
+
+  it('uses the open on a gap through the stop even if an EMA exit is due', () => {
+    const position = { price: '100.05', quantity: '1', fee: '0.10005', stop_price: '98.049' };
+    const result = simulatePaperFill({ ...enter, position, action: 'close_long', candle: candle(96) });
+    expect(result.rejection).toBe('position_stopped');
+    expect(result.fills).toHaveLength(1);
+    expect(result.fills[0]).toMatchObject({ side: 'sell', execution_reason: 'stop_loss' });
+    expect(result.fills[0].price).toBeCloseTo(96 * 0.9995);
+  });
+
+  it('checks the persisted stop on a later candle even when there is no signal', () => {
+    const { fills: [position] } = simulatePaperFill(enter);
+    const result = simulatePaperFill({ ...enter, position, action: null, candle: candle(101, 98) });
+    expect(result.fills[0]).toMatchObject({ side: 'sell', execution_reason: 'stop_loss' });
+    expect(result.fills[0].price).toBeCloseTo(Number(position.stop_price) * 0.9995);
+  });
+
+  it('exits at the open for a close signal above the stop and handles legacy positions', () => {
+    const position = { price: 100, quantity: 1, fee: 0.1, stop_price: null };
+    const result = simulatePaperFill({ ...enter, position, action: 'close_long', candle: candle(110, 90) });
+    expect(result.fills[0]).toMatchObject({ side: 'sell', execution_reason: 'signal', stop_price: 98 });
+    expect(result.fills[0].price).toBeCloseTo(109.945);
+    expect(result.fills[0].realized_pnl).toBeCloseTo(9.735055);
+  });
+
+  it('keeps one long per market and rejects an exit without a position', () => {
+    const { fills: [position] } = simulatePaperFill(enter);
+    expect(simulatePaperFill({ ...enter, position })).toEqual({ fills: [], rejection: 'position_already_open' });
+    expect(simulatePaperFill({ ...enter, action: 'close_long' })).toEqual({ fills: [], rejection: 'no_open_position' });
   });
 });

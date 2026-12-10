@@ -28,4 +28,9 @@ export class PaperSignalsController {
   async fills(@Query() query: unknown) {
     return { fills: await this.execution.listFills(parseLimit(query)) };
   }
+
+  @Get('rejections')
+  async rejections(@Query() query: unknown) {
+    return { rejections: await this.execution.listRejections(parseLimit(query)) };
+  }
 }

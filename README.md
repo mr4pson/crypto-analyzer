@@ -76,12 +76,22 @@ To also simulate fills, set `PAPER_EXECUTION_ENABLED=true` and restart the worke
 The worker processes retained outbox candles and then follows new ones. Each
 signal is eligible only on the immediately following candle of the same market
 and timeframe. The worker uses that candle's open once the candle has closed.
-The model keeps one virtual long per market and timeframe. Each entry budgets
-100 units of quote currency, including a 0.1% taker fee. It applies 0.05% adverse
-slippage and charges the same fee on exits. A gap expires the preceding signal.
+The model keeps one virtual long per market and timeframe. For each quote
+currency, the risk calculation starts from a fixed virtual capital of 1,000.
+An entry targets at most 0.5% loss at a stop 2% below the fill price, including
+the 0.1% taker fee and 0.05% adverse slippage on each side. Entry costs across
+open positions are capped at 60% of that capital, with at most three open
+positions per quote currency across exchanges and timeframes.
+
+A missing candle expires an EMA signal. A stop remains active on the next
+available candle. An open below the stop uses the candle's open and can exceed
+the modeled loss. Otherwise a low that touches the stop uses the stop price
+before slippage, including on the entry candle. Fills use the candle's opening
+timestamp and are recorded after it closes. New entries use `BASE/QUOTE` pairs.
 
 ```powershell
 Invoke-RestMethod 'http://localhost:3000/api/paper/fills?limit=20'
+Invoke-RestMethod 'http://localhost:3000/api/paper/rejections?limit=20'
 ```
 
 ## Run a backtest
