@@ -83,6 +83,12 @@ the 0.1% taker fee and 0.05% adverse slippage on each side. Entry costs across
 open positions are capped at 60% of that capital, with at most three open
 positions per quote currency across exchanges and timeframes.
 
+When a quote currency's net realized PnL for the UTC day reaches −20 (2% of
+the reference capital), the worker rejects new entries with `daily_loss_limit`
+until the next UTC day. Later profits do not reopen entries on the same day.
+EMA exits and stops still execute. The worker assigns PnL to the UTC date of
+the execution candle's opening timestamp.
+
 A missing candle expires an EMA signal. A stop remains active on the next
 available candle. An open below the stop uses the candle's open and can exceed
 the modeled loss. Otherwise a low that touches the stop uses the stop price

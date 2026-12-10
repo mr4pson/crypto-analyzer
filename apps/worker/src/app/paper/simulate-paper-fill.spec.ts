@@ -9,6 +9,7 @@ function candle(open: number, low = open) {
 
 const enter: Input = {
   action: 'open_long', candle: candle(100), position: undefined, exposure: { positions: 0, cost: 0 },
+  dailyLossLimitReached: false,
 };
 
 describe('simulatePaperFill', () => {
@@ -61,5 +62,19 @@ describe('simulatePaperFill', () => {
     const { fills: [position] } = simulatePaperFill(enter);
     expect(simulatePaperFill({ ...enter, position })).toEqual({ fills: [], rejection: 'position_already_open' });
     expect(simulatePaperFill({ ...enter, action: 'close_long' })).toEqual({ fills: [], rejection: 'no_open_position' });
+  });
+
+  it('rejects new entries when the quote currency is halted for the day', () => {
+    const result = simulatePaperFill({ ...enter, dailyLossLimitReached: true, exposure: null });
+    expect(result).toEqual({ fills: [], rejection: 'daily_loss_limit' });
+  });
+
+  it('keeps signal exits and stops active after the daily limit', () => {
+    const { fills: [position] } = simulatePaperFill(enter);
+    const halted = { ...enter, position, dailyLossLimitReached: true };
+    expect(simulatePaperFill({ ...halted, action: 'close_long', candle: candle(105) }).fills[0])
+      .toMatchObject({ side: 'sell', execution_reason: 'signal' });
+    expect(simulatePaperFill({ ...halted, action: null, candle: candle(95) }).fills[0])
+      .toMatchObject({ side: 'sell', execution_reason: 'stop_loss' });
   });
 });

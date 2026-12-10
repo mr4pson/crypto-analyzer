@@ -8,7 +8,7 @@ import {
 import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
 import { PaperExecutionRepository } from '@crypto-analyzer/data-access';
 import { PaperSignalService } from './paper-signal.service';
-import { simulatePaperFill } from './simulate-paper-fill';
+import { PAPER_DAILY_LOSS_LIMIT, simulatePaperFill } from './simulate-paper-fill';
 
 const INTERVAL_MS = 1_000;
 const MAX_EVENTS_PER_POLL = 50;
@@ -53,7 +53,7 @@ export class PaperExecutionWorker implements OnApplicationBootstrap, BeforeAppli
       if (!next) return;
       // Store the decision before advancing so the next candle can use it after a restart.
       await this.signals.evaluate(String(next.id), next.event);
-      await this.execution.settle(next.id, simulatePaperFill);
+      await this.execution.settle(next.id, { simulate: simulatePaperFill, dailyLossLimit: PAPER_DAILY_LOSS_LIMIT });
     }
   }
 }

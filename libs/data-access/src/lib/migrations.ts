@@ -246,6 +246,20 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('paper_risk_books').execute();
     },
   },
+  '010_paper_daily_loss_halts': {
+    async up(db: Kysely<unknown>) {
+      await db.schema.createTable('paper_daily_loss_halts').ifNotExists()
+        .addColumn('quote', 'varchar(32)', (c) => c.notNull())
+        .addColumn('day_start', 'bigint', (c) => c.notNull())
+        .addColumn('candle_event_id', 'bigint', (c) => c.notNull())
+        .addColumn('realized_pnl', sql`decimal(38,12)`, (c) => c.notNull())
+        .addPrimaryKeyConstraint('pk_paper_daily_loss_halts', ['quote', 'day_start'])
+        .execute();
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.dropTable('paper_daily_loss_halts').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {

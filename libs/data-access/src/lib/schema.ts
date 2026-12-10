@@ -72,6 +72,7 @@ export type PaperRejectionReason =
   | 'position_already_open'
   | 'no_open_position'
   | 'position_stopped'
+  | 'daily_loss_limit'
   | 'position_limit'
   | 'exposure_limit'
   | 'position_too_small';
@@ -86,6 +87,13 @@ export interface PaperRejectionsTable {
   reason: PaperRejectionReason;
 }
 
+export interface PaperDailyLossHaltsTable {
+  quote: string;
+  day_start: number;
+  candle_event_id: number;
+  realized_pnl: number | string;
+}
+
 export interface Database {
   symbols: SymbolsTable;
   candles: CandlesTable;
@@ -95,4 +103,5 @@ export interface Database {
   paper_fills: PaperFillsTable;
   paper_rejections: PaperRejectionsTable;
   paper_risk_books: { quote: string };
+  paper_daily_loss_halts: PaperDailyLossHaltsTable;
 }

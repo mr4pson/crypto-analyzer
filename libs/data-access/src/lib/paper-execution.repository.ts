@@ -6,11 +6,14 @@ import type { PaperFillsTable, PaperRejectionReason } from './schema';
 type Fill = Omit<Selectable<PaperFillsTable>, 'candle_event_id' | 'signal_event_id' | 'symbol_id' | 'timeframe' | 'filled_at'>;
 type OpenPosition = Pick<Fill, 'price' | 'quantity' | 'fee' | 'stop_price'>;
 type Exposure = { positions: number; cost: number };
+const DAY_MS = timeframeToMs('1d');
+
 export type PaperFillSimulation = (input: {
   action: SignalAction | null;
   candle: Candle;
   position: OpenPosition | undefined;
   exposure: Exposure | null;
+  dailyLossLimitReached: boolean;
 }) => { fills: Fill[]; rejection?: PaperRejectionReason };
 
 export class PaperExecutionRepository {
@@ -27,7 +30,10 @@ export class PaperExecutionRepository {
     return row ? { id: row.id, event: JSON.parse(row.payload) as CandleClosedEvent } : null;
   }
 
-  async settle(eventId: number, simulate: PaperFillSimulation): Promise<void> {
+  async settle(
+    eventId: number,
+    { simulate, dailyLossLimit }: { simulate: PaperFillSimulation; dailyLossLimit: number },
+  ): Promise<void> {
     await this.db.transaction().setIsolationLevel('read committed').execute(async (transaction) => {
       const candle = await transaction
         .selectFrom('candle_closed_outbox')
@@ -68,24 +74,37 @@ export class PaperExecutionRepository {
           .limit(1).executeTakeFirst();
         const position = latest?.side === 'buy' ? latest : undefined;
         const quote = /^[^/:]+\/([A-Z0-9]{1,32})$/i.exec(symbol)?.[1].toUpperCase();
+        const dayStart = Math.floor(filledAt / DAY_MS) * DAY_MS;
         let exposure: Exposure | null = null;
+        let dailyLossLimitReached = false;
         if (quote && (position || action === 'open_long')) {
-          // The row lock covers both the exposure read and any opening or closing fill.
+          // Serialize exposure, daily realized loss, and fills across the quote currency.
           await transaction.insertInto('paper_risk_books').values({ quote })
             .onDuplicateKeyUpdate({ quote }).execute();
-          if (!position) exposure = await this.readExposure(transaction, quote);
+          if (!position) {
+            dailyLossLimitReached = await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId);
+            if (!dailyLossLimitReached) exposure = await this.readExposure(transaction, quote);
+          }
         }
 
         const { candle: snapshot } = JSON.parse(candle.payload) as CandleClosedEvent;
-        const { fills, rejection } = simulate({ action, candle: snapshot, position, exposure });
+        const { fills, rejection } = simulate({ action, candle: snapshot, position, exposure, dailyLossLimitReached });
         const market = { candle_event_id: eventId, symbol_id: candle.symbol_id, timeframe: candle.timeframe };
         if (fills.length) {
+          const realizedPnlChanged = fills.some((fill) => fill.realized_pnl !== null);
+          if (quote && position && realizedPnlChanged) {
+            // An exit can recover an already breached balance after an upgrade.
+            dailyLossLimitReached = await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId);
+          }
           await transaction.insertInto('paper_fills').values(fills.map((fill) => ({
             ...fill,
             ...market,
             signal_event_id: fill.execution_reason === 'signal' ? signalId : null,
             filled_at: filledAt,
           }))).execute();
+          if (quote && realizedPnlChanged && !dailyLossLimitReached) {
+            await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId);
+          }
         }
         if (rejection && signalId && action) {
           await transaction.insertInto('paper_rejections').values({
@@ -97,6 +116,29 @@ export class PaperExecutionRepository {
       await transaction.updateTable('candle_closed_outbox')
         .set({ paper_processed: 1 }).where('id', '=', eventId).execute();
     });
+  }
+
+  private async checkDailyLoss(
+    db: Db, quote: string, dayStart: number, lossLimit: number, eventId: number,
+  ): Promise<boolean> {
+    const halt = await db.selectFrom('paper_daily_loss_halts').select('quote')
+      .where('quote', '=', quote).where('day_start', '=', dayStart).executeTakeFirst();
+    if (halt) return true;
+
+    const loss = await db.selectFrom('paper_fills as f')
+      .innerJoin('symbols as s', 's.id', 'f.symbol_id')
+      .select((eb) => eb.fn.sum<string>('f.realized_pnl').as('realized_pnl'))
+      .where('f.filled_at', '>=', dayStart).where('f.filled_at', '<', dayStart + DAY_MS)
+      .where('f.realized_pnl', 'is not', null)
+      .where((eb) => eb(eb.fn<string>('upper', ['s.symbol']), 'like', `%/${quote}`))
+      .having((eb) => eb(eb.fn.sum<string>('f.realized_pnl'), '<=', sql<string>`cast(${-lossLimit} as decimal(38,12))`))
+      .executeTakeFirst();
+    if (!loss) return false;
+
+    await db.insertInto('paper_daily_loss_halts').values({
+      quote, day_start: dayStart, candle_event_id: eventId, realized_pnl: loss.realized_pnl,
+    }).execute();
+    return true;
   }
 
   private async readExposure(db: Db, quote: string): Promise<Exposure> {

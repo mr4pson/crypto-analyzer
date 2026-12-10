@@ -1,6 +1,7 @@
 import type { PaperFillSimulation } from '@crypto-analyzer/data-access';
 
 const REFERENCE_CAPITAL = 1_000;
+export const PAPER_DAILY_LOSS_LIMIT = REFERENCE_CAPITAL * 0.02;
 const RISK_FRACTION = 0.005;
 const STOP_DISTANCE = 0.02;
 const MAX_EXPOSURE = REFERENCE_CAPITAL * 0.60;
@@ -29,7 +30,7 @@ function sell(open: number, priceBeforeSlippage: number, position: Position,
   };
 }
 
-export const simulatePaperFill: PaperFillSimulation = ({ action, candle, position, exposure }) => {
+export const simulatePaperFill: PaperFillSimulation = ({ action, candle, position, exposure, dailyLossLimitReached }) => {
   const { open, low } = candle;
   if (!Number.isFinite(open) || open <= 0) {
     return action ? { fills: [], rejection: 'invalid_market_price' } : { fills: [] };
@@ -51,6 +52,7 @@ export const simulatePaperFill: PaperFillSimulation = ({ action, candle, positio
   if (!action) return { fills: [] };
   if (action === 'close_long') return { fills: [], rejection: 'no_open_position' };
   if (action !== 'open_long') return { fills: [], rejection: 'unsupported_action' };
+  if (dailyLossLimitReached) return { fills: [], rejection: 'daily_loss_limit' };
   if (!exposure) return { fills: [], rejection: 'unsupported_market' };
   if (exposure.positions >= MAX_POSITIONS) return { fills: [], rejection: 'position_limit' };
   const available = MAX_EXPOSURE - exposure.cost;
