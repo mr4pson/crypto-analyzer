@@ -202,6 +202,11 @@ JSON-снимке `backtest_runs.result` с проверкой `JSON_VALID`, ч�
 
 - Standalone-компоненты, Signals для состояния, lazy-роуты по фичам.
 - Экраны: Dashboard (статус бота, позиции, PnL, equity), Chart (свечи + сделки/сигналы), Backtests (запуск, список, детали, сравнение), Strategies (параметры), Journal, Settings (риск, kill switch).
+- Страница `/backtests` читает историю через `GET /api/backtests` приложения api.
+  Список отсортирован по времени запуска и UUID в обратном порядке. Параметр
+  `before` возвращает записи после указанного UUID в этом порядке, `limit`
+  задаёт размер страницы. `GET /api/backtests/:runId` возвращает детали.
+  Api читает эти данные из MySQL через общий репозиторий.
 - Realtime: WebSocket от `api` (NestJS Gateway). Для нереалтаймовых данных — REST.
 - Любое опасное действие (включить live, kill switch off) требует явного подтверждения.
 

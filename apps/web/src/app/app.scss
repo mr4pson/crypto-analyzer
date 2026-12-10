@@ -7,3 +7,28 @@
   max-width: 1200px;
   margin: 0 auto;
 }
+
+.app-nav {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--p-content-border-color);
+
+  a {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    color: var(--p-text-muted-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--p-text-color);
+    }
+
+    &.active {
+      color: var(--p-highlight-color);
+      background: var(--p-highlight-background);
+      font-weight: 600;
+    }
+  }
+}

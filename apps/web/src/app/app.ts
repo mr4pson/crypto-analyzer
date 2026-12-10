@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Toolbar } from 'primeng/toolbar';
 import { Button } from 'primeng/button';
 
 @Component({
-  imports: [RouterOutlet, Toolbar, Button],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Toolbar, Button],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',

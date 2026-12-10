@@ -1,5 +1,5 @@
 import type { ColumnType, Generated } from 'kysely';
-import type { Timeframe } from '@crypto-analyzer/core';
+import type { BacktestRunStatus, Timeframe } from '@crypto-analyzer/core';
 
 export interface SymbolsTable {
   id: Generated<number>;
@@ -18,8 +18,6 @@ export interface CandlesTable {
   close: number | string;
   volume: number | string;
 }
-
-export type BacktestRunStatus = 'queued' | 'running' | 'completed' | 'failed';
 
 export interface BacktestRunsTable {
   id: string;

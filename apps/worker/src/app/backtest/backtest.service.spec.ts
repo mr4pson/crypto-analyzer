@@ -41,6 +41,7 @@ function setup(minutes: number[]) {
       result: null,
       error: null,
     }),
+    findView: vi.fn().mockResolvedValue(undefined),
     markRunning: vi.fn().mockResolvedValue(undefined),
     complete: vi.fn().mockResolvedValue(undefined),
     fail: vi.fn().mockResolvedValue(undefined),
@@ -93,24 +94,22 @@ describe('BacktestService', () => {
   it('returns the stored result by run ID', async () => {
     const { service, runs, candles } = setup([]);
     const result = { parameters: request, trades: [] };
-    runs.findById.mockResolvedValueOnce({
+    runs.findView.mockResolvedValueOnce({
       ...saved,
-      result,
       status: 'completed',
-      request: null,
+      ...result,
     });
     await expect(service.get(saved.runId)).resolves.toEqual({
       ...result,
       ...saved,
       status: 'completed',
     });
-    expect(runs.findById).toHaveBeenCalledWith(saved.runId);
+    expect(runs.findView).toHaveBeenCalledWith(saved.runId);
     expect(candles.range).not.toHaveBeenCalled();
   });
 
   it('returns not found for an unknown run ID', async () => {
-    const { service, runs } = setup([]);
-    runs.findById.mockResolvedValueOnce(undefined);
+    const { service } = setup([]);
     await expect(service.get(saved.runId)).rejects.toMatchObject({ status: 404 });
   });
 

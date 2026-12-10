@@ -84,6 +84,42 @@ it.skipIf(!databaseUrl)(
         });
         expect(await runs.pendingIds()).not.toContain(saved.runId);
         expect(await runs.findById(randomUUID())).toBeUndefined();
+
+        const legacyId = randomUUID();
+        const tiedTime = Number.MAX_SAFE_INTEGER;
+        await transaction
+          .updateTable('backtest_runs')
+          .set({ created_at: tiedTime })
+          .where('id', '=', saved.runId)
+          .execute();
+        await transaction
+          .insertInto('backtest_runs')
+          .values({
+            id: legacyId,
+            created_at: tiedTime,
+            symbol_id: id,
+            status: 'completed',
+            request: null,
+            result: JSON.stringify(result),
+            error: null,
+          })
+          .execute();
+        const [first, second] = [saved.runId, legacyId].sort().reverse();
+        expect(await runs.list(1)).toEqual([
+          {
+            runId: first,
+            createdAt: tiedTime,
+            status: 'completed',
+            exchange,
+            symbol,
+            timeframe: '1m',
+            returnPct: null,
+            tradeCount: 1,
+          },
+        ]);
+        expect((await runs.list(1, first))?.[0]?.runId).toBe(second);
+        expect(await runs.findView(legacyId)).toMatchObject(result);
+        expect(await runs.list(1, randomUUID())).toBeUndefined();
       } finally {
         await transaction.rollback().execute();
       }

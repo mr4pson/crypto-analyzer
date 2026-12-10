@@ -108,6 +108,21 @@ const migrations: Record<string, Migration> = {
       `.execute(db);
     },
   },
+  '005_backtest_history_index': {
+    async up(db: Kysely<unknown>) {
+      await db.schema
+        .createIndex('ix_backtest_runs_history')
+        .on('backtest_runs')
+        .columns(['created_at', 'id'])
+        .execute();
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema
+        .dropIndex('ix_backtest_runs_history')
+        .on('backtest_runs')
+        .execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {

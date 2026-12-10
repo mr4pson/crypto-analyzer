@@ -94,10 +94,8 @@ export class BacktestService {
   }
 
   async get(runId: string) {
-    const run = await this.runs.findById(runId);
+    const run = await this.runs.findView(runId);
     if (!run) throw new NotFoundException(`Backtest run ${runId} was not found`);
-    const { status, createdAt, result, request, error } = run;
-    const snapshot = result ?? { parameters: request };
-    return { ...snapshot, runId, createdAt, status, ...(error ? { error } : {}) };
+    return run;
   }
 }

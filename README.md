@@ -45,6 +45,9 @@ The apps only read `DATABASE_URL` / `REDIS_URL`, so both options behave identica
 
 ## Run a backtest
 
+Open **Backtests** in the web app to browse saved runs, check their statuses
+and open a run's parameters, metrics and trades.
+
 With candle history loaded for the selected market, send a request to the worker.
 Use UTC timestamps and choose an exclusive end time. The example uses the
 OKX BTC/USDT history verified in the project work log.

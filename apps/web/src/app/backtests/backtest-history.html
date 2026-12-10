@@ -1,0 +1,52 @@
+<header class="page-heading">
+  <h1>Backtests</h1>
+  <p-button label="Refresh" icon="pi pi-refresh" severity="secondary"
+    [outlined]="true" [disabled]="loading()" (onClick)="load()" />
+</header>
+
+@if (error()) {
+  <p class="message error" role="alert">Could not load backtest history.</p>
+}
+
+@if (runs().length) {
+  <section class="panel table-scroll" [attr.aria-busy]="loading()"
+    aria-label="Backtest history" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Market</th>
+          <th scope="col">Timeframe</th>
+          <th scope="col">Started (UTC)</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="numeric">Return</th>
+          <th scope="col" class="numeric">Trades</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (run of runs(); track run.runId) {
+          <tr>
+            <td>
+              <a [routerLink]="['/backtests', run.runId]">{{ run.symbol }}</a>
+              <span class="muted market-exchange">{{ run.exchange | uppercase }}</span>
+            </td>
+            <td>{{ run.timeframe }}</td>
+            <td class="date">{{ run.createdAt | date:'yyyy-MM-dd HH:mm':'UTC' }}</td>
+            <td><p-tag [value]="status[run.status].label" [severity]="status[run.status].severity" /></td>
+            <td class="numeric" [class.gain]="(run.returnPct ?? 0) > 0" [class.loss]="(run.returnPct ?? 0) < 0">
+              {{ run.returnPct === null ? '—' : (run.returnPct | number:'1.2-2') + '%' }}
+            </td>
+            <td class="numeric">{{ run.tradeCount === null ? '—' : (run.tradeCount | number) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+  @if (nextBefore(); as cursor) {
+    <div class="pagination">
+      <p-button label="Load more" severity="secondary" [outlined]="true"
+        [loading]="loading()" (onClick)="load(cursor)" />
+    </div>
+  }
+} @else if (!error()) {
+  <p class="message" role="status">{{ loading() ? 'Loading backtests…' : 'No backtests yet.' }}</p>
+}
