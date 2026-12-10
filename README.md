@@ -72,6 +72,18 @@ crossings are recorded as signals without creating orders or positions.
 Invoke-RestMethod 'http://localhost:3000/api/paper/signals?limit=20'
 ```
 
+To also simulate fills, set `PAPER_EXECUTION_ENABLED=true` and restart the worker.
+The worker processes retained outbox candles and then follows new ones. Each
+signal is eligible only on the immediately following candle of the same market
+and timeframe. The worker uses that candle's open once the candle has closed.
+The model keeps one virtual long per market and timeframe. Each entry budgets
+100 units of quote currency, including a 0.1% taker fee. It applies 0.05% adverse
+slippage and charges the same fee on exits. A gap expires the preceding signal.
+
+```powershell
+Invoke-RestMethod 'http://localhost:3000/api/paper/fills?limit=20'
+```
+
 ## Run a backtest
 
 Open **Backtests** in the web app to browse saved runs, check their statuses

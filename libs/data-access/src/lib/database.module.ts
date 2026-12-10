@@ -10,6 +10,7 @@ import { BacktestRunRepository } from './backtest-run.repository';
 import { CandleClosedOutboxRepository } from './candle-closed-outbox.repository';
 import { CandleRepository } from './candle.repository';
 import { createDb, type Db } from './database';
+import { PaperExecutionRepository } from './paper-execution.repository';
 import { PaperSignalRepository } from './paper-signal.repository';
 import { SymbolRepository } from './symbol.repository';
 
@@ -62,6 +63,11 @@ export class DatabaseModule {
           useFactory: (db: Db) => new PaperSignalRepository(db),
           inject: [DB],
         },
+        {
+          provide: PaperExecutionRepository,
+          useFactory: (db: Db) => new PaperExecutionRepository(db),
+          inject: [DB],
+        },
         DbLifecycle,
       ],
       exports: [
@@ -71,6 +77,7 @@ export class DatabaseModule {
         BacktestRunRepository,
         CandleClosedOutboxRepository,
         PaperSignalRepository,
+        PaperExecutionRepository,
       ],
     };
   }

@@ -6,4 +6,5 @@ export * from './lib/candle.repository';
 export * from './lib/candle-closed-outbox.repository';
 export * from './lib/backtest-run.repository';
 export * from './lib/paper-signal.repository';
+export * from './lib/paper-execution.repository';
 export * from './lib/database.module';

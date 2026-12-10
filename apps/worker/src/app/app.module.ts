@@ -18,6 +18,7 @@ import { BacktestService } from './backtest/backtest.service';
 import { CandleClosedPublisher } from './market-data/candle-closed-publisher';
 import { CandleCollector } from './market-data/candle-collector';
 import { MigrationService } from './migration.service';
+import { PaperExecutionWorker } from './paper/paper-execution.worker';
 import { PaperSignalConsumer } from './paper/paper-signal.consumer';
 import { PaperSignalService } from './paper/paper-signal.service';
 
@@ -36,6 +37,7 @@ const env = loadEnv();
     CandleClosedPublisher,
     PaperSignalService,
     PaperSignalConsumer,
+    PaperExecutionWorker,
     { provide: APP_ENV, useValue: env },
     { provide: EXCHANGE_ID, useValue: env.EXCHANGE },
     {

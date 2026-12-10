@@ -1,6 +1,14 @@
 import { parseEnv } from './env';
 
 describe('parseEnv', () => {
+  it('requires explicit paper signals before enabling simulated execution', () => {
+    expect(parseEnv({}).PAPER_EXECUTION_ENABLED).toBe(false);
+    expect(() => parseEnv({ PAPER_EXECUTION_ENABLED: 'true' })).toThrow('PAPER_SIGNALS_ENABLED=true');
+    const enabled = { PAPER_EXECUTION_ENABLED: 'true', PAPER_SIGNALS_ENABLED: 'true' };
+    expect(parseEnv(enabled).PAPER_EXECUTION_ENABLED).toBe(true);
+    expect(() => parseEnv({ ...enabled, TRADING_MODE: 'live' })).toThrow('TRADING_MODE=paper');
+  });
+
   it('applies safe defaults (paper mode)', () => {
     const env = parseEnv({});
     expect(env.TRADING_MODE).toBe('paper');

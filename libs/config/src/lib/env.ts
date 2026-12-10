@@ -31,6 +31,7 @@ const schema = z
       .default('development'),
     TRADING_MODE: z.enum(['paper', 'live']).default('paper'),
     PAPER_SIGNALS_ENABLED: bool.default(false),
+    PAPER_EXECUTION_ENABLED: bool.default(false),
     /** Second lock: live trading needs both TRADING_MODE=live and this flag. */
     ALLOW_LIVE_TRADING: bool.default(false),
     EXCHANGE: z.string().min(1).default('okx'),
@@ -45,6 +46,13 @@ const schema = z
     PORT: z.coerce.number().int().positive().optional(),
   })
   .superRefine((env, ctx) => {
+    if (env.PAPER_EXECUTION_ENABLED && (env.TRADING_MODE !== 'paper' || !env.PAPER_SIGNALS_ENABLED)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['PAPER_EXECUTION_ENABLED'],
+        message: 'Paper execution requires TRADING_MODE=paper and PAPER_SIGNALS_ENABLED=true',
+      });
+    }
     if (env.TRADING_MODE === 'live') {
       if (!env.ALLOW_LIVE_TRADING) {
         ctx.addIssue({

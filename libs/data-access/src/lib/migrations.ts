@@ -165,6 +165,46 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('paper_signal_evaluations').execute();
     },
   },
+  '008_paper_fills': {
+    async up(db: Kysely<unknown>) {
+      await db.schema
+        .createTable('paper_fills')
+        .ifNotExists()
+        .addColumn('candle_event_id', 'bigint', (c) => c.primaryKey())
+        .addColumn('signal_event_id', 'varchar(20)', (c) => c.notNull().unique())
+        .addColumn('symbol_id', 'integer', (c) => c.notNull())
+        .addColumn('timeframe', 'varchar(4)', (c) => c.notNull())
+        .addColumn('filled_at', 'bigint', (c) => c.notNull())
+        .addColumn('side', 'varchar(4)', (c) => c.notNull())
+        .addColumn('market_open', sql`decimal(38,12)`, (c) => c.notNull())
+        .addColumn('price', sql`decimal(38,12)`, (c) => c.notNull())
+        .addColumn('quantity', sql`decimal(38,12)`, (c) => c.notNull())
+        .addColumn('fee', sql`decimal(38,12)`, (c) => c.notNull())
+        .addColumn('realized_pnl', sql`decimal(38,12)`)
+        .addForeignKeyConstraint('fk_paper_fill_symbol', ['symbol_id'], 'symbols', ['id'])
+        .addIndex('ix_paper_fills_market_time', ['symbol_id', 'timeframe', 'filled_at'])
+        .addIndex('ix_paper_fills_time', ['filled_at', 'candle_event_id'])
+        .execute();
+      const tables = await db.introspection.getTables();
+      const outbox = tables.find((table) => table.name === 'candle_closed_outbox');
+      if (outbox?.columns.some((column) => column.name === 'paper_processed')) return;
+      await sql`
+        ALTER TABLE candle_closed_outbox
+          ADD COLUMN paper_processed TINYINT NOT NULL DEFAULT 0,
+          ADD INDEX ix_outbox_paper_pending (paper_processed, id),
+          ADD INDEX ix_outbox_paper_market (symbol_id, timeframe, paper_processed, open_time)
+      `.execute(db);
+    },
+    async down(db: Kysely<unknown>) {
+      await sql`
+        ALTER TABLE candle_closed_outbox
+          DROP INDEX ix_outbox_paper_pending,
+          DROP INDEX ix_outbox_paper_market,
+          DROP COLUMN paper_processed
+      `.execute(db);
+      await db.schema.dropTable('paper_fills').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {
