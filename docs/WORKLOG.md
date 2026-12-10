@@ -13,11 +13,12 @@
   - Созданы `apps/api`, `apps/worker` (NestJS), `apps/web` (Angular + PrimeNG, дашборд с проверкой `/api/health`), libs: `core`, `indicators` (SMA/EMA), `strategy` (интерфейс + `EmaCrossStrategy`), `backtest` (минимальный long-only движок с комиссиями), `exchange` (интерфейсы `MarketDataPort`/`ExecutionPort`), `data-access` (пока заглушка).
   - Docker и не-Docker запуск настроены (`docker-compose.yml`, `docker/`, `.env.example`, `README.md`, скрипты `yarn dev|infra:up|docker:up`).
   - Проверено: `yarn nx run-many -t test lint typecheck` — 24/24 ок; `build` api/worker/web ок; собранный api отвечает `GET /api/health` 200.
-  - НЕ проверено: Docker-файлы и compose (Docker не установлен), подключение к MySQL/Redis (кода подключения ещё нет), `yarn dev` целиком.
+  - Проверен гибридный запуск инфраструктуры: `yarn infra:up` поднял MySQL и Redis, оба контейнера `healthy`. API и worker проверены через Nx на отдельных портах после настройки MySQL. Профиль Compose `app` и подключение приложений к Redis ещё не проверены.
 - **Сделано сверх этапа 0:** git инициализирован (ветка `main`, автор коммитов — плейсхолдер «Antigravity Agent», при желании сменить `git commit --amend --reset-author`); `libs/config` (zod-валидация env, `loadEnv()`, жёсткая блокировка live: нужны `TRADING_MODE=live` + `ALLOW_LIVE_TRADING=true` + ключи); `libs/data-access` на **Kysely + mysql2** (схема, миграция `001_init` для `symbols`/`candles`, `SymbolRepository`, `CandleRepository` с батч-upsert/range/latestOpenTime, Nest `DatabaseModule`). Worker применяет миграции при старте; `/api/health` показывает `database: up|down`.
-- **Этап 1 («Данные») — код готов:** `libs/exchange`: `paginateCandles` (постраничная загрузка только закрытых свечей без дублей/зацикливания), `CcxtMarketData` (`history`, `historyPages`, `subscribeCandles` через polling), `createPublicExchange(id)`. `apps/worker`: `BackfillService` (докачка с места остановки через `latestOpenTime`, один job на (symbol,timeframe)) и REST `POST /api/backfill {"symbol":"BTC/USDT","timeframe":"1m","days":30}` + `GET /api/backfill` (порт 3001). **Проверено вживую на OKX:** 48 ч минутных свечей = 10 страниц, 2879 свечей, без пропусков (также работают Kraken, Coinbase).
-- **Следующий шаг:** (1) после установки Docker: `yarn infra:up`, `yarn dev`, затем `POST http://localhost:3001/api/backfill` и проверить, что свечи легли в MySQL; (2) интеграционные тесты репозиториев на реальном MySQL; (3) этап 2 — расширить бэктестер: чтение свечей из БД (`CandleRepository.range`), метрики (Sharpe, profit factor, expectancy, win rate), эндпоинт/джоб запуска бэктеста в worker (BullMQ+Redis), сохранение `backtest_runs`; (4) агрегация таймфреймов (например 1m→5m/1h) в core/indicators; (5) live-подписка `subscribeCandles` → запись новых закрытых свечей (MarketData service).
-- **Блокеры / открытые вопросы:** **Binance (451) и Bybit (403) блокируют регион пользователя** — по умолчанию `EXCHANGE=okx` (обходить блокировки нельзя; не пытаться). Docker ещё не установлен на машине пользователя — живая работа с MySQL НЕ проверялась. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
+- **Этап 1 («Данные»):** загрузка и хранение истории проверены на OKX и MySQL 8.4. `POST /api/backfill` запрашивает недостающие интервалы через `CandleRepository.missingRanges` и сохраняет только закрытые свечи. Проверено расширение загрузки с суток до двух суток, в MySQL 2879 минутных свечей `BTC/USDT` без пропусков. Повторный запрос добавил 0 строк. Интеграционный тест репозиториев запускается через Nx с `MYSQL_INTEGRATION_URL`. `CcxtMarketData.subscribeCandles` реализован через polling, запись свечей из подписки в MySQL ещё предстоит.
+- **Этап 2 («Бэктестер»):** одноразовый прогон `runBacktest` через `CandleRepository.range` подтвердил чтение 2879 свечей MySQL и симуляцию 26 закрытых сделок EMA 12/26.
+- **Следующий шаг:** (1) штатный запуск бэктеста с выбором биржи, пары, таймфрейма, периода и параметров стратегии, вывод Sharpe, profit factor, expectancy и win rate; (2) очередь запуска в worker (BullMQ+Redis), сохранение `backtest_runs`; (3) агрегация таймфреймов в core/indicators; (4) live-подписка `subscribeCandles` и сохранение новых закрытых свечей.
+- **Блокеры / открытые вопросы:** **Binance (451) и Bybit (403) блокируют регион пользователя** — по умолчанию `EXCHANGE=okx` (обходить блокировки нельзя; не пытаться). Для локального MySQL в `DATABASE_URL` закреплён публичный RSA-ключ контейнера. Если MySQL сгенерирует новый ключ (например, при создании нового тома), обновить параметр `serverPublicKey`. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
 
 ## 2. Принятые решения
 
@@ -66,13 +67,35 @@ libs/
 ## 4. Окружение
 
 - ОС: Windows, shell: PowerShell. Node v26.13.1, npm 11.20.0, Yarn 1.22.22 (глобально).
-- Git: установлен, но репозиторий НЕ инициализирован (workspace создан с `--skipGit`).
-- Docker: не установлен.
+- Git: репозиторий инициализирован, текущая ветка `main`.
+- Docker Desktop установлен. Контейнеры MySQL 8.4 и Redis 7 запущены локально через Compose.
 - Команды Nx запускать через `yarn nx ...`. Нюанс: в песочнице агента `yarn` падает (EPERM на `~/.yarnrc`), поэтому внутри песочницы использовался `npx nx ...`; команды, ставящие пакеты (`yarn add`, генераторы с установкой), запускались вне песочницы.
 - Node 26 локально, но Docker-образы на `node:24` (Nest 12 — ESM, нужен Node ≥ 24.9).
 - Порты: api 3000, worker 3001, web dev 4200, web в Docker 8080, MySQL 3306, Redis 6379.
 
 ## 5. Журнал (новые записи сверху)
+
+### 2026-12-10 23:35 — Agent: Codex (GPT-6)
+
+- После перезапуска пользователем проверены API на 3000, worker на 3001 и web-прокси на 4200. Все вернули HTTP 200, API сообщил `database: up`, список задач worker пуст.
+- Диагностический прогон через `node --import tsx` с `TSX_TSCONFIG_PATH=tsconfig.base.json` прочитал из MySQL 2879 минутных свечей OKX `BTC/USDT` без пропусков. `runBacktest` со стратегией EMA 12/26, комиссией 0,1% и проскальзыванием 0,05% на операцию вернул 26 закрытых сделок и конечный капитал. Временный скрипт удалён.
+- **Следующий агент:** добавить штатный запуск прогона с параметрами и метриками. Результаты одноразовой проверки не сохранялись в MySQL.
+
+### 2026-12-10 23:28 — Agent: Codex (GPT-6)
+
+- Проверен запущенный `yarn dev`. Worker и web-прокси ответили HTTP 200, API вернул `database: up`. Через `POST /api/backfill` получено 1439 закрытых минутных свечей `BTC/USDT` с OKX, MySQL подтвердил непрерывность. Повторный запрос добавил 0 свечей.
+- Воспроизведён сбой при расширении периода до двух суток. Worker начинал после последней сохранённой свечи и пропускал более старый интервал. `CandleRepository.missingRanges` теперь находит отсутствующие интервалы внутри запрошенного периода, а `BackfillService` загружает их по порядку.
+- После правки контрольный запуск worker на 3101 догрузил 1440 свечей. В MySQL стало 2879 закрытых свечей без пропусков, повторный запрос добавил 0. Тестовый worker остановлен.
+- Проверено: `yarn nx affected -t lint test build --skipNxCache` — 8 задач прошли, `yarn nx affected -t typecheck` — успешно. `yarn nx test data-access --skipNxCache` с `MYSQL_INTEGRATION_URL` — 4 теста прошли, включая проверку диапазонов и upsert в реальном MySQL. Тестовые записи откатываются транзакцией.
+- **Следующий агент:** подключить чтение свечей из MySQL для существующего бэктестера. Сохранение результатов и очередь бэктэстов остаются отдельными задачами.
+
+### 2026-12-10 23:20 — Agent: Codex (GPT-6)
+
+- Воспроизведён `worker:serve:development (not ready)`. Миграции завершались с `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`, поскольку `mysql2` отклонял получение RSA-ключа MySQL по соединению без TLS. До исправления `/api/health` возвращал `database: down`.
+- Публичный RSA-ключ получен напрямую командой `docker compose exec -T mysql cat /var/lib/mysql/public_key.pem` и добавлен в `DATABASE_URL` локального `.env` как URL-кодированный параметр `serverPublicKey`.
+- Проверено: `docker compose ps -a` показал оба контейнера как `healthy`, `SELECT 1` с закреплённым ключом прошёл. Отдельные запуски `yarn nx serve api` и `yarn nx serve worker` на 3100/3101 дали HTTP 200, `database: up` и `[]`. Worker применил миграцию `001_init`.
+- Исходный сеанс `yarn dev` требует перезапуска для чтения `.env`. Загрузка и запись свечей пока не проверены.
+- **Следующий агент:** после перезапуска проверить `GET /api/backfill` на 3001 и выполнить пробную загрузку свечей.
 
 ### 2026-12-10 22:40 — Agent: Antigravity (Claude Sonnet 5.5)
 

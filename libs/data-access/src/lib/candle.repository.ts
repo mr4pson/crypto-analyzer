@@ -1,4 +1,9 @@
-import type { Candle, Timeframe } from '@crypto-analyzer/core';
+import {
+  timeframeToMs,
+  type Candle,
+  type Timeframe,
+} from '@crypto-analyzer/core';
+import { sql } from 'kysely';
 import type { Db } from './database';
 
 const CHUNK = 1000;
@@ -64,7 +69,41 @@ export class CandleRepository {
     }));
   }
 
-  /** openTime of the newest stored candle, or null if none. Used to resume downloads. */
+  /** Missing spans in [from, to), in chronological order. */
+  async missingRanges(
+    symbolId: number,
+    timeframe: Timeframe,
+    from: number,
+    to: number,
+  ): Promise<{ from: number; to: number }[]> {
+    if (from >= to) return [];
+    const step = timeframeToMs(timeframe);
+    // The upper bound lets the same query detect a missing tail or an empty series.
+    const { rows } = await sql<{ start_time: number; end_time: number }>`
+      WITH candle_times AS (
+        SELECT open_time FROM candles
+        WHERE symbol_id = ${symbolId} AND timeframe = ${timeframe}
+          AND open_time >= ${from} AND open_time < ${to}
+        UNION ALL
+        SELECT ${to}
+      ), ranges AS (
+        SELECT
+          COALESCE(LAG(open_time) OVER (ORDER BY open_time) + ${step}, ${from}) AS start_time,
+          open_time AS end_time
+        FROM candle_times
+      )
+      SELECT start_time, end_time FROM ranges
+      WHERE start_time < end_time
+        AND (end_time = ${to} OR end_time - start_time >= ${step})
+      ORDER BY end_time
+    `.execute(this.db);
+    return rows.map((row) => ({
+      from: Number(row.start_time),
+      to: Number(row.end_time),
+    }));
+  }
+
+  /** openTime of the newest stored candle, or null if none. */
   async latestOpenTime(
     symbolId: number,
     timeframe: Timeframe,

@@ -19,19 +19,20 @@ const candle = (i: number): Candle => ({
   volume: 1,
 });
 
-function setup(latest: number | null) {
+function setup(missing: { from: number; to: number }[]) {
   const upserts: Candle[][] = [];
   const requested: { from: number; to: number }[] = [];
   const source: HistoryPagesSource = {
     async *historyPages(_s: string, _tf: Timeframe, from: number, to: number) {
       requested.push({ from, to });
-      yield [candle(from / MIN), candle(from / MIN + 1)];
-      yield [candle(from / MIN + 2)];
+      const firstPage = [from, from + MIN].filter((time) => time < to);
+      yield firstPage.map((time) => candle(time / MIN));
+      if (from + 2 * MIN < to) yield [candle(from / MIN + 2)];
     },
   };
   const symbols = { ensure: async () => 7 } as unknown as SymbolRepository;
   const candles = {
-    latestOpenTime: async () => latest,
+    missingRanges: async () => missing,
     upsertMany: async (_id: number, _tf: Timeframe, c: Candle[]) => {
       upserts.push(c);
       return c.length;
@@ -57,7 +58,9 @@ function setup(latest: number | null) {
 
 describe('BackfillService', () => {
   it('starts from the requested time on an empty table and stores every page', async () => {
-    const { svc, job, upserts, requested } = setup(null);
+    const { svc, job, upserts, requested } = setup([
+      { from: 10 * MIN, to: 1000 * MIN },
+    ]);
     const j = job(10 * MIN);
     await svc.run(j);
     expect(requested[0].from).toBe(10 * MIN);
@@ -67,21 +70,43 @@ describe('BackfillService', () => {
   });
 
   it('resumes right after the newest stored candle', async () => {
-    const { svc, job, requested } = setup(50 * MIN);
+    const { svc, job, requested } = setup([
+      { from: 51 * MIN, to: 1000 * MIN },
+    ]);
     const j = job(10 * MIN);
     await svc.run(j);
     expect(requested[0].from).toBe(51 * MIN);
     expect(j.resumedFrom).toBe(51 * MIN);
   });
 
-  it('never goes before the requested start even if data exists earlier', async () => {
-    const { svc, job, requested } = setup(5 * MIN);
-    await svc.run(job(100 * MIN));
-    expect(requested[0].from).toBe(100 * MIN);
+  it('loads missing older and intermediate candles before the newest candles', async () => {
+    const missing = [
+      { from: 10 * MIN, to: 11 * MIN },
+      { from: 15 * MIN, to: 17 * MIN },
+      { from: 51 * MIN, to: 1000 * MIN },
+    ];
+    const { svc, job, requested, upserts } = setup(missing);
+    const j = job(10 * MIN);
+    await svc.run(j);
+    expect(requested).toEqual(missing);
+    expect(upserts.flat().map((c) => c.openTime / MIN)).toEqual([
+      10, 15, 16, 51, 52, 53,
+    ]);
+    expect(j.inserted).toBe(6);
+    expect(j.resumedFrom).toBe(10 * MIN);
+  });
+
+  it('skips the exchange when no candles are missing', async () => {
+    const { svc, job, requested } = setup([]);
+    const j = job(10 * MIN);
+    await svc.run(j);
+    expect(requested).toHaveLength(0);
+    expect(j.inserted).toBe(0);
+    expect(j.status).toBe('done');
   });
 
   it('refuses to run the same (symbol, timeframe) twice at once', async () => {
-    const { svc } = setup(null);
+    const { svc } = setup([]);
     svc.start({ symbol: 'BTC/USDT', timeframe: '1m', from: 0, to: 10 * MIN });
     expect(() =>
       svc.start({ symbol: 'BTC/USDT', timeframe: '1m', from: 0 }),

@@ -25,7 +25,7 @@ export const EXCHANGE_ID = Symbol('EXCHANGE_ID');
 export interface BackfillRequest {
   symbol: string;
   timeframe: Timeframe;
-  /** openTime (UTC ms) to start from. Ignored where data already exists (resume). */
+  /** Start of the requested range, UTC ms. Stored candles are skipped. */
   from: number;
   /** Exclusive end, UTC ms. Defaults to now. */
   to?: number;
@@ -93,24 +93,32 @@ export class BackfillService {
   /** Runs to completion. Exposed for tests and scripts. */
   async run(job: BackfillJob): Promise<void> {
     const { symbol, timeframe, from } = job.request;
-    const to = job.request.to ?? Date.now();
+    const now = Date.now();
     const tfMs = timeframeToMs(timeframe);
+    // openTime must be before the requested end and at least one candle old.
+    const to = Math.min(job.request.to ?? now, now - tfMs + 1);
 
     const symbolId = await this.symbols.ensure(this.exchange, symbol);
-    const latest = await this.candles.latestOpenTime(symbolId, timeframe);
-    const start = latest === null ? from : Math.max(from, latest + tfMs);
-    job.resumedFrom = start;
+    const missing = await this.candles.missingRanges(
+      symbolId,
+      timeframe,
+      from,
+      to,
+    );
+    job.resumedFrom = missing[0]?.from ?? Math.max(from, to);
     this.logger.log(
-      `Backfill #${job.id} ${this.exchange} ${symbol} ${timeframe} from ${new Date(start).toISOString()}`,
+      `Backfill #${job.id} ${this.exchange} ${symbol} ${timeframe}: ${missing.length} missing ranges`,
     );
 
-    for await (const page of this.source.historyPages(
-      symbol,
-      timeframe,
-      start,
-      to,
-    )) {
-      job.inserted += await this.candles.upsertMany(symbolId, timeframe, page);
+    for (const range of missing) {
+      for await (const page of this.source.historyPages(
+        symbol,
+        timeframe,
+        range.from,
+        range.to,
+      )) {
+        job.inserted += await this.candles.upsertMany(symbolId, timeframe, page);
+      }
     }
     job.status = 'done';
     this.logger.log(`Backfill #${job.id} done: ${job.inserted} candles`);
