@@ -61,6 +61,9 @@ docker compose exec redis redis-cli XREVRANGE crypto-analyzer:candle.closed + - 
 
 ## Record paper signals
 
+Open **Paper** at `/paper` in the web app to review portfolios, recent executions,
+rejections, and manual pause status. Use **Refresh** to load the latest data.
+
 Set `PAPER_SIGNALS_ENABLED=true` and `TRADING_MODE=paper` in `.env`, then restart
 the worker. On first enablement the worker reads retained closed-candle events.
 New events come from `MARKET_DATA_SUBSCRIPTIONS`. EMA 12/26 needs at least 27

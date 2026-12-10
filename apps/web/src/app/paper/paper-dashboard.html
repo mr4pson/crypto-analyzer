@@ -1,0 +1,148 @@
+<header class="page-heading">
+  <div>
+    <h1>Paper trading</h1>
+    @if (data(); as page) {
+      @if (page.control; as control) {
+        <div class="control-status" aria-live="polite">
+          <p-tag [value]="control.paused ? 'Manual pause active' : 'Manual pause off'"
+            [severity]="control.paused ? 'warn' : 'secondary'" />
+          @if (control.changedAt !== null) {
+            <span class="muted">Changed {{ control.changedAt | date:'yyyy-MM-dd HH:mm':'UTC' }} UTC</span>
+          }
+        </div>
+      } @else {
+        <p class="control-status loss" role="alert">Could not load manual pause status.</p>
+      }
+    }
+  </div>
+  <p-button label="Refresh" icon="pi pi-refresh" severity="secondary" [outlined]="true"
+    [loading]="loading()" (onClick)="load()" />
+</header>
+
+<div class="paper-sections" [attr.aria-busy]="loading()">
+  @if (data(); as page) {
+    <section aria-labelledby="portfolios-heading">
+      <h2 id="portfolios-heading">Portfolios</h2>
+      @if (page.portfolios; as portfolios) {
+        <div class="portfolio-grid">
+          @for (portfolio of portfolios; track portfolio.quote) {
+            <article class="panel portfolio" [attr.aria-label]="portfolio.quote + ' portfolio'">
+              <div class="portfolio-heading">
+                <div>
+                  <h3>{{ portfolio.quote }}</h3>
+                  <p class="equity numeric">{{ portfolio.equity | number:'1.2-8' }}</p>
+                  <p class="muted peak">Peak {{ portfolio.peakEquity | number:'1.2-8' }}</p>
+                </div>
+                <span class="position-count">{{ portfolio.openPositions | number }} open</span>
+              </div>
+              <dl class="portfolio-metrics">
+                <div><dt>Cash</dt><dd>{{ portfolio.cash | number:'1.2-8' }}</dd></div>
+                <div><dt>Market value</dt><dd>{{ portfolio.marketValue | number:'1.2-8' }}</dd></div>
+                <div>
+                  <dt>Realized P&amp;L</dt>
+                  <dd [class.gain]="portfolio.realizedPnl > 0" [class.loss]="portfolio.realizedPnl < 0">
+                    {{ portfolio.realizedPnl | number:'1.2-8' }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Unrealized P&amp;L</dt>
+                  <dd [class.gain]="portfolio.unrealizedPnl > 0" [class.loss]="portfolio.unrealizedPnl < 0">
+                    {{ portfolio.unrealizedPnl | number:'1.2-8' }}
+                  </dd>
+                </div>
+              </dl>
+              <div class="drawdown" [class.limit-reached]="portfolio.drawdownLimitReached">
+                <p class="drawdown-label">
+                  <span>{{ portfolio.drawdownLimitReached ? 'Drawdown limit reached' : 'Drawdown' }}</span>
+                  <strong class="numeric">{{ portfolio.drawdownPct | number:'1.2-4' }}% / {{ portfolio.maxDrawdownPct | number:'1.0-4' }}%</strong>
+                </p>
+                <div class="drawdown-track" aria-hidden="true">
+                  <div [style.width.%]="portfolio.drawdownPct / portfolio.maxDrawdownPct * 100"></div>
+                </div>
+              </div>
+              <p class="updated muted">Updated {{ portfolio.updatedAt | date:'yyyy-MM-dd HH:mm':'UTC' }} UTC</p>
+            </article>
+          } @empty {
+            <p class="panel message">No paper portfolios yet.</p>
+          }
+        </div>
+      } @else {
+        <p class="panel message loss" role="alert">Could not load portfolios.</p>
+      }
+    </section>
+
+    <section aria-labelledby="executions-heading">
+      <h2 id="executions-heading">Recent executions</h2>
+      @if (page.fills; as fills) {
+        @if (fills.length) {
+          <div class="panel table-scroll" role="region" aria-labelledby="executions-heading" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Market</th><th scope="col">Side</th><th scope="col">Candle (UTC)</th>
+                  <th scope="col" class="numeric">Price</th><th scope="col" class="numeric">Quantity</th>
+                  <th scope="col" class="numeric">Fee</th><th scope="col" class="numeric">Realized P&amp;L</th>
+                  <th scope="col">Trigger</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (fill of fills; track fill.eventId + ':' + fill.side) {
+                  <tr>
+                    <td><strong>{{ fill.symbol }}</strong><span class="market-context muted">{{ fill.exchange | uppercase }} · {{ fill.timeframe }}</span></td>
+                    <td><p-tag [value]="fill.side === 'buy' ? 'Buy' : 'Sell'" [severity]="fill.side === 'buy' ? 'success' : 'secondary'" /></td>
+                    <td class="date">{{ fill.filledAt | date:'yyyy-MM-dd HH:mm':'UTC' }}</td>
+                    <td class="numeric">{{ fill.price | number:'1.2-8' }}</td>
+                    <td class="numeric">{{ fill.quantity | number:'1.0-12' }}</td>
+                    <td class="numeric">{{ fill.fee | number:'1.2-8' }}</td>
+                    <td class="numeric" [class.gain]="(fill.realizedPnl ?? 0) > 0" [class.loss]="(fill.realizedPnl ?? 0) < 0">
+                      {{ fill.realizedPnl === null ? '—' : (fill.realizedPnl | number:'1.2-8') }}
+                    </td>
+                    <td>{{ fill.executionReason === 'stop_loss' ? 'Stop loss' : 'Signal' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="panel message">No paper executions yet.</p>
+        }
+      } @else {
+        <p class="panel message loss" role="alert">Could not load executions.</p>
+      }
+    </section>
+
+    <section aria-labelledby="rejections-heading">
+      <h2 id="rejections-heading">Recent rejections</h2>
+      @if (page.rejections; as rejections) {
+        @if (rejections.length) {
+          <div class="panel table-scroll" role="region" aria-labelledby="rejections-heading" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Market</th><th scope="col">Candle (UTC)</th>
+                  <th scope="col">Signal</th><th scope="col">Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (rejection of rejections; track rejection.eventId) {
+                  <tr>
+                    <td><strong>{{ rejection.symbol }}</strong><span class="market-context muted">{{ rejection.exchange | uppercase }} · {{ rejection.timeframe }}</span></td>
+                    <td class="date">{{ rejection.openTime | date:'yyyy-MM-dd HH:mm':'UTC' }}</td>
+                    <td>{{ actionLabels[rejection.action] }}</td>
+                    <td>{{ rejectionLabels[rejection.reason] ?? rejection.reason }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="panel message">No paper rejections yet.</p>
+        }
+      } @else {
+        <p class="panel message loss" role="alert">Could not load rejections.</p>
+      }
+    </section>
+  } @else {
+    <p class="panel message" role="status">Loading paper activity…</p>
+  }
+</div>

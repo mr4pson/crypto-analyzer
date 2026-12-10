@@ -17,5 +17,9 @@ export const appRoutes: Route[] = [
     loadComponent: () =>
       import('./backtests/backtest-detail').then((m) => m.BacktestDetail),
   },
+  {
+    path: 'paper',
+    loadComponent: () => import('./paper/paper-dashboard').then((m) => m.PaperDashboard),
+  },
   { path: '**', redirectTo: '' },
 ];
