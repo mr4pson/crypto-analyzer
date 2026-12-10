@@ -7,6 +7,7 @@ import { Button } from 'primeng/button';
 export interface Health {
   status: string;
   tradingMode: string;
+  database: 'up' | 'down';
   time: string;
 }
 

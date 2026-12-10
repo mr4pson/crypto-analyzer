@@ -3,6 +3,13 @@
     @if (health(); as h) {
     <p-tag value="online" severity="success" />
     <p class="meta">Trading mode: <strong>{{ h.tradingMode }}</strong></p>
+    <p class="meta">
+      Database:
+      <p-tag
+        [value]="h.database"
+        [severity]="h.database === 'up' ? 'success' : 'danger'"
+      />
+    </p>
     <p class="meta">Server time: {{ h.time }}</p>
     } @else {
     <p-tag [value]="error() ?? 'loading'" severity="danger" />

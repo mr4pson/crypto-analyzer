@@ -1,0 +1,61 @@
+import { z } from 'zod';
+
+const bool = z
+  .enum(['true', 'false', '1', '0'])
+  .transform((v) => v === 'true' || v === '1');
+
+const schema = z
+  .object({
+    NODE_ENV: z
+      .enum(['development', 'test', 'production'])
+      .default('development'),
+    TRADING_MODE: z.enum(['paper', 'live']).default('paper'),
+    /** Second lock: live trading needs both TRADING_MODE=live and this flag. */
+    ALLOW_LIVE_TRADING: bool.default(false),
+    EXCHANGE: z.string().min(1).default('binance'),
+    EXCHANGE_API_KEY: z.string().default(''),
+    EXCHANGE_API_SECRET: z.string().default(''),
+    DATABASE_URL: z
+      .string()
+      .min(1)
+      .default('mysql://crypto:crypto@localhost:3306/crypto_analyzer'),
+    REDIS_URL: z.string().min(1).default('redis://localhost:6379'),
+    PORT: z.coerce.number().int().positive().optional(),
+  })
+  .superRefine((env, ctx) => {
+    if (env.TRADING_MODE === 'live') {
+      if (!env.ALLOW_LIVE_TRADING) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['ALLOW_LIVE_TRADING'],
+          message: 'TRADING_MODE=live requires ALLOW_LIVE_TRADING=true',
+        });
+      }
+      if (!env.EXCHANGE_API_KEY || !env.EXCHANGE_API_SECRET) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['EXCHANGE_API_KEY'],
+          message:
+            'live mode requires EXCHANGE_API_KEY and EXCHANGE_API_SECRET',
+        });
+      }
+    }
+  });
+
+export type AppEnv = z.infer<typeof schema>;
+
+/** Validates raw environment variables. Throws a readable error on failure. */
+export function parseEnv(raw: Record<string, unknown>): AppEnv {
+  // Treat empty strings (e.g. `FOO=` in .env) as unset so defaults apply.
+  const cleaned = Object.fromEntries(
+    Object.entries(raw).filter(([, v]) => v !== undefined && v !== ''),
+  );
+  const result = schema.safeParse(cleaned);
+  if (!result.success) {
+    const details = result.error.issues
+      .map((i) => `  - ${i.path.join('.') || '(root)'}: ${i.message}`)
+      .join('\n');
+    throw new Error(`Invalid environment configuration:\n${details}`);
+  }
+  return result.data;
+}

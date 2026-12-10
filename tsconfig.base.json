@@ -19,7 +19,8 @@
       "@crypto-analyzer/strategy": ["./libs/strategy/src/index.ts"],
       "@crypto-analyzer/backtest": ["./libs/backtest/src/index.ts"],
       "@crypto-analyzer/exchange": ["./libs/exchange/src/index.ts"],
-      "@crypto-analyzer/data-access": ["./libs/data-access/src/index.ts"]
+      "@crypto-analyzer/data-access": ["./libs/data-access/src/index.ts"],
+      "@crypto-analyzer/config": ["./libs/config/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

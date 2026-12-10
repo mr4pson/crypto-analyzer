@@ -14,8 +14,9 @@
   - Docker и не-Docker запуск настроены (`docker-compose.yml`, `docker/`, `.env.example`, `README.md`, скрипты `yarn dev|infra:up|docker:up`).
   - Проверено: `yarn nx run-many -t test lint typecheck` — 24/24 ок; `build` api/worker/web ок; собранный api отвечает `GET /api/health` 200.
   - НЕ проверено: Docker-файлы и compose (Docker не установлен), подключение к MySQL/Redis (кода подключения ещё нет), `yarn dev` целиком.
-- **Следующий шаг:** (1) `git init` и первый коммит (по согласованию с пользователем); (2) конфиг/ENV-модуль в Nest (читать `.env`: `DATABASE_URL`, `REDIS_URL`, `TRADING_MODE`); (3) слой БД в `libs/data-access` (миграции: `symbols`, `candles`) и подключение MySQL; (4) этап 1 — загрузка истории BTC/USDT через CCXT в `libs/exchange` + MarketData в `apps/worker`.
-- **Блокеры / открытые вопросы:** Docker не установлен (нужен для `yarn infra:up`) — либо поставить Docker, либо локальные MySQL 8 + Redis. Выбор ORM (Prisma/TypeORM/Drizzle/Kysely) не сделан. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
+- **Сделано сверх этапа 0:** git инициализирован (ветка `main`, автор коммитов — плейсхолдер «Antigravity Agent», при желании сменить `git commit --amend --reset-author`); `libs/config` (zod-валидация env, `loadEnv()`, жёсткая блокировка live: нужны `TRADING_MODE=live` + `ALLOW_LIVE_TRADING=true` + ключи); `libs/data-access` на **Kysely + mysql2** (схема, миграция `001_init` для `symbols`/`candles`, `SymbolRepository`, `CandleRepository` с батч-upsert/range/latestOpenTime, Nest `DatabaseModule`). Worker применяет миграции при старте; `/api/health` показывает `database: up|down`.
+- **Следующий шаг:** (1) пользователь ставит Docker Desktop (выбран способ запуска), затем `yarn infra:up` и первый реальный прогон: `yarn dev`, убедиться что worker применил миграции, а health показывает `database: up`; (2) интеграционные тесты репозиториев на реальном MySQL (сейчас только проверка сгенерированного SQL через DummyDriver); (3) этап 1 — `CcxtMarketData` в `libs/exchange` (история BTC/USDT 1m/5m/1h, постраничная загрузка, resume через `latestOpenTime`) и `BackfillService` в `apps/worker`; (4) Redis/BullMQ подключить, когда понадобятся очереди.
+- **Блокеры / открытые вопросы:** Docker ещё не установлен на машине пользователя (агент не может его установить без прав/перезагрузки) — MySQL/Redis сейчас недоступны, живая работа с БД НЕ проверялась. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
 
 ## 2. Принятые решения
 
@@ -34,6 +35,10 @@
 | 2026-12-10 | Алиасы libs: `@crypto-analyzer/<lib>`; не-buildable libs                                                                          | Простота, исходники потребляются приложениями                                                                |
 | 2026-12-10 | Тесты — Vitest везде                                                                                                              | Дефолт Angular 22 / Nest 12 (ESM)                                                                            |
 | 2026-12-10 | Запуск и с Docker, и без: приложения зависят только от `DATABASE_URL`/`REDIS_URL`                                                 | Требование пользователя                                                                                      |
+| 2026-12-10 | Запуск окружения: Docker (compose)                                                                                                | Выбор пользователя (но Docker ещё надо установить)                                                           |
+| 2026-12-10 | БД-доступ: **Kysely** + mysql2, миграции в коде (`kysely/migration`), без ORM                                                     | Выбор пользователя; типобезопасный SQL, удобный upsert для свечей                                            |
+| 2026-12-10 | Конфиг: zod + `process.loadEnvFile`, реальные env-переменные приоритетнее `.env`; `@nestjs/config` не используется                | Меньше зависимостей; Docker передаёт env напрямую                                                            |
+| 2026-12-10 | Live-торговля — двойной замок: `TRADING_MODE=live` И `ALLOW_LIVE_TRADING=true` И ключи                                            | Безопасность                                                                                                 |
 
 ## 3. Архитектура (целевая)
 
@@ -65,6 +70,17 @@ libs/
 - Порты: api 3000, worker 3001, web dev 4200, web в Docker 8080, MySQL 3306, Redis 6379.
 
 ## 5. Журнал (новые записи сверху)
+
+### 2026-12-10 22:30 — Agent: Antigravity (Claude Sonnet 5.5)
+
+- `git init -b main` + первый коммит scaffold (убран случайный `api.out.log`, добавлен `.gitattributes` с `eol=lf`).
+- Установлены `kysely`, `mysql2`, `zod` (`@nestjs/config` ставился и был удалён).
+- Создана lib `config` (`@nx/js:library`, теги `scope:server,type:infra`) и наполнена `data-access` (см. «Сделано сверх этапа 0»). Kysely 0.29: `Migrator` импортируется из `kysely/migration`, а не из `kysely`.
+- api/worker: `AppModule` вызывает `loadEnv()` и `DatabaseModule.forRoot(DATABASE_URL)`; api health проверяет БД через `pingDb`; worker запускает `MigrationService`.
+- web: дашборд показывает статус БД.
+- Проверено: `test lint typecheck build` по 10 проектам успешно; собранный api без MySQL отвечает 200 и `database: "down"`.
+- **Не проверено:** реальное подключение к MySQL, миграции на живой БД, Docker.
+- Коммит этой работы сделан отдельным коммитом после scaffold.
 
 ### 2026-12-10 22:17 — Agent: Antigravity (Claude Sonnet 5.5)
 
