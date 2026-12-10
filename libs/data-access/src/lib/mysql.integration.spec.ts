@@ -48,6 +48,11 @@ it.skipIf(!databaseUrl)(
           candle(2),
           updated,
         ]);
+        const streamed: Candle[] = [];
+        for await (const row of candles.streamRange(id, '1m', 2 * minute, 5 * minute)) {
+          streamed.push(row);
+        }
+        expect(streamed).toEqual([candle(2), updated]);
         expect(await candles.latestOpenTime(id, '1m')).toBe(5 * minute);
         expect(await candles.missingRanges(id, '1m', 0, 7 * minute)).toEqual([
           { from: 0, to: 2 * minute },

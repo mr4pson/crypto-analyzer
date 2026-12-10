@@ -5,6 +5,7 @@ import {
 } from '@crypto-analyzer/core';
 import { sql } from 'kysely';
 import type { Db } from './database';
+import type { CandlesTable } from './schema';
 
 const CHUNK = 1000;
 
@@ -50,23 +51,36 @@ export class CandleRepository {
     from: number,
     to: number,
   ): Promise<Candle[]> {
-    const rows = await this.db
+    const rows = await this.rangeQuery(symbolId, timeframe, from, to).execute();
+    return rows.map(toCandle);
+  }
+
+  /** The same range as a stream for aggregating large histories. */
+  async *streamRange(
+    symbolId: number,
+    timeframe: Timeframe,
+    from: number,
+    to: number,
+  ): AsyncGenerator<Candle> {
+    for await (const row of this.rangeQuery(symbolId, timeframe, from, to).stream()) {
+      yield toCandle(row);
+    }
+  }
+
+  private rangeQuery(
+    symbolId: number,
+    timeframe: Timeframe,
+    from: number,
+    to: number,
+  ) {
+    return this.db
       .selectFrom('candles')
       .selectAll()
       .where('symbol_id', '=', symbolId)
       .where('timeframe', '=', timeframe)
       .where('open_time', '>=', from)
       .where('open_time', '<', to)
-      .orderBy('open_time', 'asc')
-      .execute();
-    return rows.map((r) => ({
-      openTime: Number(r.open_time),
-      open: Number(r.open),
-      high: Number(r.high),
-      low: Number(r.low),
-      close: Number(r.close),
-      volume: Number(r.volume),
-    }));
+      .orderBy('open_time', 'asc');
   }
 
   /** Missing spans in [from, to), in chronological order. */
@@ -116,4 +130,15 @@ export class CandleRepository {
       .executeTakeFirst();
     return row?.t == null ? null : Number(row.t);
   }
+}
+
+function toCandle(row: CandlesTable): Candle {
+  return {
+    openTime: Number(row.open_time),
+    open: Number(row.open),
+    high: Number(row.high),
+    low: Number(row.low),
+    close: Number(row.close),
+    volume: Number(row.volume),
+  };
 }

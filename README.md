@@ -87,6 +87,13 @@ the quote currency, Sharpe is calculated per candle with a zero risk-free rate,
 and undefined metrics are returned as `null`. Fee and slippage inputs are
 fractions, so `0.001` represents 0.1% per fill.
 
+Set `aggregateFrom = '1m'` in the PowerShell request to build the chosen
+timeframe from stored minute candles. For example, use `timeframe = '5m'`,
+`from = '2026-12-08T20:30:00Z'`, and `to = '2026-12-10T20:25:00Z'`
+with the sample data above. Align both timestamps to the target timeframe
+in UTC. A missing minute causes the run to fail with an incomplete history error.
+The run details show which candle source was used.
+
 ## Commands
 
 | Command                                | What it does                                       |

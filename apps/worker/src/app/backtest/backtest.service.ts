@@ -4,7 +4,7 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { runBacktest, type BacktestConfig } from '@crypto-analyzer/backtest';
-import { timeframeToMs } from '@crypto-analyzer/core';
+import { aggregateCandles, timeframeToMs } from '@crypto-analyzer/core';
 import {
   BacktestRunRepository,
   CandleRepository,
@@ -16,6 +16,7 @@ export interface BacktestRequest extends BacktestConfig {
   exchange: string;
   from: number;
   to: number;
+  aggregateFrom?: '1m';
   strategy: { id: 'ema-cross'; fast: number; slow: number };
 }
 
@@ -52,8 +53,20 @@ export class BacktestService {
   }
 
   private async calculate(symbolId: number, request: BacktestRequest) {
-    const { timeframe, from, to, strategy } = request;
-    const candles = await this.candles.range(symbolId, timeframe, from, to);
+    const { timeframe, from, to, strategy, aggregateFrom } = request;
+    const candles = aggregateFrom
+      ? await aggregateCandles(
+          this.candles.streamRange(symbolId, aggregateFrom, from, to),
+          aggregateFrom,
+          timeframe,
+        )
+      : await this.candles.range(symbolId, timeframe, from, to);
+    const step = timeframeToMs(timeframe);
+    if (aggregateFrom && candles.length !== (to - from) / step) {
+      throw new UnprocessableEntityException(
+        'Minute candle history is incomplete for the requested aggregation period',
+      );
+    }
     const first = candles[0];
     const last = candles[candles.length - 1];
     if (!first || !last || candles.length < strategy.slow + 2) {
@@ -61,7 +74,6 @@ export class BacktestService {
         `At least ${strategy.slow + 2} candles are required for this EMA configuration`,
       );
     }
-    const step = timeframeToMs(timeframe);
     const hasGap =
       first.openTime - from >= step ||
       to - last.openTime > step ||

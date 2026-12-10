@@ -59,6 +59,9 @@
     <dl class="parameters">
       <div><dt>From (UTC)</dt><dd>{{ detail.parameters.from | date:'yyyy-MM-dd HH:mm':'UTC' }}</dd></div>
       <div><dt>To (UTC)</dt><dd>{{ detail.parameters.to | date:'yyyy-MM-dd HH:mm':'UTC' }}</dd></div>
+      @if (detail.parameters.aggregateFrom; as source) {
+        <div><dt>Candle source</dt><dd>Aggregated from {{ source }}</dd></div>
+      }
       <div><dt>Initial balance</dt><dd>{{ detail.parameters.initialCash | number:'1.2-2' }}</dd></div>
       <div><dt>Taker fee</dt><dd>{{ detail.parameters.fees.takerFee * 100 | number:'1.2-4' }}%</dd></div>
       <div><dt>Slippage</dt><dd>{{ detail.parameters.fees.slippage * 100 | number:'1.2-4' }}%</dd></div>

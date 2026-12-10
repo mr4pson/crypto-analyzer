@@ -26,6 +26,7 @@ const body = z
     exchange: name.optional(),
     symbol: name,
     timeframe: z.enum(TIMEFRAMES),
+    aggregateFrom: z.literal('1m').optional(),
     from: utcTimestamp,
     to: utcTimestamp,
     strategy: z
@@ -62,7 +63,25 @@ const body = z
       path: ['to'],
       message: `The period must span at most ${MAX_CANDLES} candles`,
     },
-  );
+  )
+  .superRefine(({ aggregateFrom, timeframe, from, to }, ctx) => {
+    if (!aggregateFrom) return;
+    const step = timeframeToMs(timeframe);
+    if (timeframe === aggregateFrom) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['timeframe'],
+        message: 'The target timeframe must be larger than 1m',
+      });
+    }
+    if (from % step !== 0 || to % step !== 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['from'],
+        message: 'from and to must match UTC target timeframe boundaries',
+      });
+    }
+  });
 
 @Controller('backtest')
 export class BacktestController {

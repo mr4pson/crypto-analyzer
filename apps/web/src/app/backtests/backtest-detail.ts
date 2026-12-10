@@ -18,6 +18,7 @@ interface BacktestDetailResponse {
     exchange: string;
     symbol: string;
     timeframe: Timeframe;
+    aggregateFrom?: '1m';
     from: number;
     to: number;
     strategy: { fast: number; slow: number };

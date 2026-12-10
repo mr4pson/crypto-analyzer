@@ -20,7 +20,7 @@ const request: BacktestRequest = {
   fees: { makerFee: 0, takerFee: 0.001, slippage: 0.0005 },
 };
 
-function setup(minutes: number[]) {
+function setup(minutes: number[], backtestRequest = request) {
   const rows: Candle[] = minutes.map((index) => ({
     openTime: index * minute,
     open: 10,
@@ -30,14 +30,19 @@ function setup(minutes: number[]) {
     volume: 1,
   }));
   const symbols = { findId: vi.fn().mockResolvedValue(7) };
-  const candles = { range: vi.fn().mockResolvedValue(rows) };
+  const candles = {
+    range: vi.fn().mockResolvedValue(rows),
+    streamRange: vi.fn(async function* () {
+      yield* rows;
+    }),
+  };
   const runs = {
     create: vi.fn().mockResolvedValue({ ...saved, status: 'queued' }),
     findById: vi.fn().mockResolvedValue({
       ...saved,
       symbolId: 7,
       status: 'queued',
-      request,
+      request: backtestRequest,
       result: null,
       error: null,
     }),
@@ -75,6 +80,45 @@ describe('BacktestService', () => {
       saved.runId,
       expect.objectContaining({ candleCount: 7, finalEquity: 1_000 }),
     );
+  });
+
+  it('streams minute candles and backtests the requested target timeframe', async () => {
+    const aggregateRequest: BacktestRequest = {
+      ...request,
+      from: 0,
+      to: 20 * minute,
+      timeframe: '5m',
+      aggregateFrom: '1m',
+    };
+    const minutes = Array.from({ length: 20 }, (_, index) => index);
+    const { service, candles, runs } = setup(minutes, aggregateRequest);
+    await service.process(saved.runId);
+    expect(candles.streamRange).toHaveBeenCalledWith(7, '1m', 0, 20 * minute);
+    expect(candles.range).not.toHaveBeenCalled();
+    expect(runs.complete).toHaveBeenCalledWith(
+      saved.runId,
+      expect.objectContaining({
+        parameters: aggregateRequest,
+        candleCount: 4,
+        firstOpenTime: 0,
+        lastOpenTime: 15 * minute,
+      }),
+    );
+  });
+
+  it('fails an aggregated run with a missing source candle', async () => {
+    const { service, runs } = setup(
+      Array.from({ length: 25 }, (_, index) => index).filter(
+        (index) => index !== 7,
+      ),
+      { ...request, from: 0, to: 25 * minute, timeframe: '5m', aggregateFrom: '1m' },
+    );
+    await service.process(saved.runId);
+    expect(runs.fail).toHaveBeenCalledWith(
+      saved.runId,
+      expect.stringContaining('Minute candle history is incomplete'),
+    );
+    expect(runs.complete).not.toHaveBeenCalled();
   });
 
   it.each([
