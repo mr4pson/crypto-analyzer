@@ -71,6 +71,12 @@
       }
     </section>
 
+    @if (page.portfolios; as portfolios) {
+      @if (portfolios.length) {
+        <app-paper-portfolio-history [portfolios]="portfolios" />
+      }
+    }
+
     <section aria-labelledby="executions-heading">
       <h2 id="executions-heading">Recent executions</h2>
       @if (page.fills; as fills) {

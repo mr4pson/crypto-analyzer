@@ -6,6 +6,7 @@ import type { Side, SignalAction, Timeframe } from '@crypto-analyzer/core';
 import { Button } from 'primeng/button';
 import { Tag } from 'primeng/tag';
 import { catchError, finalize, forkJoin, map, of } from 'rxjs';
+import { PaperPortfolioHistory } from './paper-portfolio-history';
 
 interface Portfolio {
   quote: string;
@@ -59,7 +60,7 @@ interface PaperData {
 
 @Component({
   selector: 'app-paper-dashboard',
-  imports: [DatePipe, DecimalPipe, UpperCasePipe, Button, Tag],
+  imports: [DatePipe, DecimalPipe, UpperCasePipe, Button, Tag, PaperPortfolioHistory],
   templateUrl: './paper-dashboard.html',
   styleUrl: './paper-dashboard.scss',
 })

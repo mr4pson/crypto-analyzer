@@ -35,10 +35,16 @@ describe('PaperDashboard', () => {
     ] });
     http.expectOne('/api/paper/control').flush({ paused: true, changedAt: time });
     await fixture.whenStable();
+    http.expectOne('/api/paper/portfolios/USDT/history').flush({ points: [
+      { eventId: '41', observedAt: time - 60_000, equity: 1000, drawdownPct: 0 },
+      { eventId: '42', observedAt: time, equity: 940, drawdownPct: 6 },
+    ] });
+    await fixture.whenStable();
 
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Manual pause active');
     expect(element.textContent).toContain('Drawdown limit reached');
+    expect(element.querySelectorAll('app-paper-history-chart')).toHaveLength(2);
     expect(element.textContent).toContain('2026-12-10 23:51');
     const rows = element.querySelectorAll('[aria-labelledby="executions-heading"] tbody tr');
     expect(rows).toHaveLength(2);

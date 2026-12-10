@@ -1,0 +1,41 @@
+<section aria-labelledby="paper-history-heading">
+  <header>
+    <h2 id="paper-history-heading">Portfolio history</h2>
+    @if (portfolios().length > 1) {
+      <label>
+        Currency
+        <select [value]="quote() ?? ''" (change)="selectQuote($event)">
+          @for (portfolio of portfolios(); track portfolio.quote) {
+            <option [value]="portfolio.quote">{{ portfolio.quote }}</option>
+          }
+        </select>
+      </label>
+    }
+  </header>
+  @let view = history();
+  <div class="history-panel" [attr.aria-busy]="view.status === 'loading'">
+    @if (view.status === 'ready') {
+      @if (view.points.length) {
+        <div class="chart-grid">
+          <app-paper-history-chart [points]="view.points" metric="equity" [selectedIndex]="selectedIndex()" />
+          <app-paper-history-chart [points]="view.points" metric="drawdownPct" [selectedIndex]="selectedIndex()" />
+        </div>
+        <div class="inspection">
+          @let selectedDate = (view.points[selectedIndex()].observedAt | date:'yyyy-MM-dd HH:mm':'UTC') + ' UTC';
+          @if (view.points.length > 1) {
+            <label for="paper-valuation-point">Valuation</label>
+            <input id="paper-valuation-point" type="range" min="0" [max]="view.points.length - 1"
+              [value]="selectedIndex()" (input)="inspect($event)" [attr.aria-valuetext]="selectedDate" />
+          }
+          <span>{{ selectedDate }}</span>
+        </div>
+      } @else {
+        <p>No saved valuations for {{ quote() }} yet.</p>
+      }
+    } @else if (view.status === 'error') {
+      <p class="error" role="alert">Could not load portfolio history.</p>
+    } @else {
+      <p role="status">Loading portfolio history…</p>
+    }
+  </div>
+</section>

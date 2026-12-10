@@ -2,7 +2,7 @@ import { timeframeToMs, type Candle, type CandleClosedEvent, type SignalAction }
 import { sql, type Selectable, type SqlBool } from 'kysely';
 import type { Db } from './database';
 import { paperEntryControl } from './paper-entry-control.repository';
-import { openPaperEntries, paperQuote, refreshPaperPortfolio } from './paper-portfolio';
+import { openPaperEntries, paperDrawdownPct, paperQuote, refreshPaperPortfolio } from './paper-portfolio';
 import type { PaperFillsTable, PaperRejectionReason } from './schema';
 
 type Fill = Omit<Selectable<PaperFillsTable>, 'candle_event_id' | 'signal_event_id' | 'symbol_id' | 'timeframe' | 'filled_at'>;
@@ -150,7 +150,9 @@ export class PaperExecutionRepository {
         .set({ paper_processed: 1 }).where('id', '=', eventId).execute();
       if (portfolioUpdate) {
         const { quote, realizedPnlChanged } = portfolioUpdate;
-        await refreshPaperPortfolio(transaction, quote, initialCapital, realizedPnlChanged ? 'exit' : 'mark');
+        await refreshPaperPortfolio(transaction, quote, initialCapital, realizedPnlChanged ? 'exit' : 'mark', {
+          eventId, candleClosedAt: filledAt + timeframeToMs(candle.timeframe),
+        });
       }
     });
   }
@@ -208,10 +210,24 @@ export class PaperExecutionRepository {
         quote: row.quote, initialCapital, realizedPnl, marketValue, equity, peakEquity,
         cash: initialCapital + realizedPnl - openCost,
         unrealizedPnl: marketValue - openCost,
-        drawdownPct: (peakEquity - equity) / peakEquity * 100,
+        drawdownPct: paperDrawdownPct(equity, peakEquity),
         maxDrawdownPct, drawdownLimitReached: Number(row.drawdown_limit_reached) === 1,
         openPositions: row.open_positions,
         updatedAt: Number(row.updated_at),
+      };
+    });
+  }
+
+  async portfolioHistory(quote: string, limit: number) {
+    const rows = await this.db.selectFrom('paper_portfolio_history')
+      .select(['candle_event_id', 'observed_at', 'equity', 'peak_equity'])
+      .where('quote', '=', quote).orderBy('id', 'desc').limit(limit).execute();
+    return rows.reverse().map((row) => {
+      const equity = Number(row.equity);
+      const peakEquity = Number(row.peak_equity);
+      return {
+        eventId: String(row.candle_event_id), observedAt: Number(row.observed_at), equity, peakEquity,
+        drawdownPct: paperDrawdownPct(equity, peakEquity),
       };
     });
   }

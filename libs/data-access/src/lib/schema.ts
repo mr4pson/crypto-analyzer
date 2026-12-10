@@ -121,6 +121,15 @@ export interface PaperEntryControlHistoryTable {
   reason: string | null;
 }
 
+export interface PaperPortfolioHistoryTable {
+  id: Generated<number>;
+  quote: string;
+  candle_event_id: number;
+  observed_at: number;
+  equity: number | string;
+  peak_equity: number | string;
+}
+
 export interface Database {
   symbols: SymbolsTable;
   candles: CandlesTable;
@@ -134,4 +143,5 @@ export interface Database {
   paper_portfolios: PaperPortfoliosTable;
   paper_entry_control: PaperEntryControlTable;
   paper_entry_control_history: PaperEntryControlHistoryTable;
+  paper_portfolio_history: PaperPortfolioHistoryTable;
 }

@@ -5,6 +5,10 @@ export function paperQuote(symbol: string): string | undefined {
   return /^[^/:]+\/([A-Z0-9]{1,32})$/i.exec(symbol)?.[1].toUpperCase();
 }
 
+export function paperDrawdownPct(equity: number, peakEquity: number): number {
+  return (peakEquity - equity) / peakEquity * 100;
+}
+
 export function openPaperEntries(db: Db, quote: string) {
   return db.selectFrom('paper_fills as entry')
     .innerJoin('symbols as s', 's.id', 'entry.symbol_id')
@@ -20,6 +24,7 @@ export function openPaperEntries(db: Db, quote: string) {
 /** Runs under the quote currency's transaction lock, after the candle has been marked processed. */
 export async function refreshPaperPortfolio(
   db: Db, quote: string, initialCapital: number, reason: 'initialize' | 'mark' | 'exit',
+  observation?: { eventId: number; candleClosedAt: number },
 ): Promise<void> {
   const previous = await db.selectFrom('paper_portfolios')
     .select(['initial_capital', 'realized_pnl', 'peak_equity'])
@@ -64,6 +69,16 @@ export async function refreshPaperPortfolio(
   };
   await db.insertInto('paper_portfolios').values({ quote, initial_capital: capital, ...snapshot })
     .onDuplicateKeyUpdate(snapshot).execute();
+
+  if (observation) {
+    const last = await db.selectFrom('paper_portfolio_history').select('observed_at')
+      .where('quote', '=', quote).orderBy('id', 'desc').limit(1).executeTakeFirst();
+    // Different markets can settle out of timestamp order. An observed valuation never goes backwards.
+    const observedAt = Math.max(Number(last?.observed_at ?? 0), observation.candleClosedAt);
+    await db.insertInto('paper_portfolio_history').values({
+      quote, candle_event_id: observation.eventId, observed_at: observedAt, equity, peak_equity: snapshot.peak_equity,
+    }).execute();
+  }
 }
 
 async function totalRealizedPnl(db: Db, quote: string): Promise<number> {

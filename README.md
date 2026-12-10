@@ -63,6 +63,10 @@ docker compose exec redis redis-cli XREVRANGE crypto-analyzer:candle.closed + - 
 
 Open **Paper** at `/paper` in the web app to review portfolios, recent executions,
 rejections, and manual pause status. Use **Refresh** to load the latest data.
+**Portfolio history** charts the latest 240 saved equity and drawdown values
+for the selected currency. The valuation slider shows the figures at a
+specific point in time. History starts with the first candle valuation saved
+by this version.
 
 Set `PAPER_SIGNALS_ENABLED=true` and `TRADING_MODE=paper` in `.env`, then restart
 the worker. On first enablement the worker reads retained closed-candle events.
@@ -119,6 +123,7 @@ both the configured limit and whether the saved valuation has reached it.
 
 ```powershell
 Invoke-RestMethod 'http://localhost:3000/api/paper/portfolios?limit=20'
+Invoke-RestMethod 'http://localhost:3000/api/paper/portfolios/USDT/history?limit=240'
 ```
 
 ### Pause new paper entries

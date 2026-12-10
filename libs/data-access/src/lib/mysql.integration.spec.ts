@@ -4,6 +4,7 @@ import { BacktestRunRepository } from './backtest-run.repository';
 import { CandleRepository } from './candle.repository';
 import { createDb } from './database';
 import { runMigrations } from './migrations';
+import { PaperExecutionRepository } from './paper-execution.repository';
 import { refreshPaperPortfolio } from './paper-portfolio';
 import { SymbolRepository } from './symbol.repository';
 
@@ -165,22 +166,26 @@ it.skipIf(!databaseUrl)('values open paper positions from processed closes and p
       expect(Number((await portfolio()).equity)).toBe(999);
       await addMark(2, 130, 1);
       await addMark(5, 1_000, 0);
-      await refreshPaperPortfolio(trx, quote, 1_000, 'mark');
+      await refreshPaperPortfolio(trx, quote, 1_000, 'mark', { eventId: eventId + 2, candleClosedAt: 3 * minute });
       expect(Number((await portfolio()).equity)).toBe(1_059);
       await addMark(3, 110, 1);
       await addMark(4, 0, 1);
-      await refreshPaperPortfolio(trx, quote, 1_000, 'mark');
+      await refreshPaperPortfolio(trx, quote, 1_000, 'mark', { eventId: eventId + 3, candleClosedAt: 2 * minute });
       expect(Number((await portfolio()).equity)).toBe(1_019);
 
       await trx.insertInto('paper_fills').values({
         ...fill, candle_event_id: eventId + 1, price: 110, realized_pnl: 18, filled_at: 4 * minute, side: 'sell',
       }).execute();
-      await refreshPaperPortfolio(trx, quote, 1_000, 'exit');
+      await refreshPaperPortfolio(trx, quote, 1_000, 'exit', { eventId: eventId + 4, candleClosedAt: 5 * minute });
       const closed = await portfolio();
       expect(closed.open_positions).toBe(0);
       expect(Number(closed.market_value)).toBe(0);
       expect(Number(closed.equity)).toBe(1_018);
       expect(Number(closed.peak_equity)).toBe(1_059);
+      const history = await new PaperExecutionRepository(trx).portfolioHistory(quote, 2);
+      expect(history.map(({ observedAt, equity, peakEquity }) => [observedAt, equity, peakEquity]))
+        .toEqual([[3 * minute, 1_019, 1_059], [5 * minute, 1_018, 1_059]]);
+      expect(history[1].drawdownPct).toBeCloseTo(41 / 1_059 * 100);
     } finally {
       await trx.rollback().execute();
     }

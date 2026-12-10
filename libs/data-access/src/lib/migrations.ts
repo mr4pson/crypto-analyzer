@@ -300,6 +300,22 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('paper_entry_control').execute();
     },
   },
+  '013_paper_portfolio_history': {
+    async up(db: Kysely<unknown>) {
+      await db.schema.createTable('paper_portfolio_history').ifNotExists()
+        .addColumn('id', 'bigint', (c) => c.primaryKey().autoIncrement())
+        .addColumn('quote', 'varchar(32)', (c) => c.notNull())
+        .addColumn('candle_event_id', 'bigint', (c) => c.notNull().unique())
+        .addColumn('observed_at', 'bigint', (c) => c.notNull())
+        .addColumn('equity', sql`decimal(38,12)`, (c) => c.notNull())
+        .addColumn('peak_equity', sql`decimal(38,12)`, (c) => c.notNull())
+        .addIndex('ix_paper_portfolio_history_quote', ['quote', 'id'])
+        .execute();
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.dropTable('paper_portfolio_history').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {
