@@ -19,11 +19,16 @@ export interface CandlesTable {
   volume: number | string;
 }
 
+export type BacktestRunStatus = 'queued' | 'running' | 'completed' | 'failed';
+
 export interface BacktestRunsTable {
   id: string;
   symbol_id: number;
   created_at: number;
-  result: ColumnType<string, string, never>;
+  status: Generated<BacktestRunStatus>;
+  request: ColumnType<string | null, string | null, never>;
+  result: string | null;
+  error: string | null;
 }
 
 export interface Database {

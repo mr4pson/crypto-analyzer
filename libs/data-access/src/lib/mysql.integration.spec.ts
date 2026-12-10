@@ -68,8 +68,21 @@ it.skipIf(!databaseUrl)(
             sharpePerBar: null,
           },
         };
-        const saved = await runs.save(id, result);
-        expect(await runs.findById(saved.runId)).toEqual({ ...saved, result });
+        const saved = await runs.create(id, result.parameters);
+        expect(await runs.pendingIds()).toContain(saved.runId);
+        await runs.markRunning(saved.runId);
+        expect(await runs.findById(saved.runId)).toMatchObject({ status: 'running' });
+        await runs.complete(saved.runId, result);
+        await runs.fail(saved.runId, 'A retry cannot overwrite a completed run');
+        expect(await runs.findById(saved.runId)).toEqual({
+          ...saved,
+          symbolId: id,
+          status: 'completed',
+          request: result.parameters,
+          result,
+          error: null,
+        });
+        expect(await runs.pendingIds()).not.toContain(saved.runId);
         expect(await runs.findById(randomUUID())).toBeUndefined();
       } finally {
         await transaction.rollback().execute();

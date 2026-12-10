@@ -14,6 +14,7 @@ import {
   HISTORY_SOURCE,
 } from './backfill/backfill.service';
 import { BacktestController } from './backtest/backtest.controller';
+import { BacktestQueue } from './backtest/backtest.queue';
 import { BacktestService } from './backtest/backtest.service';
 import { MigrationService } from './migration.service';
 
@@ -27,6 +28,7 @@ const env = loadEnv();
     MigrationService,
     BackfillService,
     BacktestService,
+    BacktestQueue,
     { provide: APP_ENV, useValue: env },
     { provide: EXCHANGE_ID, useValue: env.EXCHANGE },
     {

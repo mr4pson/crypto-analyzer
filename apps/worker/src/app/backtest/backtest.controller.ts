@@ -4,6 +4,7 @@ import {
   Controller,
   Get,
   HttpCode,
+  HttpStatus,
   Inject,
   Param,
   ParseUUIDPipe,
@@ -71,11 +72,11 @@ export class BacktestController {
   ) {}
 
   @Post()
-  @HttpCode(200)
-  run(@Body() raw: unknown) {
+  @HttpCode(HttpStatus.ACCEPTED)
+  enqueue(@Body() raw: unknown) {
     const { success, data, error } = body.safeParse(raw);
     if (!success) throw new BadRequestException(error.issues);
-    return this.backtest.run({
+    return this.backtest.enqueue({
       ...data,
       exchange: data.exchange ?? this.env.EXCHANGE,
     });

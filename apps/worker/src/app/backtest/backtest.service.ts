@@ -27,13 +27,32 @@ export class BacktestService {
     private readonly runs: BacktestRunRepository,
   ) {}
 
-  async run(request: BacktestRequest) {
-    const { exchange, symbol, timeframe, from, to, strategy } = request;
+  async enqueue(request: BacktestRequest) {
+    const { exchange, symbol } = request;
     const symbolId = await this.symbols.findId(exchange, symbol);
     if (symbolId === undefined) {
       throw new NotFoundException(`No candle history for ${exchange} ${symbol}`);
     }
+    return this.runs.create(symbolId, request);
+  }
 
+  async process(runId: string): Promise<void> {
+    const run = await this.runs.findById<BacktestRequest>(runId);
+    if (!run || run.status === 'completed' || run.status === 'failed') return;
+    if (!run.request) throw new Error('Backtest request is missing');
+
+    await this.runs.markRunning(runId);
+    try {
+      const record = await this.calculate(run.symbolId, run.request);
+      await this.runs.complete(runId, record);
+    } catch (error) {
+      if (!(error instanceof UnprocessableEntityException)) throw error;
+      await this.runs.fail(runId, error.message);
+    }
+  }
+
+  private async calculate(symbolId: number, request: BacktestRequest) {
+    const { timeframe, from, to, strategy } = request;
     const candles = await this.candles.range(symbolId, timeframe, from, to);
     const first = candles[0];
     const last = candles[candles.length - 1];
@@ -65,20 +84,20 @@ export class BacktestService {
       candles,
       request,
     );
-    const record = {
+    return {
       parameters: request,
       candleCount: candles.length,
       firstOpenTime: first.openTime,
       lastOpenTime: last.openTime,
       ...result,
     };
-    const saved = await this.runs.save(symbolId, record);
-    return { ...record, ...saved };
   }
 
   async get(runId: string) {
     const run = await this.runs.findById(runId);
     if (!run) throw new NotFoundException(`Backtest run ${runId} was not found`);
-    return { ...run.result, runId: run.runId, createdAt: run.createdAt };
+    const { status, createdAt, result, request, error } = run;
+    const snapshot = result ?? { parameters: request };
+    return { ...snapshot, runId, createdAt, status, ...(error ? { error } : {}) };
   }
 }

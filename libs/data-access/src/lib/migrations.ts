@@ -84,6 +84,30 @@ const migrations: Record<string, Migration> = {
       `.execute(db);
     },
   },
+  '004_queue_backtest_runs': {
+    async up(db: Kysely<unknown>) {
+      await sql`
+        ALTER TABLE backtest_runs
+          MODIFY COLUMN result LONGTEXT NULL,
+          ADD COLUMN status VARCHAR(10) NOT NULL DEFAULT 'completed',
+          ADD COLUMN request LONGTEXT NULL,
+          ADD COLUMN error VARCHAR(255) NULL,
+          ADD INDEX ix_backtest_runs_status (status, created_at, id),
+          ADD CONSTRAINT chk_backtest_run_request CHECK (JSON_VALID(request))
+      `.execute(db);
+    },
+    async down(db: Kysely<unknown>) {
+      await sql`
+        ALTER TABLE backtest_runs
+          MODIFY COLUMN result LONGTEXT NOT NULL,
+          DROP CHECK chk_backtest_run_request,
+          DROP INDEX ix_backtest_runs_status,
+          DROP COLUMN error,
+          DROP COLUMN request,
+          DROP COLUMN status
+      `.execute(db);
+    },
+  },
 };
 
 const provider: MigrationProvider = {

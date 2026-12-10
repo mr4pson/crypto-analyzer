@@ -32,8 +32,18 @@ function setup(minutes: number[]) {
   const symbols = { findId: vi.fn().mockResolvedValue(7) };
   const candles = { range: vi.fn().mockResolvedValue(rows) };
   const runs = {
-    save: vi.fn().mockResolvedValue(saved),
-    findById: vi.fn().mockResolvedValue(undefined),
+    create: vi.fn().mockResolvedValue({ ...saved, status: 'queued' }),
+    findById: vi.fn().mockResolvedValue({
+      ...saved,
+      symbolId: 7,
+      status: 'queued',
+      request,
+      result: null,
+      error: null,
+    }),
+    markRunning: vi.fn().mockResolvedValue(undefined),
+    complete: vi.fn().mockResolvedValue(undefined),
+    fail: vi.fn().mockResolvedValue(undefined),
   };
   const service = new BacktestService(
     symbols as unknown as SymbolRepository,
@@ -44,16 +54,26 @@ function setup(minutes: number[]) {
 }
 
 describe('BacktestService', () => {
-  it('runs against the requested stored candle range', async () => {
+  it('accepts a run before reading any candles', async () => {
     const { service, symbols, candles, runs } = setup([1, 2, 3, 4, 5, 6, 7]);
-    const result = await service.run(request);
+    await expect(service.enqueue(request)).resolves.toEqual({
+      ...saved,
+      status: 'queued',
+    });
     expect(symbols.findId).toHaveBeenCalledWith('okx', 'BTC/USDT');
+    expect(runs.create).toHaveBeenCalledWith(7, request);
+    expect(candles.range).not.toHaveBeenCalled();
+  });
+
+  it('processes the stored request and records its result', async () => {
+    const { service, candles, runs } = setup([1, 2, 3, 4, 5, 6, 7]);
+    await service.process(saved.runId);
+    expect(runs.markRunning).toHaveBeenCalledWith(saved.runId);
     expect(candles.range).toHaveBeenCalledWith(7, '1m', minute, 8 * minute);
-    expect(result.candleCount).toBe(7);
-    expect(result.finalEquity).toBe(1_000);
-    const { runId, createdAt, ...record } = result;
-    expect({ runId, createdAt }).toEqual(saved);
-    expect(runs.save).toHaveBeenCalledWith(7, record);
+    expect(runs.complete).toHaveBeenCalledWith(
+      saved.runId,
+      expect.objectContaining({ candleCount: 7, finalEquity: 1_000 }),
+    );
   });
 
   it.each([
@@ -62,24 +82,50 @@ describe('BacktestService', () => {
     { missing: 'end', minutes: [1, 2, 3, 4, 5, 6] },
   ])('rejects candles missing from the $missing', async ({ minutes }) => {
     const { service, runs } = setup(minutes);
-    await expect(service.run(request)).rejects.toThrow(/incomplete/);
-    expect(runs.save).not.toHaveBeenCalled();
+    await service.process(saved.runId);
+    expect(runs.fail).toHaveBeenCalledWith(
+      saved.runId,
+      expect.stringContaining('incomplete'),
+    );
+    expect(runs.complete).not.toHaveBeenCalled();
   });
 
   it('returns the stored result by run ID', async () => {
     const { service, runs, candles } = setup([]);
     const result = { parameters: request, trades: [] };
-    runs.findById.mockResolvedValueOnce({ ...saved, result });
+    runs.findById.mockResolvedValueOnce({
+      ...saved,
+      result,
+      status: 'completed',
+      request: null,
+    });
     await expect(service.get(saved.runId)).resolves.toEqual({
       ...result,
       ...saved,
+      status: 'completed',
     });
     expect(runs.findById).toHaveBeenCalledWith(saved.runId);
     expect(candles.range).not.toHaveBeenCalled();
   });
 
   it('returns not found for an unknown run ID', async () => {
-    const { service } = setup([]);
+    const { service, runs } = setup([]);
+    runs.findById.mockResolvedValueOnce(undefined);
     await expect(service.get(saved.runId)).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('skips completed runs if the queue delivers them again', async () => {
+    const { service, runs, candles } = setup([]);
+    runs.findById.mockResolvedValueOnce({ ...saved, status: 'completed' });
+    await service.process(saved.runId);
+    expect(candles.range).not.toHaveBeenCalled();
+    expect(runs.markRunning).not.toHaveBeenCalled();
+  });
+
+  it('propagates storage errors for BullMQ to retry', async () => {
+    const { service, candles, runs } = setup([]);
+    candles.range.mockRejectedValueOnce(new Error('DB unavailable'));
+    await expect(service.process(saved.runId)).rejects.toThrow('DB unavailable');
+    expect(runs.fail).not.toHaveBeenCalled();
   });
 });

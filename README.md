@@ -63,21 +63,26 @@ $backtest = @{
 } | ConvertTo-Json
 $run = Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/backtest `
   -ContentType 'application/json' -Body $backtest
-Invoke-RestMethod -Uri "http://localhost:3001/api/backtest/$($run.runId)"
+$runUri = "http://localhost:3001/api/backtest/$($run.runId)"
+for ($i = 0; $i -lt 30 -and $run.status -in @('queued', 'running'); $i++) {
+  Start-Sleep -Seconds 1
+  $run = Invoke-RestMethod -Uri $runUri
+}
+$run
 ```
 
-The worker runs the simulation synchronously and returns the parameters, closed
-trades, final equity, return, maximum drawdown, buy-and-hold return, and trade
-metrics. It saves the result in MySQL before returning a `runId` and
-`createdAt`. The GET request returns the saved result by ID after a worker
-restart. An unknown run ID returns HTTP 404. Timestamps use Unix milliseconds. Expectancy
-uses the quote currency. Sharpe is calculated per candle with a zero risk-free
-rate, and undefined metrics are returned as `null`.
+POST returns HTTP 202 with `runId`, `createdAt` and `status: queued` after
+saving the request in MySQL. The worker processes it through BullMQ using
+`REDIS_URL`. GET returns `queued`, `running`, `completed` or `failed`.
+A completed run includes the original parameters, trades and metrics. A failed
+run includes an error message. Saved results remain available after a restart.
 
-The endpoint accepts up to 20,000 candles per request. Unknown markets return
-HTTP 404. Incomplete history or insufficient candles for the EMA warm-up
-returns HTTP 422. Fee and slippage inputs are fractions, so `0.001` represents
-0.1% per fill.
+The endpoint accepts up to 20,000 candles per run. Unknown markets and run IDs
+return HTTP 404. Incomplete history or insufficient candles for the EMA warm-up
+makes an accepted run fail. Timestamps use Unix milliseconds. Expectancy uses
+the quote currency, Sharpe is calculated per candle with a zero risk-free rate,
+and undefined metrics are returned as `null`. Fee and slippage inputs are
+fractions, so `0.001` represents 0.1% per fill.
 
 ## Commands
 
