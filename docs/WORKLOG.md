@@ -15,8 +15,9 @@
   - Проверено: `yarn nx run-many -t test lint typecheck` — 24/24 ок; `build` api/worker/web ок; собранный api отвечает `GET /api/health` 200.
   - НЕ проверено: Docker-файлы и compose (Docker не установлен), подключение к MySQL/Redis (кода подключения ещё нет), `yarn dev` целиком.
 - **Сделано сверх этапа 0:** git инициализирован (ветка `main`, автор коммитов — плейсхолдер «Antigravity Agent», при желании сменить `git commit --amend --reset-author`); `libs/config` (zod-валидация env, `loadEnv()`, жёсткая блокировка live: нужны `TRADING_MODE=live` + `ALLOW_LIVE_TRADING=true` + ключи); `libs/data-access` на **Kysely + mysql2** (схема, миграция `001_init` для `symbols`/`candles`, `SymbolRepository`, `CandleRepository` с батч-upsert/range/latestOpenTime, Nest `DatabaseModule`). Worker применяет миграции при старте; `/api/health` показывает `database: up|down`.
-- **Следующий шаг:** (1) пользователь ставит Docker Desktop (выбран способ запуска), затем `yarn infra:up` и первый реальный прогон: `yarn dev`, убедиться что worker применил миграции, а health показывает `database: up`; (2) интеграционные тесты репозиториев на реальном MySQL (сейчас только проверка сгенерированного SQL через DummyDriver); (3) этап 1 — `CcxtMarketData` в `libs/exchange` (история BTC/USDT 1m/5m/1h, постраничная загрузка, resume через `latestOpenTime`) и `BackfillService` в `apps/worker`; (4) Redis/BullMQ подключить, когда понадобятся очереди.
-- **Блокеры / открытые вопросы:** Docker ещё не установлен на машине пользователя (агент не может его установить без прав/перезагрузки) — MySQL/Redis сейчас недоступны, живая работа с БД НЕ проверялась. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
+- **Этап 1 («Данные») — код готов:** `libs/exchange`: `paginateCandles` (постраничная загрузка только закрытых свечей без дублей/зацикливания), `CcxtMarketData` (`history`, `historyPages`, `subscribeCandles` через polling), `createPublicExchange(id)`. `apps/worker`: `BackfillService` (докачка с места остановки через `latestOpenTime`, один job на (symbol,timeframe)) и REST `POST /api/backfill {"symbol":"BTC/USDT","timeframe":"1m","days":30}` + `GET /api/backfill` (порт 3001). **Проверено вживую на OKX:** 48 ч минутных свечей = 10 страниц, 2879 свечей, без пропусков (также работают Kraken, Coinbase).
+- **Следующий шаг:** (1) после установки Docker: `yarn infra:up`, `yarn dev`, затем `POST http://localhost:3001/api/backfill` и проверить, что свечи легли в MySQL; (2) интеграционные тесты репозиториев на реальном MySQL; (3) этап 2 — расширить бэктестер: чтение свечей из БД (`CandleRepository.range`), метрики (Sharpe, profit factor, expectancy, win rate), эндпоинт/джоб запуска бэктеста в worker (BullMQ+Redis), сохранение `backtest_runs`; (4) агрегация таймфреймов (например 1m→5m/1h) в core/indicators; (5) live-подписка `subscribeCandles` → запись новых закрытых свечей (MarketData service).
+- **Блокеры / открытые вопросы:** **Binance (451) и Bybit (403) блокируют регион пользователя** — по умолчанию `EXCHANGE=okx` (обходить блокировки нельзя; не пытаться). Docker ещё не установлен на машине пользователя — живая работа с MySQL НЕ проверялась. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
 
 ## 2. Принятые решения
 
@@ -39,6 +40,8 @@
 | 2026-12-10 | БД-доступ: **Kysely** + mysql2, миграции в коде (`kysely/migration`), без ORM                                                     | Выбор пользователя; типобезопасный SQL, удобный upsert для свечей                                            |
 | 2026-12-10 | Конфиг: zod + `process.loadEnvFile`, реальные env-переменные приоритетнее `.env`; `@nestjs/config` не используется                | Меньше зависимостей; Docker передаёт env напрямую                                                            |
 | 2026-12-10 | Live-торговля — двойной замок: `TRADING_MODE=live` И `ALLOW_LIVE_TRADING=true` И ключи                                            | Безопасность                                                                                                 |
+| 2026-12-10 | Биржа по умолчанию — **OKX** (`EXCHANGE=okx`)                                                                                     | Binance/Bybit недоступны из региона пользователя; OKX, Kraken, Coinbase проверены                            |
+| 2026-12-10 | Подписка на свечи реализована polling-ом (15 с), не WebSocket                                                                     | Для горизонтов минуты/часы достаточно; проще и надёжнее. WS можно добавить за тем же `MarketDataPort`        |
 
 ## 3. Архитектура (целевая)
 
@@ -70,6 +73,14 @@ libs/
 - Порты: api 3000, worker 3001, web dev 4200, web в Docker 8080, MySQL 3306, Redis 6379.
 
 ## 5. Журнал (новые записи сверху)
+
+### 2026-12-10 22:40 — Agent: Antigravity (Claude Sonnet 5.5)
+
+- Установлен `ccxt` 4.5.x. Реализованы `paginateCandles`, `CcxtMarketData`, `createPublicExchange` (libs/exchange) и `BackfillService`/`BackfillController` (apps/worker). Тесты: пагинация (границы, незакрытая свеча, отсутствие зацикливания), подписка с fake timers, resume-логика backfill.
+- Живая проверка через `tsx` выявила баг: в рантайме `ccxt.exchanges` — массив id (типы описывают объект); исправлено. Вывод: юнит-тесты не заменяют живой smoke-тест.
+- Binance и Bybit недоступны из региона (451/403) — default биржа сменена на OKX (`env.ts`, `.env.example`, `docker-compose.yml`).
+- Проверено: `test lint typecheck build` по всем проектам успешно; live-загрузка с OKX успешна. **Не проверено:** запись в MySQL (нет Docker), `POST /api/backfill` целиком.
+- **Следующий агент:** см. «Следующий шаг».
 
 ### 2026-12-10 22:30 — Agent: Antigravity (Claude Sonnet 5.5)
 

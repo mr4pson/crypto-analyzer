@@ -12,7 +12,7 @@ const schema = z
     TRADING_MODE: z.enum(['paper', 'live']).default('paper'),
     /** Second lock: live trading needs both TRADING_MODE=live and this flag. */
     ALLOW_LIVE_TRADING: bool.default(false),
-    EXCHANGE: z.string().min(1).default('binance'),
+    EXCHANGE: z.string().min(1).default('okx'),
     EXCHANGE_API_KEY: z.string().default(''),
     EXCHANGE_API_SECRET: z.string().default(''),
     DATABASE_URL: z

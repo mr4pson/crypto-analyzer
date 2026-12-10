@@ -56,7 +56,7 @@ services:
       DATABASE_URL: mysql://${MYSQL_USER:-crypto}:${MYSQL_PASSWORD:-crypto}@mysql:3306/${MYSQL_DATABASE:-crypto_analyzer}
       REDIS_URL: redis://redis:6379
       TRADING_MODE: ${TRADING_MODE:-paper}
-      EXCHANGE: ${EXCHANGE:-binance}
+      EXCHANGE: ${EXCHANGE:-okx}
     depends_on:
       mysql: { condition: service_healthy }
       redis: { condition: service_healthy }
