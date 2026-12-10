@@ -1,0 +1,9 @@
+{
+  "name": "indicators",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/indicators/src",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:logic"],
+  "// targets": "to see all targets run: nx show project indicators --web",
+  "targets": {}
+}

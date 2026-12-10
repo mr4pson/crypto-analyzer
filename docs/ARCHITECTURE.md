@@ -1,0 +1,255 @@
+﻿# ARCHITECTURE — crypto-analyzer
+
+Документ для людей и AI-агентов. Описывает ЦЕЛЕВУЮ архитектуру. Что реально реализовано — смотри `docs/WORKLOG.md` (раздел «Текущее состояние»). Если код и документ расходятся, доверяй коду и поправь документ.
+
+## 1. Цель и границы
+
+Платформа для исследования торговых стратегий на крипторынке и (в будущем) автоматической торговли.
+
+- **Горизонт:** минуты/часы (таймфреймы 1m–4h, основное — 5m/15m/1h). Не скальпинг и не HFT: скорость исполнения не критична, решения принимаются на закрытии свечи.
+- **Принцип:** сначала доказательство преимущества на истории с честными комиссиями (бэктест) → paper trading → live с минимальным капиталом.
+- **Не цели:** прогнозирование «оракулом», торговля с плечом по умолчанию, управление чужими деньгами.
+- **Предупреждение:** большинство стратегий не проходят проверку. Негативный результат исследования — нормальный результат.
+
+## 2. Технологии
+
+| Слой            | Выбор                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------- |
+| Монорепозиторий | Nx, Yarn classic (1.22)                                                                            |
+| Backend         | NestJS (TypeScript)                                                                                |
+| Frontend        | Angular (standalone, Signals, zoneless) + PrimeNG (тема Aura, тёмная тема через класс `.app-dark`) |
+| БД              | MySQL 8 (InnoDB)                                                                                   |
+| Кэш/очереди     | Redis + BullMQ                                                                                     |
+| Биржи           | CCXT (REST/WS), публичные API Binance/Bybit/OKX                                                    |
+| Графики         | TradingView Lightweight Charts (свечи), ECharts (эквити, метрики)                                  |
+| Тесты           | Vitest (backend, libs, Angular через analog)                                                       |
+
+Версии бери из `package.json` и `yarn nx report`, не из памяти. Nest 12 — только ESM, нужен Node 24+.
+
+## 3. Структура репозитория
+
+```
+apps/
+  api/        NestJS: REST + WebSocket gateway для UI. Без тяжёлой логики.
+  worker/     NestJS (без HTTP или с health): сбор данных, стратегии, исполнение, бэктесты
+  web/        Angular: дашборд
+libs/
+  core/       Чистые типы и утилиты без зависимостей от фреймворков (Candle, Signal, Order, Position, Timeframe, Money)
+  indicators/ Чистые функции индикаторов (EMA, SMA, RSI, ATR, ...)
+  strategy/   Интерфейс Strategy + реализации + реестр
+  exchange/   Абстракция биржи над CCXT (MarketDataPort, ExecutionPort-адаптеры)
+  backtest/   Движок бэктеста (без зависимости от NestJS)
+  data-access/ Репозитории и схема БД
+docs/
+  ARCHITECTURE.md  этот файл
+  WORKLOG.md       журнал и текущее состояние
+.agents/skills/    скиллы для агентов (project-handoff и др.)
+```
+
+Импорт между проектами: `@crypto-analyzer/<lib>` (алиасы в `tsconfig.base.json`). Теги проектов: `scope:shared|server|web`, `type:core|logic|infra|app`. Правила зависимостей зашиты в `eslint.config.mjs` (`@nx/enforce-module-boundaries`), проверяются `yarn lint`:
+
+- `core` не зависит ни от чего.
+- `indicators`, `strategy`, `backtest` зависят только от `core` (и друг от друга по направлению: `strategy` → `indicators`; `backtest` → `strategy`).
+- `exchange`, `data-access` зависят от `core`.
+- `apps/*` могут зависеть от любых libs. libs НЕ зависят от apps.
+- `strategy` и `backtest` НЕ импортируют NestJS, CCXT, ORM: это чистая логика, она должна одинаково работать в бэктесте, paper и live.
+
+## 4. Диаграмма компонентов
+
+```mermaid
+flowchart LR
+  EX[Биржи: REST/WS] --> MD[MarketData]
+  MD --> DB[(MySQL)]
+  MD --> RD[(Redis)]
+  RD --> ST[Strategy Runner]
+  ST --> RK[Risk Manager]
+  RK --> EP{{ExecutionPort}}
+  EP --> SIM[Simulated]
+  EP --> PAP[Paper]
+  EP --> LIV[Live via CCXT]
+  LIV --> EX
+  DB --> BT[Backtest Engine]
+  BT --> ST
+  ST --> JR[Journal]
+  EP --> JR
+  JR --> DB
+  API[api: REST+WS] --> DB
+  API --> RD
+  WEB[Angular web] --> API
+  NT[Notifications: Telegram] --- JR
+```
+
+## 5. Ключевые абстракции (контракты)
+
+Это сердце «бот-готовности»: стратегия не знает, откуда данные и куда уходят ордера.
+
+```ts
+// libs/core
+type Timeframe = '1m' | '5m' | '15m' | '1h' | '4h' | '1d';
+interface Candle {
+  openTime: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+} // UTC ms; closed candles only
+type Side = 'buy' | 'sell';
+interface Signal {
+  symbol: string;
+  action: 'open_long' | 'close_long' | 'open_short' | 'close_short';
+  reason: string;
+  stopLoss?: number;
+  takeProfit?: number;
+  confidence?: number;
+}
+
+// libs/strategy
+interface MarketContext {
+  symbol: string;
+  now: number; // время ТЕКУЩЕЙ свечи, не wall-clock!
+  candles(tf: Timeframe, count: number): Candle[]; // только закрытые, без заглядывания в будущее
+  position: Position | null;
+  equity: number;
+}
+interface Strategy {
+  readonly id: string;
+  readonly params: Record<string, unknown>;
+  onCandle(ctx: MarketContext): Signal | null;
+}
+
+// libs/exchange
+interface MarketDataPort {
+  history(symbol: string, tf: Timeframe, from: number, to: number): Promise<Candle[]>;
+  subscribeCandles(symbol: string, tf: Timeframe, cb: (c: Candle) => void): Unsubscribe;
+}
+interface ExecutionPort {
+  placeOrder(req: OrderRequest): Promise<OrderResult>; // clientOrderId обязателен (идемпотентность)
+  cancelOrder(id: string): Promise<void>;
+  getPosition(symbol: string): Promise<Position | null>;
+  getBalance(): Promise<Balance>;
+}
+```
+
+Реализации `ExecutionPort`:
+
+- **Simulated** — в бэктесте: заполнение по цене следующей свечи (open) + комиссия + проскальзывание.
+- **Paper** — живые цены, виртуальные деньги, те же модели комиссий. Состояние в БД.
+- **Live** — CCXT, реальные ордера. По умолчанию ВЫКЛЮЧЕН.
+
+## 6. Поток данных и принятия решений
+
+1. **MarketData** (worker) догружает историю, подписывается на WS, на закрытие свечи пишет её в MySQL (`INSERT ... ON DUPLICATE KEY UPDATE`) и публикует событие `candle.closed` в Redis.
+2. **Strategy Runner** на `candle.closed` строит `MarketContext`, вызывает `onCandle`, получает `Signal`.
+3. **Risk Manager** превращает сигнал в ордер или отклоняет: размер позиции от риска на сделку, лимиты (см. §8).
+4. **ExecutionPort** исполняет (Paper/Live). Результат пишется в **Journal**.
+5. **api** читает БД/Redis и отдаёт UI REST + WebSocket (позиции, PnL, свечи, сигналы). Ордера напрямую из UI не отправляются, только управление ботом (старт/стоп/kill switch).
+6. **Backtest** (BullMQ job в worker) прогоняет ту же `Strategy` по историческим свечам через Simulated-исполнение и пишет результат в БД.
+
+Решения принимаются на ЗАКРЫТИИ свечи; исполнение — по следующей свече. Это исключает look-ahead bias.
+
+## 7. Модель данных (MySQL 8)
+
+Ориентир, окончательная схема — в миграциях `libs/data-access`.
+
+- `symbols(id, exchange, symbol, base, quote, ...)` UNIQUE(exchange, symbol)
+- `candles(symbol_id, timeframe, open_time, open, high, low, close, volume)` — **PK (symbol_id, timeframe, open_time)**, цены `DECIMAL(20,8)`, время UTC (BIGINT мс). Хранить только закрытые свечи.
+- `strategies(id, key, name)` / `strategy_configs(id, strategy_id, params_json, created_at)`
+- `backtest_runs(id, strategy_config_id, symbol_id, tf, from_ts, to_ts, fee_model_json, status, metrics_json, created_at)`
+- `backtest_trades(run_id, ...)` и `equity_points(run_id, ts, equity)`
+- `bot_instances(id, mode ENUM('paper','live'), strategy_config_id, symbol_id, status, started_at)`
+- `orders(id, client_order_id UNIQUE, bot_id, side, type, qty, price, status, exchange_order_id, ...)`
+- `fills`, `positions`, `signals` (все сигналы, в т.ч. отклонённые риск-менеджером, с причиной)
+- `journal_events(id, ts, level, type, payload_json)` — аудит
+
+Время везде UTC. Деньги/цены — `DECIMAL` в БД; в вычислениях бэктеста допустим `number`, в исполнении ордеров — округление по правилам биржи (tickSize/stepSize).
+
+## 8. Риск-менеджмент (обязательно для live и paper)
+
+- Риск на сделку: фикс. % капитала (по умолчанию 0,5–1%), размер позиции от расстояния до стопа.
+- Обязательный стоп-лосс у каждой позиции.
+- Дневной лимит убытка и лимит просадки → автоматическая остановка бота.
+- Лимит числа открытых позиций и суммарной экспозиции.
+- **Kill switch**: ручной (UI/Telegram) и автоматический (потеря связи, рассинхрон позиций, аномальное проскальзывание).
+- Плечо: по умолчанию 1x/отсутствует.
+- Сверка позиций и ордеров с биржей при старте и периодически (reconciliation).
+
+## 9. Бэктест: правила честности
+
+- Комиссии биржи (maker/taker) и проскальзывание ОБЯЗАТЕЛЬНЫ в модели; значения конфигурируются.
+- Нет look-ahead: на свече `t` доступны только данные ≤ `t` (закрытые). Исполнение по open свечи `t+1`.
+- Разделение данных: train / validation / test. Параметры подбирать на train, финально проверять на test ОДИН раз.
+- Walk-forward анализ для проверки устойчивости.
+- Метрики: total return, CAGR, max drawdown, Sharpe/Sortino, profit factor, expectancy, win rate, число сделок, среднее время в позиции, сравнение с buy&hold.
+- Стратегия с малым числом сделок или единственным «удачным» режимом рынка считается недоказанной.
+- Результаты бэктеста воспроизводимы: сохраняй параметры, период, модель комиссий, версию стратегии.
+
+## 10. Frontend (Angular)
+
+- Standalone-компоненты, Signals для состояния, lazy-роуты по фичам.
+- Экраны: Dashboard (статус бота, позиции, PnL, equity), Chart (свечи + сделки/сигналы), Backtests (запуск, список, детали, сравнение), Strategies (параметры), Journal, Settings (риск, kill switch).
+- Realtime: WebSocket от `api` (NestJS Gateway). Для нереалтаймовых данных — REST.
+- Любое опасное действие (включить live, kill switch off) требует явного подтверждения.
+
+## 11. Безопасность
+
+- Секреты только в `.env` (в `.gitignore`), шаблон — `.env.example`. Никогда не логировать ключи.
+- API-ключи биржи: **без права вывода (withdraw)**, по возможности с IP whitelist.
+- Live-режим включается только переменной окружения И явным подтверждением в UI; по умолчанию `TRADING_MODE=paper`.
+- UI/API не открывать в интернет без аутентификации.
+- Подпись и идемпотентность: каждый ордер имеет `clientOrderId`, повторная отправка не создаёт дубль.
+
+## 12. Конфигурация (env) и запуск с Docker / без Docker
+
+```
+DATABASE_URL=mysql://user:pass@localhost:3306/crypto_analyzer
+REDIS_URL=redis://localhost:6379
+EXCHANGE=binance
+TRADING_MODE=paper            # paper | live  (live по умолчанию запрещён)
+EXCHANGE_API_KEY=             # только для live, без withdraw
+EXCHANGE_API_SECRET=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+```
+
+Приложения читают только `DATABASE_URL` и `REDIS_URL`, поэтому режимы запуска эквивалентны:
+
+- **С Docker:** `docker-compose.yml` — `yarn infra:up` (только MySQL+Redis) или `yarn docker:up` (всё, профиль `app`; web на :8080, nginx проксирует `/api` на `api`).
+- **Без Docker:** локально установленные MySQL 8 и Redis, `.env` из `.env.example`, затем `yarn dev`.
+- Порты по умолчанию: api 3000, worker 3001, web dev 4200 (proxy `/api` → 3000).
+- Образы: `docker/Dockerfile.node` (ARG APP=api|worker), `docker/Dockerfile.web`.
+
+## 13. Дорожная карта (этапы)
+
+| #   | Этап          | Результат                                                                                       |
+| --- | ------------- | ----------------------------------------------------------------------------------------------- |
+| 0   | Каркас        | Nx apps/libs, lint/test работают, `.env.example`, MySQL+Redis подключены                        |
+| 1   | Данные        | Загрузка истории BTC/USDT (1m/5m/1h), хранение, догрузка пропусков, WS                          |
+| 2   | Бэктестер     | Движок с комиссиями, 2–3 простые стратегии (EMA-тренд, возврат к среднему, пробой ATR), метрики |
+| 3   | Дашборд       | Графики, список и детали бэктестов                                                              |
+| 4   | Paper trading | Бот на живых данных, журнал, Telegram-алерты. Минимум 1–3 месяца наблюдения                     |
+| 5   | Live          | Только после положительных out-of-sample и paper результатов, минимальный капитал, kill switch  |
+| 6   | Расширения    | Мультисимвольность, фандинг/базис-стратегии, новости/сентимент как фильтр                       |
+
+## 14. Тестирование и качество
+
+- `libs/indicators`, `libs/strategy`, `libs/backtest`: юнит-тесты на детерминированных фикстурах (эталонные значения индикаторов).
+- Обязательный тест: стратегия не имеет доступа к будущим свечам.
+- Адаптеры бирж — тесты на моках/записанных ответах; интеграция с биржей — только на testnet/sandbox.
+- Перед сдачей работы: `yarn nx affected -t lint test build`.
+
+## 15. Соглашения для агентов
+
+- Читай `docs/WORKLOG.md` перед работой, обновляй после (скилл `project-handoff`).
+- Менеджер пакетов — Yarn; задачи через `yarn nx ...`; генерация кода — через Nx-генераторы.
+- Новые архитектурные решения фиксируй в WORKLOG («Принятые решения»), а если они меняют контракты или структуру — правь и этот документ.
+- Не нарушай границы зависимостей из §3.
+- Не включай live-торговлю и не добавляй код, отправляющий реальные ордера, без явного запроса пользователя.
+- Не коммить секреты.
+
+## 16. Источники данных (справка)
+
+- Публичные REST/WS бирж бесплатны для рыночных данных; ключи нужны только для торговли/баланса.
+- История Binance: массовые дампы на data.binance.vision.
+- Платные (не нужны на старте): глубокая история стакана/тиков (Tardis, Kaiko), ончейн (Glassnode).
+- Региональные ограничения бирж проверяй заранее.

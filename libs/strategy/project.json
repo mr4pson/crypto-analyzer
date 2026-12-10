@@ -1,0 +1,9 @@
+{
+  "name": "strategy",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/strategy/src",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:logic"],
+  "// targets": "to see all targets run: nx show project strategy --web",
+  "targets": {}
+}

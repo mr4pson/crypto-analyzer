@@ -1,0 +1,9 @@
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.meta {
+  margin: 0.75rem 0 0;
+}

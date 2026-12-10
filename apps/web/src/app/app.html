@@ -1,0 +1,19 @@
+<p-toolbar styleClass="app-toolbar">
+  <ng-template #start>
+    <i class="pi pi-chart-line"></i>
+    <strong class="app-title">Crypto Analyzer</strong>
+  </ng-template>
+  <ng-template #end>
+    <p-button
+      [icon]="dark() ? 'pi pi-sun' : 'pi pi-moon'"
+      [text]="true"
+      [rounded]="true"
+      aria-label="Toggle theme"
+      (onClick)="toggleTheme()"
+    />
+  </ng-template>
+</p-toolbar>
+
+<main class="app-content">
+  <router-outlet />
+</main>

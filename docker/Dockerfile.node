@@ -1,0 +1,19 @@
+# Backend image for NestJS apps (api, worker).
+# Build:  docker build -f docker/Dockerfile.node --build-arg APP=api -t crypto-analyzer-api .
+ARG NODE_VERSION=24
+FROM node:${NODE_VERSION}-alpine AS build
+ARG APP
+WORKDIR /workspace
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
+COPY . .
+RUN yarn nx build ${APP} --configuration=production
+
+FROM node:${NODE_VERSION}-alpine AS runtime
+ARG APP
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build /workspace/dist/apps/${APP} ./
+RUN yarn install --production --ignore-scripts
+USER node
+CMD ["node", "main.js"]

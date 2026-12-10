@@ -1,0 +1,9 @@
+{
+  "name": "exchange",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/exchange/src",
+  "projectType": "library",
+  "tags": ["scope:server", "type:infra"],
+  "// targets": "to see all targets run: nx show project exchange --web",
+  "targets": {}
+}

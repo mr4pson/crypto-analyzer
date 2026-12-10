@@ -1,0 +1,25 @@
+<div class="grid">
+  <p-card header="API status">
+    @if (health(); as h) {
+    <p-tag value="online" severity="success" />
+    <p class="meta">Trading mode: <strong>{{ h.tradingMode }}</strong></p>
+    <p class="meta">Server time: {{ h.time }}</p>
+    } @else {
+    <p-tag [value]="error() ?? 'loading'" severity="danger" />
+    }
+    <ng-template #footer>
+      <p-button
+        label="Refresh"
+        icon="pi pi-refresh"
+        size="small"
+        (onClick)="refresh()"
+      />
+    </ng-template>
+  </p-card>
+
+  <p-card header="Bot">
+    <p class="meta">
+      No strategies running yet. Backtests and paper trading will appear here.
+    </p>
+  </p-card>
+</div>
