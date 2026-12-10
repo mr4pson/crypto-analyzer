@@ -33,6 +33,7 @@ const schema = z
     PAPER_SIGNALS_ENABLED: bool.default(false),
     PAPER_EXECUTION_ENABLED: bool.default(false),
     PAPER_MAX_DRAWDOWN_PCT: z.coerce.number().min(0.01).max(100).default(5),
+    PAPER_CONTROL_TOKEN: z.string().regex(/^(?:[A-Za-z0-9._~+/-]+=*)?$/).default(''),
     /** Second lock: live trading needs both TRADING_MODE=live and this flag. */
     ALLOW_LIVE_TRADING: bool.default(false),
     EXCHANGE: z.string().min(1).default('okx'),

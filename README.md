@@ -118,6 +118,24 @@ both the configured limit and whether the saved valuation has reached it.
 Invoke-RestMethod 'http://localhost:3000/api/paper/portfolios?limit=20'
 ```
 
+### Pause new paper entries
+
+Set `PAPER_CONTROL_TOKEN` in `.env` and restart the API. Generate a token with
+`node -p "require('node:crypto').randomBytes(32).toString('base64url')"`.
+The pause is global across paper currencies and persists in MySQL. The worker
+records `manual_pause` for new entries it processes while paused and keeps
+executing stops and exits. Resuming applies to future entry decisions.
+
+```powershell
+$control = 'http://localhost:3000/api/paper/control'
+$paperToken = node --env-file=.env -p 'process.env.PAPER_CONTROL_TOKEN'
+$headers = @{ Authorization = "Bearer $paperToken" }
+Invoke-RestMethod $control
+Invoke-RestMethod $control -Method Put -Headers $headers -ContentType 'application/json' -Body '{"paused":true,"reason":"Review positions"}'
+Invoke-RestMethod "$control/history?limit=20" -Headers $headers
+Invoke-RestMethod $control -Method Put -Headers $headers -ContentType 'application/json' -Body '{"paused":false}'
+```
+
 ## Run a backtest
 
 Open **Backtests** in the web app to browse saved runs, check their statuses

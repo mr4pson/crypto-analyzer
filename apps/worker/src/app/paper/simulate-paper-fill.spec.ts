@@ -63,12 +63,14 @@ describe('simulatePaperFill', () => {
     expect(simulatePaperFill({ ...enter, action: 'close_long' })).toEqual({ fills: [], rejection: 'no_open_position' });
   });
 
-  it.each(['daily_loss_limit', 'drawdown_limit'] as const)('rejects new entries with %s', (reason) => {
+  const entryBlocks = ['manual_pause', 'daily_loss_limit', 'drawdown_limit'] as const;
+
+  it.each(entryBlocks)('rejects new entries with %s', (reason) => {
     const result = simulatePaperFill({ ...enter, entryRiskRejection: reason, exposure: null });
     expect(result).toEqual({ fills: [], rejection: reason });
   });
 
-  it.each(['daily_loss_limit', 'drawdown_limit'] as const)('keeps exits active with %s', (reason) => {
+  it.each(entryBlocks)('keeps exits active with %s', (reason) => {
     const { fills: [position] } = simulatePaperFill(enter);
     const halted = { ...enter, position, entryRiskRejection: reason };
     expect(simulatePaperFill({ ...halted, action: 'close_long', candle: candle(105) }).fills[0])

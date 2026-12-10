@@ -3,6 +3,13 @@
 # Without Docker: see README.md (install MySQL 8 + Redis locally, copy .env.example to .env).
 name: crypto-analyzer
 
+x-app-env: &app-env
+  DATABASE_URL: mysql://${MYSQL_USER:-crypto}:${MYSQL_PASSWORD:-crypto}@mysql:3306/${MYSQL_DATABASE:-crypto_analyzer}
+  REDIS_URL: redis://redis:6379
+  TRADING_MODE: ${TRADING_MODE:-paper}
+  PAPER_MAX_DRAWDOWN_PCT: ${PAPER_MAX_DRAWDOWN_PCT:-5}
+  EXCHANGE: ${EXCHANGE:-okx}
+
 services:
   mysql:
     image: mysql:8.4
@@ -51,13 +58,10 @@ services:
       dockerfile: docker/Dockerfile.node
       args: { APP: api }
     restart: unless-stopped
-    environment: &app-env
+    environment:
+      <<: *app-env
       PORT: 3000
-      DATABASE_URL: mysql://${MYSQL_USER:-crypto}:${MYSQL_PASSWORD:-crypto}@mysql:3306/${MYSQL_DATABASE:-crypto_analyzer}
-      REDIS_URL: redis://redis:6379
-      TRADING_MODE: ${TRADING_MODE:-paper}
-      PAPER_MAX_DRAWDOWN_PCT: ${PAPER_MAX_DRAWDOWN_PCT:-5}
-      EXCHANGE: ${EXCHANGE:-okx}
+      PAPER_CONTROL_TOKEN: ${PAPER_CONTROL_TOKEN:-}
     depends_on:
       mysql: { condition: service_healthy }
       redis: { condition: service_healthy }

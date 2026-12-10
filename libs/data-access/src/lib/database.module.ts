@@ -11,6 +11,7 @@ import { CandleClosedOutboxRepository } from './candle-closed-outbox.repository'
 import { CandleRepository } from './candle.repository';
 import { createDb, type Db } from './database';
 import { PaperExecutionRepository } from './paper-execution.repository';
+import { PaperEntryControlRepository } from './paper-entry-control.repository';
 import { PaperSignalRepository } from './paper-signal.repository';
 import { SymbolRepository } from './symbol.repository';
 
@@ -68,6 +69,11 @@ export class DatabaseModule {
           useFactory: (db: Db) => new PaperExecutionRepository(db),
           inject: [DB],
         },
+        {
+          provide: PaperEntryControlRepository,
+          useFactory: (db: Db) => new PaperEntryControlRepository(db),
+          inject: [DB],
+        },
         DbLifecycle,
       ],
       exports: [
@@ -78,6 +84,7 @@ export class DatabaseModule {
         CandleClosedOutboxRepository,
         PaperSignalRepository,
         PaperExecutionRepository,
+        PaperEntryControlRepository,
       ],
     };
   }

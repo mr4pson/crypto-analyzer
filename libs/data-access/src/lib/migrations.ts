@@ -279,6 +279,27 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('paper_portfolios').execute();
     },
   },
+  '012_paper_entry_control': {
+    async up(db: Kysely<unknown>) {
+      await db.schema.createTable('paper_entry_control').ifNotExists()
+        .addColumn('id', 'integer', (c) => c.primaryKey())
+        .addColumn('paused', sql`tinyint`, (c) => c.notNull())
+        .addColumn('changed_at', 'bigint')
+        .addCheckConstraint('chk_paper_entry_control_singleton', sql`id = 1`)
+        .execute();
+      await db.schema.createTable('paper_entry_control_history').ifNotExists()
+        .addColumn('id', 'bigint', (c) => c.primaryKey().autoIncrement())
+        .addColumn('paused', sql`tinyint`, (c) => c.notNull())
+        .addColumn('changed_at', 'bigint', (c) => c.notNull())
+        .addColumn('reason', 'varchar(255)')
+        .execute();
+      await sql`INSERT INTO paper_entry_control (id, paused) VALUES (1, 0) ON DUPLICATE KEY UPDATE id = 1`.execute(db);
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.dropTable('paper_entry_control_history').execute();
+      await db.schema.dropTable('paper_entry_control').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {

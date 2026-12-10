@@ -229,6 +229,15 @@ Worker инициализирует новые сводки по ранее со
 реализованного убытка. Если сработали оба лимита, сохраняется дневная причина.
 API портфелей показывает порог и состояние проверки просадки.
 
+Ручная пауза применяется к новым входам во всём paper-режиме. Worker
+фиксирует `manual_pause`, если пауза включена в момент обработки входа.
+Стопы и выходы по EMA продолжают работать. `PUT /api/paper/control` сохраняет
+состояние и запись в журнал одной транзакцией. Повтор того же состояния
+возвращает текущую запись. Worker удерживает блокировку чтения состояния до
+фиксации решения о входе. `GET /api/paper/control` возвращает состояние,
+`GET /api/paper/control/history` — историю переключений. Запись состояния и
+чтение журнала требуют bearer-токен `PAPER_CONTROL_TOKEN`.
+
 Решения принимаются на ЗАКРЫТИИ свечи; исполнение — по следующей свече. Это исключает look-ahead bias.
 
 ## 7. Модель данных (MySQL 8)
@@ -317,6 +326,7 @@ MARKET_DATA_SUBSCRIPTIONS=BTC/USDT@1m   # optional; blank disables collection
 PAPER_SIGNALS_ENABLED=false  # optional; available in paper mode
 PAPER_EXECUTION_ENABLED=false # optional; requires PAPER_SIGNALS_ENABLED=true
 PAPER_MAX_DRAWDOWN_PCT=5       # per-quote paper drawdown limit, 0.01..100
+PAPER_CONTROL_TOKEN=          # optional API bearer token for paper entry controls
 TRADING_MODE=paper            # paper | live  (live по умолчанию запрещён)
 EXCHANGE_API_KEY=             # только для live, без withdraw
 EXCHANGE_API_SECRET=

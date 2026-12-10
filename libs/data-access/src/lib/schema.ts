@@ -72,6 +72,7 @@ export type PaperRejectionReason =
   | 'position_already_open'
   | 'no_open_position'
   | 'position_stopped'
+  | 'manual_pause'
   | 'daily_loss_limit'
   | 'drawdown_limit'
   | 'position_limit'
@@ -107,6 +108,19 @@ export interface PaperPortfoliosTable {
   updated_at: number;
 }
 
+export interface PaperEntryControlTable {
+  id: number;
+  paused: 0 | 1;
+  changed_at: number | null;
+}
+
+export interface PaperEntryControlHistoryTable {
+  id: Generated<number>;
+  paused: 0 | 1;
+  changed_at: number;
+  reason: string | null;
+}
+
 export interface Database {
   symbols: SymbolsTable;
   candles: CandlesTable;
@@ -118,4 +132,6 @@ export interface Database {
   paper_risk_books: { quote: string };
   paper_daily_loss_halts: PaperDailyLossHaltsTable;
   paper_portfolios: PaperPortfoliosTable;
+  paper_entry_control: PaperEntryControlTable;
+  paper_entry_control_history: PaperEntryControlHistoryTable;
 }

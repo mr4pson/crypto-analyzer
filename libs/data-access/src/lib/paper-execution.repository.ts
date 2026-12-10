@@ -1,13 +1,14 @@
 import { timeframeToMs, type Candle, type CandleClosedEvent, type SignalAction } from '@crypto-analyzer/core';
 import { sql, type Selectable, type SqlBool } from 'kysely';
 import type { Db } from './database';
+import { paperEntryControl } from './paper-entry-control.repository';
 import { openPaperEntries, paperQuote, refreshPaperPortfolio } from './paper-portfolio';
 import type { PaperFillsTable, PaperRejectionReason } from './schema';
 
 type Fill = Omit<Selectable<PaperFillsTable>, 'candle_event_id' | 'signal_event_id' | 'symbol_id' | 'timeframe' | 'filled_at'>;
 type OpenPosition = Pick<Fill, 'price' | 'quantity' | 'fee' | 'stop_price'>;
 type Exposure = { positions: number; cost: number };
-type EntryRiskRejection = Extract<PaperRejectionReason, 'daily_loss_limit' | 'drawdown_limit'>;
+type EntryRiskRejection = Extract<PaperRejectionReason, 'manual_pause' | 'daily_loss_limit' | 'drawdown_limit'>;
 const DAY_MS = timeframeToMs('1d');
 
 function hasReachedDrawdownLimit(maxDrawdownPct: number) {
@@ -99,7 +100,13 @@ export class PaperExecutionRepository {
         const dayStart = Math.floor(filledAt / DAY_MS) * DAY_MS;
         let exposure: Exposure | null = null;
         let entryRiskRejection: EntryRiskRejection | undefined;
-        if (quote && (position || action === 'open_long')) {
+        const entering = !position && action === 'open_long';
+        if (entering) {
+          // Hold the pause state fixed until the entry decision commits.
+          const control = await paperEntryControl(transaction).forShare().executeTakeFirstOrThrow();
+          if (control.paused === 1) entryRiskRejection = 'manual_pause';
+        }
+        if (quote && (position || (entering && !entryRiskRejection))) {
           await this.lockQuote(transaction, quote);
           if (!position) {
             if (await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId)) {
