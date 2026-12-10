@@ -73,6 +73,7 @@ export type PaperRejectionReason =
   | 'no_open_position'
   | 'position_stopped'
   | 'daily_loss_limit'
+  | 'drawdown_limit'
   | 'position_limit'
   | 'exposure_limit'
   | 'position_too_small';

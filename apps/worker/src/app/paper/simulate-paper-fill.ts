@@ -30,7 +30,7 @@ function sell(open: number, priceBeforeSlippage: number, position: Position,
   };
 }
 
-export const simulatePaperFill: PaperFillSimulation = ({ action, candle, position, exposure, dailyLossLimitReached }) => {
+export const simulatePaperFill: PaperFillSimulation = ({ action, candle, position, exposure, entryRiskRejection }) => {
   const { open, low } = candle;
   if (!Number.isFinite(open) || open <= 0) {
     return action ? { fills: [], rejection: 'invalid_market_price' } : { fills: [] };
@@ -52,7 +52,7 @@ export const simulatePaperFill: PaperFillSimulation = ({ action, candle, positio
   if (!action) return { fills: [] };
   if (action === 'close_long') return { fills: [], rejection: 'no_open_position' };
   if (action !== 'open_long') return { fills: [], rejection: 'unsupported_action' };
-  if (dailyLossLimitReached) return { fills: [], rejection: 'daily_loss_limit' };
+  if (entryRiskRejection) return { fills: [], rejection: entryRiskRejection };
   if (!exposure) return { fills: [], rejection: 'unsupported_market' };
   if (exposure.positions >= MAX_POSITIONS) return { fills: [], rejection: 'position_limit' };
   const available = MAX_EXPOSURE - exposure.cost;

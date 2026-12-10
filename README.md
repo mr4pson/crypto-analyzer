@@ -108,6 +108,12 @@ starts at the greater of the reference capital and the first saved valuation.
 On upgrade the worker initializes missing portfolios from saved fills and
 candles. Subsequent valuations retain that peak across restarts.
 
+`PAPER_MAX_DRAWDOWN_PCT` sets the per-currency limit and defaults to 5%.
+The worker rejects new entries with `drawdown_limit` when the last saved
+valuation reaches the limit. Exits and stops continue, and entries can resume
+when a later valuation falls below the limit. The portfolio endpoint reports
+both the configured limit and whether the saved valuation has reached it.
+
 ```powershell
 Invoke-RestMethod 'http://localhost:3000/api/paper/portfolios?limit=20'
 ```

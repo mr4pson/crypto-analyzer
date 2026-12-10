@@ -9,7 +9,6 @@ function candle(open: number, low = open) {
 
 const enter: Input = {
   action: 'open_long', candle: candle(100), position: undefined, exposure: { positions: 0, cost: 0 },
-  dailyLossLimitReached: false,
 };
 
 describe('simulatePaperFill', () => {
@@ -64,14 +63,14 @@ describe('simulatePaperFill', () => {
     expect(simulatePaperFill({ ...enter, action: 'close_long' })).toEqual({ fills: [], rejection: 'no_open_position' });
   });
 
-  it('rejects new entries when the quote currency is halted for the day', () => {
-    const result = simulatePaperFill({ ...enter, dailyLossLimitReached: true, exposure: null });
-    expect(result).toEqual({ fills: [], rejection: 'daily_loss_limit' });
+  it.each(['daily_loss_limit', 'drawdown_limit'] as const)('rejects new entries with %s', (reason) => {
+    const result = simulatePaperFill({ ...enter, entryRiskRejection: reason, exposure: null });
+    expect(result).toEqual({ fills: [], rejection: reason });
   });
 
-  it('keeps signal exits and stops active after the daily limit', () => {
+  it.each(['daily_loss_limit', 'drawdown_limit'] as const)('keeps exits active with %s', (reason) => {
     const { fills: [position] } = simulatePaperFill(enter);
-    const halted = { ...enter, position, dailyLossLimitReached: true };
+    const halted = { ...enter, position, entryRiskRejection: reason };
     expect(simulatePaperFill({ ...halted, action: 'close_long', candle: candle(105) }).fills[0])
       .toMatchObject({ side: 'sell', execution_reason: 'signal' });
     expect(simulatePaperFill({ ...halted, action: null, candle: candle(95) }).fills[0])

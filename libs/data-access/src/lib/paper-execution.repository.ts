@@ -1,5 +1,5 @@
 import { timeframeToMs, type Candle, type CandleClosedEvent, type SignalAction } from '@crypto-analyzer/core';
-import { sql, type Selectable } from 'kysely';
+import { sql, type Selectable, type SqlBool } from 'kysely';
 import type { Db } from './database';
 import { openPaperEntries, paperQuote, refreshPaperPortfolio } from './paper-portfolio';
 import type { PaperFillsTable, PaperRejectionReason } from './schema';
@@ -7,14 +7,19 @@ import type { PaperFillsTable, PaperRejectionReason } from './schema';
 type Fill = Omit<Selectable<PaperFillsTable>, 'candle_event_id' | 'signal_event_id' | 'symbol_id' | 'timeframe' | 'filled_at'>;
 type OpenPosition = Pick<Fill, 'price' | 'quantity' | 'fee' | 'stop_price'>;
 type Exposure = { positions: number; cost: number };
+type EntryRiskRejection = Extract<PaperRejectionReason, 'daily_loss_limit' | 'drawdown_limit'>;
 const DAY_MS = timeframeToMs('1d');
+
+function hasReachedDrawdownLimit(maxDrawdownPct: number) {
+  return sql<SqlBool>`(peak_equity - equity) * 100 >= peak_equity * cast(${maxDrawdownPct} as decimal(24,16))`;
+}
 
 export type PaperFillSimulation = (input: {
   action: SignalAction | null;
   candle: Candle;
   position: OpenPosition | undefined;
   exposure: Exposure | null;
-  dailyLossLimitReached: boolean;
+  entryRiskRejection?: EntryRiskRejection;
 }) => { fills: Fill[]; rejection?: PaperRejectionReason };
 
 export class PaperExecutionRepository {
@@ -46,8 +51,8 @@ export class PaperExecutionRepository {
 
   async settle(
     eventId: number,
-    { simulate, dailyLossLimit, initialCapital }: {
-      simulate: PaperFillSimulation; dailyLossLimit: number; initialCapital: number;
+    { simulate, dailyLossLimit, initialCapital, maxDrawdownPct }: {
+      simulate: PaperFillSimulation; dailyLossLimit: number; initialCapital: number; maxDrawdownPct: number;
     },
   ): Promise<void> {
     await this.db.transaction().setIsolationLevel('read committed').execute(async (transaction) => {
@@ -93,31 +98,36 @@ export class PaperExecutionRepository {
         const quote = paperQuote(symbol);
         const dayStart = Math.floor(filledAt / DAY_MS) * DAY_MS;
         let exposure: Exposure | null = null;
-        let dailyLossLimitReached = false;
+        let entryRiskRejection: EntryRiskRejection | undefined;
         if (quote && (position || action === 'open_long')) {
           await this.lockQuote(transaction, quote);
           if (!position) {
-            dailyLossLimitReached = await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId);
-            if (!dailyLossLimitReached) exposure = await this.readExposure(transaction, quote);
+            if (await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId)) {
+              entryRiskRejection = 'daily_loss_limit';
+            } else {
+              const blocked = await transaction.selectFrom('paper_portfolios').select('quote')
+                .where('quote', '=', quote).where(hasReachedDrawdownLimit(maxDrawdownPct)).executeTakeFirst();
+              if (blocked) entryRiskRejection = 'drawdown_limit';
+              else exposure = await this.readExposure(transaction, quote);
+            }
           }
         }
 
         const { candle: snapshot } = JSON.parse(candle.payload) as CandleClosedEvent;
-        const { fills, rejection } = simulate({ action, candle: snapshot, position, exposure, dailyLossLimitReached });
+        const { fills, rejection } = simulate({ action, candle: snapshot, position, exposure, entryRiskRejection });
         const market = { candle_event_id: eventId, symbol_id: candle.symbol_id, timeframe: candle.timeframe };
         const realizedPnlChanged = fills.some((fill) => fill.realized_pnl !== null);
         if (fills.length) {
-          if (quote && position && realizedPnlChanged) {
-            // An exit can recover an already breached balance after an upgrade.
-            dailyLossLimitReached = await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId);
-          }
+          // Check existing realized loss before an exit can recover it after an upgrade.
+          const alreadyHalted = quote && position && realizedPnlChanged &&
+            await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId);
           await transaction.insertInto('paper_fills').values(fills.map((fill) => ({
             ...fill,
             ...market,
             signal_event_id: fill.execution_reason === 'signal' ? signalId : null,
             filled_at: filledAt,
           }))).execute();
-          if (quote && realizedPnlChanged && !dailyLossLimitReached) {
+          if (quote && realizedPnlChanged && !alreadyHalted) {
             await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId);
           }
         }
@@ -176,8 +186,9 @@ export class PaperExecutionRepository {
     return { positions: Number(result.positions), cost: Number(result.cost ?? 0) };
   }
 
-  async listPortfolios(limit: number) {
+  async listPortfolios(limit: number, maxDrawdownPct: number) {
     const rows = await this.db.selectFrom('paper_portfolios').selectAll()
+      .select(hasReachedDrawdownLimit(maxDrawdownPct).as('drawdown_limit_reached'))
       .orderBy('quote').limit(limit).execute();
     return rows.map((row) => {
       const initialCapital = Number(row.initial_capital);
@@ -191,6 +202,7 @@ export class PaperExecutionRepository {
         cash: initialCapital + realizedPnl - openCost,
         unrealizedPnl: marketValue - openCost,
         drawdownPct: (peakEquity - equity) / peakEquity * 100,
+        maxDrawdownPct, drawdownLimitReached: Number(row.drawdown_limit_reached) === 1,
         openPositions: row.open_positions,
         updatedAt: Number(row.updated_at),
       };

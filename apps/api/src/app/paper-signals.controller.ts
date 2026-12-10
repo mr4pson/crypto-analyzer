@@ -1,4 +1,5 @@
-import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
+import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
+import { BadRequestException, Controller, Get, Inject, Query } from '@nestjs/common';
 import { PaperExecutionRepository, PaperSignalRepository } from '@crypto-analyzer/data-access';
 import { z } from 'zod';
 
@@ -17,6 +18,7 @@ export class PaperSignalsController {
   constructor(
     private readonly paperSignals: PaperSignalRepository,
     private readonly execution: PaperExecutionRepository,
+    @Inject(APP_ENV) private readonly env: Pick<AppEnv, 'PAPER_MAX_DRAWDOWN_PCT'>,
   ) {}
 
   @Get('signals')
@@ -36,6 +38,6 @@ export class PaperSignalsController {
 
   @Get('portfolios')
   async portfolios(@Query() query: unknown) {
-    return { portfolios: await this.execution.listPortfolios(parseLimit(query)) };
+    return { portfolios: await this.execution.listPortfolios(parseLimit(query), this.env.PAPER_MAX_DRAWDOWN_PCT) };
   }
 }

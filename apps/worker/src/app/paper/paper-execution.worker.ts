@@ -60,6 +60,7 @@ export class PaperExecutionWorker implements OnApplicationBootstrap, BeforeAppli
       await this.signals.evaluate(String(next.id), next.event);
       await this.execution.settle(next.id, {
         simulate: simulatePaperFill, dailyLossLimit: PAPER_DAILY_LOSS_LIMIT, initialCapital: PAPER_REFERENCE_CAPITAL,
+        maxDrawdownPct: this.env.PAPER_MAX_DRAWDOWN_PCT,
       });
     }
   }

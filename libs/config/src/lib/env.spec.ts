@@ -1,6 +1,14 @@
 import { parseEnv } from './env';
 
 describe('parseEnv', () => {
+  it('defaults and validates the paper drawdown percentage', () => {
+    expect(parseEnv({}).PAPER_MAX_DRAWDOWN_PCT).toBe(5);
+    expect(parseEnv({ PAPER_MAX_DRAWDOWN_PCT: '2.5' }).PAPER_MAX_DRAWDOWN_PCT).toBe(2.5);
+    for (const value of ['0', '-5', '101', 'Infinity']) {
+      expect(() => parseEnv({ PAPER_MAX_DRAWDOWN_PCT: value })).toThrow('PAPER_MAX_DRAWDOWN_PCT');
+    }
+  });
+
   it('requires explicit paper signals before enabling simulated execution', () => {
     expect(parseEnv({}).PAPER_EXECUTION_ENABLED).toBe(false);
     expect(() => parseEnv({ PAPER_EXECUTION_ENABLED: 'true' })).toThrow('PAPER_SIGNALS_ENABLED=true');
