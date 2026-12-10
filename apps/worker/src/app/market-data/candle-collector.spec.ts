@@ -1,6 +1,7 @@
 import { parseEnv } from '@crypto-analyzer/config';
 import type { Candle } from '@crypto-analyzer/core';
 import type {
+  CandleClosedOutboxRepository,
   CandleRepository,
   SymbolRepository,
 } from '@crypto-analyzer/data-access';
@@ -15,15 +16,16 @@ function setup(setting?: string) {
   const symbols = { ensure: vi.fn().mockResolvedValue(7) };
   const candles = {
     latestOpenTime: vi.fn().mockResolvedValue(120_000),
-    upsertMany: vi.fn().mockResolvedValue(1),
   };
+  const outbox = { save: vi.fn().mockResolvedValue(undefined) };
   const collector = new CandleCollector(
     parseEnv({ MARKET_DATA_SUBSCRIPTIONS: setting }),
     { subscribeCandles },
     symbols as unknown as SymbolRepository,
     candles as unknown as CandleRepository,
+    outbox as unknown as CandleClosedOutboxRepository,
   );
-  return { collector, subscribeCandles, stop, symbols, candles };
+  return { collector, subscribeCandles, stop, symbols, outbox };
 }
 
 describe('CandleCollector', () => {
@@ -35,7 +37,7 @@ describe('CandleCollector', () => {
   });
 
   it('resumes after the latest stored candle and waits for writes on shutdown', async () => {
-    const { collector, subscribeCandles, stop, symbols, candles } =
+    const { collector, subscribeCandles, stop, symbols, outbox } =
       setup('BTC/USDT@1m');
     await collector.onApplicationBootstrap();
     expect(symbols.ensure).toHaveBeenCalledWith('okx', 'BTC/USDT');
@@ -46,9 +48,9 @@ describe('CandleCollector', () => {
       expect.objectContaining({ from: 180_000 }),
     );
 
-    let finish!: (count: number) => void;
-    candles.upsertMany.mockReturnValueOnce(
-      new Promise<number>((resolve) => {
+    let finish!: () => void;
+    outbox.save.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
         finish = resolve;
       }),
     );
@@ -64,11 +66,16 @@ describe('CandleCollector', () => {
     const write = listener(candle);
     const stopped = vi.fn();
     const shutdown = collector.beforeApplicationShutdown().then(stopped);
-    expect(candles.upsertMany).toHaveBeenCalledWith(7, '1m', [candle]);
+    expect(outbox.save).toHaveBeenCalledWith(7, {
+      exchange: 'okx',
+      symbol: 'BTC/USDT',
+      timeframe: '1m',
+      candle,
+    });
     expect(stop).toHaveBeenCalledOnce();
     await Promise.resolve();
     expect(stopped).not.toHaveBeenCalled();
-    finish(1);
+    finish();
     await write;
     await shutdown;
     expect(stopped).toHaveBeenCalledOnce();

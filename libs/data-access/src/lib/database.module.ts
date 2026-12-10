@@ -7,6 +7,7 @@ import {
   type OnApplicationShutdown,
 } from '@nestjs/common';
 import { BacktestRunRepository } from './backtest-run.repository';
+import { CandleClosedOutboxRepository } from './candle-closed-outbox.repository';
 import { CandleRepository } from './candle.repository';
 import { createDb, type Db } from './database';
 import { SymbolRepository } from './symbol.repository';
@@ -50,9 +51,20 @@ export class DatabaseModule {
           useFactory: (db: Db) => new BacktestRunRepository(db),
           inject: [DB],
         },
+        {
+          provide: CandleClosedOutboxRepository,
+          useFactory: (db: Db) => new CandleClosedOutboxRepository(db),
+          inject: [DB],
+        },
         DbLifecycle,
       ],
-      exports: [DB, SymbolRepository, CandleRepository, BacktestRunRepository],
+      exports: [
+        DB,
+        SymbolRepository,
+        CandleRepository,
+        BacktestRunRepository,
+        CandleClosedOutboxRepository,
+      ],
     };
   }
 }

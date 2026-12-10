@@ -8,6 +8,7 @@ import {
 import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
 import { timeframeToMs } from '@crypto-analyzer/core';
 import {
+  CandleClosedOutboxRepository,
   CandleRepository,
   SymbolRepository,
 } from '@crypto-analyzer/data-access';
@@ -23,7 +24,7 @@ export class CandleCollector
 {
   private readonly logger = new Logger(CandleCollector.name);
   private readonly subscriptions: Unsubscribe[] = [];
-  private readonly writes = new Set<Promise<number>>();
+  private readonly writes = new Set<Promise<void>>();
 
   constructor(
     @Inject(APP_ENV) private readonly env: AppEnv,
@@ -31,6 +32,7 @@ export class CandleCollector
     private readonly source: Pick<MarketDataPort, 'subscribeCandles'>,
     private readonly symbols: SymbolRepository,
     private readonly candles: CandleRepository,
+    private readonly outbox: CandleClosedOutboxRepository,
   ) {}
 
   async onApplicationBootstrap(): Promise<void> {
@@ -51,7 +53,12 @@ export class CandleCollector
         symbol,
         timeframe,
         (candle) => {
-          const write = this.candles.upsertMany(id, timeframe, [candle]);
+          const write = this.outbox.save(id, {
+            exchange,
+            symbol,
+            timeframe,
+            candle,
+          });
           this.writes.add(write);
           return write.finally(() => this.writes.delete(write));
         },

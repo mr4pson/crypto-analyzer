@@ -51,6 +51,14 @@ The worker polls public market data every 15 seconds and saves closed candles
 to MySQL. It resumes each subscription from the last stored candle after
 a restart. Leave the setting empty to keep collection disabled.
 
+The worker publishes collected candles to the Redis stream
+`crypto-analyzer:candle.closed` after saving them. To inspect recent activity
+when using Compose:
+
+```powershell
+docker compose exec redis redis-cli XREVRANGE crypto-analyzer:candle.closed + - COUNT 5
+```
+
 ## Run a backtest
 
 Open **Backtests** in the web app to browse saved runs, check their statuses

@@ -123,6 +123,29 @@ const migrations: Record<string, Migration> = {
         .execute();
     },
   },
+  '006_candle_closed_outbox': {
+    async up(db: Kysely<unknown>) {
+      await db.schema
+        .createTable('candle_closed_outbox')
+        .addColumn('id', 'bigint', (c) => c.primaryKey().autoIncrement())
+        .addColumn('symbol_id', 'integer', (c) => c.notNull())
+        .addColumn('timeframe', 'varchar(4)', (c) => c.notNull())
+        .addColumn('open_time', 'bigint', (c) => c.notNull())
+        .addColumn('payload', 'text', (c) => c.notNull())
+        .addColumn('delivered_at', 'bigint')
+        .addUniqueConstraint('uq_candle_closed_outbox_candle', [
+          'symbol_id',
+          'timeframe',
+          'open_time',
+        ])
+        .addCheckConstraint('chk_candle_closed_payload', sql`JSON_VALID(payload)`)
+        .addIndex('ix_candle_closed_outbox_pending', ['delivered_at', 'id'])
+        .execute();
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.dropTable('candle_closed_outbox').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {

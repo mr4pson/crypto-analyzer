@@ -29,8 +29,18 @@ export interface BacktestRunsTable {
   error: string | null;
 }
 
+export interface CandleClosedOutboxTable {
+  id: Generated<number>;
+  symbol_id: number;
+  timeframe: Timeframe;
+  open_time: number;
+  payload: string;
+  delivered_at: number | null;
+}
+
 export interface Database {
   symbols: SymbolsTable;
   candles: CandlesTable;
   backtest_runs: BacktestRunsTable;
+  candle_closed_outbox: CandleClosedOutboxTable;
 }
