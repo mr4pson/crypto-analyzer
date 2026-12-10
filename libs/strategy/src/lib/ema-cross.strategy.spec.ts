@@ -54,4 +54,10 @@ describe('EmaCrossStrategy', () => {
     const signal = strategy.onCandle(ctxFor([5, 6, 7, 8, 9, 8, 3], position));
     expect(signal?.action).toBe('close_long');
   });
+
+  it('reports a downward crossing independently of the backtest position', () => {
+    const ctx = ctxFor([5, 6, 7, 8, 9, 8, 3]);
+    expect(strategy.evaluateCandles(ctx.candles('1m', 6), ctx.symbol)?.action).toBe('close_long');
+    expect(strategy.onCandle(ctx)).toBeNull();
+  });
 });

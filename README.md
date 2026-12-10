@@ -59,6 +59,19 @@ when using Compose:
 docker compose exec redis redis-cli XREVRANGE crypto-analyzer:candle.closed + - COUNT 5
 ```
 
+## Record paper signals
+
+Set `PAPER_SIGNALS_ENABLED=true` and `TRADING_MODE=paper` in `.env`, then restart
+the worker. On first enablement the worker reads retained closed-candle events.
+New events come from `MARKET_DATA_SUBSCRIPTIONS`. EMA 12/26 needs at least 27
+consecutive closed candles on the event's timeframe, including that event's
+candle. Use backfill to load earlier candles if needed. Both upward and downward
+crossings are recorded as signals without creating orders or positions.
+
+```powershell
+Invoke-RestMethod 'http://localhost:3000/api/paper/signals?limit=20'
+```
+
 ## Run a backtest
 
 Open **Backtests** in the web app to browse saved runs, check their statuses

@@ -1,5 +1,5 @@
 import type { ColumnType, Generated } from 'kysely';
-import type { BacktestRunStatus, Timeframe } from '@crypto-analyzer/core';
+import type { BacktestRunStatus, SignalAction, Timeframe } from '@crypto-analyzer/core';
 
 export interface SymbolsTable {
   id: Generated<number>;
@@ -38,9 +38,20 @@ export interface CandleClosedOutboxTable {
   delivered_at: number | null;
 }
 
+export interface PaperSignalEvaluationsTable {
+  event_id: string;
+  symbol_id: number;
+  timeframe: Timeframe;
+  open_time: number;
+  evaluated_at: number;
+  action: SignalAction | null;
+  reason: string | null;
+}
+
 export interface Database {
   symbols: SymbolsTable;
   candles: CandlesTable;
   backtest_runs: BacktestRunsTable;
   candle_closed_outbox: CandleClosedOutboxTable;
+  paper_signal_evaluations: PaperSignalEvaluationsTable;
 }

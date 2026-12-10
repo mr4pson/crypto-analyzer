@@ -74,6 +74,7 @@ services:
       <<: *app-env
       PORT: 3001
       MARKET_DATA_SUBSCRIPTIONS: ${MARKET_DATA_SUBSCRIPTIONS:-}
+      PAPER_SIGNALS_ENABLED: ${PAPER_SIGNALS_ENABLED:-false}
     depends_on:
       mysql: { condition: service_healthy }
       redis: { condition: service_healthy }

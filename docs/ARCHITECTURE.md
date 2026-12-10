@@ -160,6 +160,16 @@ interface ExecutionPort {
 свечу. При обрыве между записью в Redis и фиксацией отметки возможна
 повторная доставка с тем же `eventId`. Исторический backfill пишет только свечи.
 
+При `TRADING_MODE=paper` и `PAPER_SIGNALS_ENABLED=true` worker читает поток
+группой `crypto-analyzer-paper-signals`. Для EMA 12/26 он берёт снимок
+текущей закрытой свечи из события и до 27 предшествующих свечей того же рынка
+и таймфрейма. Для расчёта нужно минимум 27 последовательных свечей вместе
+со снимком. Результат сохраняется в `paper_signal_evaluations` с ключом
+`eventId`, в том числе при отсутствии пересечения. Worker подтверждает
+доставку после записи и забирает зависшие события через `XAUTOCLAIM`.
+`GET /api/paper/signals` отдаёт пересечения от новых свечей к старым.
+На этом этапе пересечения сохраняются без создания позиций и ордеров.
+
 Решения принимаются на ЗАКРЫТИИ свечи; исполнение — по следующей свече. Это исключает look-ahead bias.
 
 ## 7. Модель данных (MySQL 8)
@@ -245,6 +255,7 @@ DATABASE_URL=mysql://user:pass@localhost:3306/crypto_analyzer
 REDIS_URL=redis://localhost:6379
 EXCHANGE=binance
 MARKET_DATA_SUBSCRIPTIONS=BTC/USDT@1m   # optional; blank disables collection
+PAPER_SIGNALS_ENABLED=false  # optional; available in paper mode
 TRADING_MODE=paper            # paper | live  (live по умолчанию запрещён)
 EXCHANGE_API_KEY=             # только для live, без withdraw
 EXCHANGE_API_SECRET=

@@ -30,6 +30,7 @@ const schema = z
       .enum(['development', 'test', 'production'])
       .default('development'),
     TRADING_MODE: z.enum(['paper', 'live']).default('paper'),
+    PAPER_SIGNALS_ENABLED: bool.default(false),
     /** Second lock: live trading needs both TRADING_MODE=live and this flag. */
     ALLOW_LIVE_TRADING: bool.default(false),
     EXCHANGE: z.string().min(1).default('okx'),

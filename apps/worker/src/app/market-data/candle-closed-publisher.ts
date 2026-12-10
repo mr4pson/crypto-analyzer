@@ -6,10 +6,10 @@ import {
   type OnApplicationBootstrap,
 } from '@nestjs/common';
 import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
+import { CANDLE_CLOSED_STREAM } from '@crypto-analyzer/core';
 import { CandleClosedOutboxRepository } from '@crypto-analyzer/data-access';
 import Redis from 'ioredis';
 
-const STREAM = 'crypto-analyzer:candle.closed';
 const FLUSH_INTERVAL_MS = 1_000;
 const MAX_EVENTS_PER_FLUSH = 100;
 
@@ -60,7 +60,7 @@ export class CandleClosedPublisher
   private async publishPending(client: Redis): Promise<void> {
     for (let index = 0; index < MAX_EVENTS_PER_FLUSH && !this.stopping; index++) {
       const delivered = await this.outbox.deliverNext(async (eventId, payload) => {
-        await client.xadd(STREAM, '*', 'eventId', eventId, 'payload', payload);
+        await client.xadd(CANDLE_CLOSED_STREAM, '*', 'eventId', eventId, 'payload', payload);
       });
       if (!delivered) return;
     }

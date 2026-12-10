@@ -10,6 +10,7 @@ import { BacktestRunRepository } from './backtest-run.repository';
 import { CandleClosedOutboxRepository } from './candle-closed-outbox.repository';
 import { CandleRepository } from './candle.repository';
 import { createDb, type Db } from './database';
+import { PaperSignalRepository } from './paper-signal.repository';
 import { SymbolRepository } from './symbol.repository';
 
 export const DB = Symbol('KYSELY_DB');
@@ -56,6 +57,11 @@ export class DatabaseModule {
           useFactory: (db: Db) => new CandleClosedOutboxRepository(db),
           inject: [DB],
         },
+        {
+          provide: PaperSignalRepository,
+          useFactory: (db: Db) => new PaperSignalRepository(db),
+          inject: [DB],
+        },
         DbLifecycle,
       ],
       exports: [
@@ -64,6 +70,7 @@ export class DatabaseModule {
         CandleRepository,
         BacktestRunRepository,
         CandleClosedOutboxRepository,
+        PaperSignalRepository,
       ],
     };
   }

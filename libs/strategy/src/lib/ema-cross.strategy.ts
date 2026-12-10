@@ -1,5 +1,5 @@
 import { ema } from '@crypto-analyzer/indicators';
-import type { Signal, Timeframe } from '@crypto-analyzer/core';
+import type { Candle, Signal, Timeframe } from '@crypto-analyzer/core';
 import type { MarketContext, Strategy } from './strategy';
 
 export interface EmaCrossParams {
@@ -19,8 +19,15 @@ export class EmaCrossStrategy implements Strategy {
   }
 
   onCandle(ctx: MarketContext): Signal | null {
-    const { timeframe, fast, slow } = this.params;
-    const candles = ctx.candles(timeframe, slow + 2);
+    const { timeframe, slow } = this.params;
+    const signal = this.evaluateCandles(ctx.candles(timeframe, slow + 2), ctx.symbol);
+    if (signal?.action === 'open_long' && !ctx.position) return signal;
+    if (signal?.action === 'close_long' && ctx.position) return signal;
+    return null;
+  }
+
+  evaluateCandles(candles: readonly Candle[], symbol: string): Signal | null {
+    const { fast, slow } = this.params;
     if (candles.length < slow + 1) return null;
 
     const closes = candles.map((c) => c.close);
@@ -30,16 +37,16 @@ export class EmaCrossStrategy implements Strategy {
     const crossedUp = f[n - 1] <= s[n - 1] && f[n] > s[n];
     const crossedDown = f[n - 1] >= s[n - 1] && f[n] < s[n];
 
-    if (crossedUp && !ctx.position) {
+    if (crossedUp) {
       return {
-        symbol: ctx.symbol,
+        symbol,
         action: 'open_long',
         reason: 'fast EMA crossed above slow EMA',
       };
     }
-    if (crossedDown && ctx.position) {
+    if (crossedDown) {
       return {
-        symbol: ctx.symbol,
+        symbol,
         action: 'close_long',
         reason: 'fast EMA crossed below slow EMA',
       };

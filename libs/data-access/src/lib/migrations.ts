@@ -146,6 +146,25 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('candle_closed_outbox').execute();
     },
   },
+  '007_paper_signal_evaluations': {
+    async up(db: Kysely<unknown>) {
+      await db.schema
+        .createTable('paper_signal_evaluations')
+        .addColumn('event_id', 'varchar(20)', (c) => c.primaryKey())
+        .addColumn('symbol_id', 'integer', (c) => c.notNull())
+        .addColumn('timeframe', 'varchar(4)', (c) => c.notNull())
+        .addColumn('open_time', 'bigint', (c) => c.notNull())
+        .addColumn('evaluated_at', 'bigint', (c) => c.notNull())
+        .addColumn('action', 'varchar(12)')
+        .addColumn('reason', 'varchar(255)')
+        .addForeignKeyConstraint('fk_paper_signal_symbol', ['symbol_id'], 'symbols', ['id'])
+        .addIndex('ix_paper_signal_open_time', ['open_time', 'event_id'])
+        .execute();
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.dropTable('paper_signal_evaluations').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {
