@@ -30,6 +30,17 @@ export interface BacktestResult {
   returnPct: number;
   maxDrawdownPct: number;
   buyAndHoldReturnPct: number;
+  metrics: BacktestMetrics;
+}
+
+export interface BacktestMetrics {
+  tradeCount: number;
+  winRatePct: number | null;
+  profitFactor: number | null;
+  /** Mean net P&L per closed trade, in quote currency. */
+  expectancy: number | null;
+  /** Per-candle ratio with a zero risk-free rate. */
+  sharpePerBar: number | null;
 }
 
 /**
@@ -44,6 +55,7 @@ export function runBacktest(
   let cash = cfg.initialCash;
   let position: Position | null = null;
   const trades: BacktestTrade[] = [];
+  const equity = [cfg.initialCash];
   let peak = cfg.initialCash;
   let maxDd = 0;
 
@@ -51,12 +63,15 @@ export function runBacktest(
     cash + (position ? position.quantity * price : 0);
 
   for (let i = 0; i < candles.length - 1; i++) {
-    const history = candles.slice(0, i + 1);
     const next = candles[i + 1];
     const ctx: MarketContext = {
       symbol: cfg.symbol,
       now: candles[i].openTime,
-      candles: (_tf, count) => history.slice(-count),
+      candles: (_tf, count) => {
+        const offset = Math.trunc(-count);
+        const start = offset < 0 ? Math.max(0, i + 1 + offset) : offset;
+        return candles.slice(start, i + 1);
+      },
       position,
       equity: equityAt(candles[i].close),
     };
@@ -92,6 +107,7 @@ export function runBacktest(
     }
 
     const eq = equityAt(next.close);
+    equity.push(eq);
     peak = Math.max(peak, eq);
     maxDd = Math.max(maxDd, (peak - eq) / peak);
   }
@@ -106,5 +122,42 @@ export function runBacktest(
     maxDrawdownPct: maxDd * 100,
     buyAndHoldReturnPct:
       first && last ? ((last.close - first.open) / first.open) * 100 : 0,
+    metrics: summarizePerformance(trades, equity),
   };
+}
+
+function summarizePerformance(
+  trades: readonly BacktestTrade[],
+  equity: readonly number[],
+): BacktestMetrics {
+  let wins = 0;
+  let grossProfit = 0;
+  let grossLoss = 0;
+  for (const { pnl } of trades) {
+    if (pnl > 0) {
+      wins++;
+      grossProfit += pnl;
+    } else {
+      grossLoss -= pnl;
+    }
+  }
+  return {
+    tradeCount: trades.length,
+    winRatePct: trades.length ? (wins / trades.length) * 100 : null,
+    profitFactor: grossLoss > 0 ? grossProfit / grossLoss : null,
+    expectancy: trades.length ? (grossProfit - grossLoss) / trades.length : null,
+    sharpePerBar: sharpePerBar(equity),
+  };
+}
+
+function sharpePerBar(equity: readonly number[]): number | null {
+  if (equity.length < 3 || equity.some((value) => value <= 0)) return null;
+  const returns = equity
+    .slice(1)
+    .map((value, index) => value / equity[index] - 1);
+  const mean = returns.reduce((sum, value) => sum + value, 0) / returns.length;
+  const variance =
+    returns.reduce((sum, value) => sum + (value - mean) ** 2, 0) /
+    (returns.length - 1);
+  return variance > 0 ? mean / Math.sqrt(variance) : null;
 }

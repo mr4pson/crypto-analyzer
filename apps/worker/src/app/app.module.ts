@@ -13,17 +13,20 @@ import {
   EXCHANGE_ID,
   HISTORY_SOURCE,
 } from './backfill/backfill.service';
+import { BacktestController } from './backtest/backtest.controller';
+import { BacktestService } from './backtest/backtest.service';
 import { MigrationService } from './migration.service';
 
 const env = loadEnv();
 
 @Module({
   imports: [DatabaseModule.forRoot(env.DATABASE_URL)],
-  controllers: [AppController, BackfillController],
+  controllers: [AppController, BackfillController, BacktestController],
   providers: [
     AppService,
     MigrationService,
     BackfillService,
+    BacktestService,
     { provide: APP_ENV, useValue: env },
     { provide: EXCHANGE_ID, useValue: env.EXCHANGE },
     {

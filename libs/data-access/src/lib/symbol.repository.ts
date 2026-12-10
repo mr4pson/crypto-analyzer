@@ -10,12 +10,21 @@ export class SymbolRepository {
       .values({ exchange, symbol })
       .onDuplicateKeyUpdate({ symbol })
       .execute();
-    const row = await this.db
+    const row = await this.idQuery(exchange, symbol).executeTakeFirstOrThrow();
+    return row.id;
+  }
+
+  /** Looks up a symbol without creating it. */
+  async findId(exchange: string, symbol: string): Promise<number | undefined> {
+    const row = await this.idQuery(exchange, symbol).executeTakeFirst();
+    return row?.id;
+  }
+
+  private idQuery(exchange: string, symbol: string) {
+    return this.db
       .selectFrom('symbols')
       .select('id')
       .where('exchange', '=', exchange)
-      .where('symbol', '=', symbol)
-      .executeTakeFirstOrThrow();
-    return row.id;
+      .where('symbol', '=', symbol);
   }
 }

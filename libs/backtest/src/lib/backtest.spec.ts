@@ -41,6 +41,11 @@ describe('runBacktest', () => {
     expect(r.trades[0].entryPrice).toBe(10); // candle 1 open
     expect(r.trades[0].exitPrice).toBe(12); // candle 3 open
     expect(r.finalEquity).toBeCloseTo(1200);
+    expect(r.metrics.tradeCount).toBe(1);
+    expect(r.metrics.winRatePct).toBe(100);
+    expect(r.metrics.expectancy).toBeCloseTo(200);
+    expect(r.metrics.profitFactor).toBeNull();
+    expect(r.metrics.sharpePerBar).toBeCloseTo(0.5);
   });
 
   it('fees reduce the result', () => {
@@ -53,5 +58,54 @@ describe('runBacktest', () => {
       fees: { makerFee: 0.001, takerFee: 0.001, slippage: 0.0005 },
     });
     expect(paid.finalEquity).toBeLessThan(free.finalEquity);
+  });
+
+  it('calculates profit factor from closed trade profits and losses', () => {
+    const history = [...candles, { ...candles[4], openTime: 5 * 60_000 }].map(
+      (candle, index) => {
+        const price = index >= 4 ? 10 : candle.close;
+        return { ...candle, open: price, close: price };
+      },
+    );
+    const everyOtherCandle: Strategy = {
+      ...scripted,
+      onCandle: (ctx) => ({
+        symbol: ctx.symbol,
+        action: ctx.position ? 'close_long' : 'open_long',
+        reason: 'test',
+      }),
+    };
+    const result = runBacktest(everyOtherCandle, history, {
+      ...base,
+      fees: { makerFee: 0, takerFee: 0, slippage: 0 },
+    });
+    expect(result.metrics.tradeCount).toBe(2);
+    expect(result.metrics.winRatePct).toBe(50);
+    expect(result.metrics.profitFactor).toBeCloseTo(1);
+    expect(result.metrics.expectancy).toBeCloseTo(0);
+  });
+
+  it('provides only closed candles through the decision candle', () => {
+    const strategy: Strategy = {
+      ...scripted,
+      onCandle: (ctx) => {
+        const index = ctx.now / 60_000;
+        expect(ctx.candles('1m', 2)).toEqual(
+          candles.slice(Math.max(0, index - 1), index + 1),
+        );
+        return null;
+      },
+    };
+    const result = runBacktest(strategy, candles, {
+      ...base,
+      fees: { makerFee: 0, takerFee: 0, slippage: 0 },
+    });
+    expect(result.metrics).toEqual({
+      tradeCount: 0,
+      winRatePct: null,
+      profitFactor: null,
+      expectancy: null,
+      sharpePerBar: null,
+    });
   });
 });

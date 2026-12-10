@@ -43,6 +43,39 @@ yarn docker:up              # web on http://localhost:8080
 
 The apps only read `DATABASE_URL` / `REDIS_URL`, so both options behave identically.
 
+## Run a backtest
+
+With candle history loaded for the selected market, send a request to the worker.
+Use UTC timestamps and choose an exclusive end time. The example uses the
+OKX BTC/USDT history verified in the project work log.
+
+```powershell
+$backtest = @{
+  exchange = 'okx'
+  symbol = 'BTC/USDT'
+  timeframe = '1m'
+  from = '2026-12-08T20:29:00Z'
+  to = '2026-12-10T20:28:00Z'
+  strategy = @{ id = 'ema-cross'; fast = 12; slow = 26 }
+  initialCash = 10000
+  positionFraction = 1
+  fees = @{ takerFee = 0.001; slippage = 0.0005 }
+} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/backtest `
+  -ContentType 'application/json' -Body $backtest
+```
+
+The worker runs the simulation synchronously and returns the parameters, closed
+trades, final equity, return, maximum drawdown, buy-and-hold return, and trade
+metrics. The response expresses timestamps as Unix milliseconds. Expectancy
+uses the quote currency. Sharpe is calculated per candle with a zero risk-free
+rate, and undefined metrics are returned as `null`.
+
+The endpoint accepts up to 20,000 candles per request. Unknown markets return
+HTTP 404. Incomplete history or insufficient candles for the EMA warm-up
+returns HTTP 422. Fee and slippage inputs are fractions, so `0.001` represents
+0.1% per fill.
+
 ## Commands
 
 | Command                                | What it does                                       |
