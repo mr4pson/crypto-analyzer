@@ -11,11 +11,11 @@ import { BackfillController } from './backfill/backfill.controller';
 import {
   BackfillService,
   EXCHANGE_ID,
-  HISTORY_SOURCE,
 } from './backfill/backfill.service';
 import { BacktestController } from './backtest/backtest.controller';
 import { BacktestQueue } from './backtest/backtest.queue';
 import { BacktestService } from './backtest/backtest.service';
+import { CandleCollector } from './market-data/candle-collector';
 import { MigrationService } from './migration.service';
 
 const env = loadEnv();
@@ -29,10 +29,11 @@ const env = loadEnv();
     BackfillService,
     BacktestService,
     BacktestQueue,
+    CandleCollector,
     { provide: APP_ENV, useValue: env },
     { provide: EXCHANGE_ID, useValue: env.EXCHANGE },
     {
-      provide: HISTORY_SOURCE,
+      provide: CcxtMarketData,
       useFactory: () => new CcxtMarketData(createPublicExchange(env.EXCHANGE)),
     },
   ],

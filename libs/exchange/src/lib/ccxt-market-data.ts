@@ -4,7 +4,11 @@ import {
   type Candle,
   type Timeframe,
 } from '@crypto-analyzer/core';
-import type { MarketDataPort, Unsubscribe } from './ports';
+import type {
+  CandleSubscriptionOptions,
+  MarketDataPort,
+  Unsubscribe,
+} from './ports';
 import { paginateCandles } from './paginate';
 
 /** Minimal slice of a CCXT exchange that we use (eases testing). */
@@ -54,7 +58,7 @@ export class CcxtMarketData implements MarketDataPort {
   private page(symbol: string, tf: Timeframe) {
     return async (since: number, limit: number): Promise<Candle[]> => {
       const rows = await this.source.fetchOHLCV(symbol, tf, since, limit);
-      return rows.map(toCandle);
+      return rows.map(toCandle).sort((a, b) => a.openTime - b.openTime);
     };
   }
 
@@ -86,11 +90,12 @@ export class CcxtMarketData implements MarketDataPort {
   subscribeCandles(
     symbol: string,
     tf: Timeframe,
-    cb: (c: Candle) => void,
+    cb: (c: Candle) => unknown,
+    options: CandleSubscriptionOptions = {},
   ): Unsubscribe {
     const tfMs = timeframeToMs(tf);
     const fetchPage = this.page(symbol, tf);
-    let lastEmitted: number | null = null;
+    let nextOpenTime = options.from;
     let stopped = false;
     let running = false;
 
@@ -99,24 +104,26 @@ export class CcxtMarketData implements MarketDataPort {
       running = true;
       try {
         const now = this.nowMs();
-        const recent = await fetchPage(now - 5 * tfMs, 10);
-        const closed = recent
-          .filter((c) => c.openTime + tfMs <= now)
-          .sort((a, b) => a.openTime - b.openTime);
-        for (const c of closed) {
-          if (lastEmitted === null) {
-            // First poll: remember where we are, do not replay history.
-            continue;
-          }
-          if (c.openTime > lastEmitted && !stopped) cb(c);
+        if (nextOpenTime === undefined) {
+          const recent = await fetchPage(now - 5 * tfMs, 10);
+          const last = recent.filter((c) => c.openTime + tfMs <= now).pop();
+          if (last) nextOpenTime = last.openTime + tfMs;
+          return;
         }
-        if (closed.length)
-          lastEmitted = Math.max(
-            lastEmitted ?? 0,
-            closed[closed.length - 1].openTime,
-          );
+
+        // An openTime at now - tfMs belongs to the latest fully closed candle.
+        const to = now - tfMs + 1;
+        for await (const page of this.historyPages(symbol, tf, nextOpenTime, to)) {
+          for (const candle of page) {
+            if (stopped) return;
+            if (candle.openTime < nextOpenTime) continue;
+            await cb(candle);
+            nextOpenTime = candle.openTime + tfMs;
+          }
+          if (stopped) return;
+        }
       } catch (err) {
-        this.options.onError?.(err);
+        if (!stopped) (options.onError ?? this.options.onError)?.(err);
       } finally {
         running = false;
       }

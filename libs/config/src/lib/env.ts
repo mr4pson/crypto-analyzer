@@ -1,8 +1,28 @@
 import { z } from 'zod';
+import { TIMEFRAMES } from '@crypto-analyzer/core';
 
 const bool = z
   .enum(['true', 'false', '1', '0'])
   .transform((v) => v === 'true' || v === '1');
+
+const subscriptions = z
+  .string()
+  .default('')
+  .transform((value) =>
+    value.trim()
+      ? value.split(',').map((item) => item.split('@').map((part) => part.trim()))
+      : [],
+  )
+  .pipe(z.array(z.tuple([z.string().min(3).max(32), z.enum(TIMEFRAMES)])))
+  .transform((items) => {
+    const unique = new Map(
+      items.map(([symbol, timeframe]) => [
+        `${symbol}@${timeframe}`,
+        { symbol, timeframe },
+      ]),
+    );
+    return [...unique.values()];
+  });
 
 const schema = z
   .object({
@@ -15,6 +35,7 @@ const schema = z
     EXCHANGE: z.string().min(1).default('okx'),
     EXCHANGE_API_KEY: z.string().default(''),
     EXCHANGE_API_SECRET: z.string().default(''),
+    MARKET_DATA_SUBSCRIPTIONS: subscriptions,
     DATABASE_URL: z
       .string()
       .min(1)

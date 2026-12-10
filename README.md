@@ -41,7 +41,15 @@ yarn docker:up              # web on http://localhost:8080
 
 3. `yarn dev`
 
-The apps only read `DATABASE_URL` / `REDIS_URL`, so both options behave identically.
+Host-run and containerized apps use `DATABASE_URL` and `REDIS_URL` for their connections.
+
+## Collect new candles
+
+Set `MARKET_DATA_SUBSCRIPTIONS=BTC/USDT@1m,ETH/USDT@5m` in `.env` and
+restart the worker to collect those markets on the configured `EXCHANGE`.
+The worker polls public market data every 15 seconds and saves closed candles
+to MySQL. It resumes each subscription from the last stored candle after
+a restart. Leave the setting empty to keep collection disabled.
 
 ## Run a backtest
 

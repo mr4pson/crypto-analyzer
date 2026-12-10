@@ -8,6 +8,7 @@ import {
   CandleRepository,
   SymbolRepository,
 } from '@crypto-analyzer/data-access';
+import { CcxtMarketData } from '@crypto-analyzer/exchange';
 
 /** The slice of CcxtMarketData that backfill needs. */
 export interface HistoryPagesSource {
@@ -19,7 +20,6 @@ export interface HistoryPagesSource {
   ): AsyncIterable<Candle[]>;
 }
 
-export const HISTORY_SOURCE = Symbol('HISTORY_SOURCE');
 export const EXCHANGE_ID = Symbol('EXCHANGE_ID');
 
 export interface BackfillRequest {
@@ -50,7 +50,7 @@ export class BackfillService {
   private nextId = 1;
 
   constructor(
-    @Inject(HISTORY_SOURCE) private readonly source: HistoryPagesSource,
+    @Inject(CcxtMarketData) private readonly source: HistoryPagesSource,
     @Inject(EXCHANGE_ID) private readonly exchange: string,
     private readonly symbols: SymbolRepository,
     private readonly candles: CandleRepository,

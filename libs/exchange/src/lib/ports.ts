@@ -9,6 +9,12 @@ import type {
 
 export type Unsubscribe = () => void;
 
+export interface CandleSubscriptionOptions {
+  /** Replay closed candles starting at this UTC openTime, inclusive. */
+  from?: number;
+  onError?: (error: unknown) => void;
+}
+
 /** Source of market data (exchange REST/WS, database, file...). */
 export interface MarketDataPort {
   history(
@@ -17,11 +23,12 @@ export interface MarketDataPort {
     from: number,
     to: number,
   ): Promise<Candle[]>;
-  /** Emits CLOSED candles only. */
+  /** Emits closed candles and waits for any promise returned by the listener. */
   subscribeCandles(
     symbol: string,
     tf: Timeframe,
-    cb: (c: Candle) => void,
+    cb: (c: Candle) => unknown,
+    options?: CandleSubscriptionOptions,
   ): Unsubscribe;
 }
 

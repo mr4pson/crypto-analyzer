@@ -146,6 +146,12 @@ interface ExecutionPort {
 5. **api** читает БД/Redis и отдаёт UI REST + WebSocket (позиции, PnL, свечи, сигналы). Ордера напрямую из UI не отправляются, только управление ботом (старт/стоп/kill switch).
 6. **Backtest** (BullMQ job в worker) прогоняет ту же `Strategy` по историческим свечам через Simulated-исполнение и пишет результат в БД.
 
+Сейчас worker ведёт сбор через публичный REST polling по
+`MARKET_DATA_SUBSCRIPTIONS`. При старте он читает последние сохранённые свечи
+по паре и таймфрейму. Адаптер выдаёт закрытые свечи в порядке времени и
+сдвигает курсор после успешной записи. При ошибке чтения или записи следующий
+опрос продолжает с неподтверждённой позиции.
+
 Решения принимаются на ЗАКРЫТИИ свечи; исполнение — по следующей свече. Это исключает look-ahead bias.
 
 ## 7. Модель данных (MySQL 8)
@@ -230,6 +236,7 @@ JSON-снимке `backtest_runs.result` с проверкой `JSON_VALID`, ч�
 DATABASE_URL=mysql://user:pass@localhost:3306/crypto_analyzer
 REDIS_URL=redis://localhost:6379
 EXCHANGE=binance
+MARKET_DATA_SUBSCRIPTIONS=BTC/USDT@1m   # optional; blank disables collection
 TRADING_MODE=paper            # paper | live  (live по умолчанию запрещён)
 EXCHANGE_API_KEY=             # только для live, без withdraw
 EXCHANGE_API_SECRET=
@@ -237,7 +244,7 @@ TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
 ```
 
-Приложения читают только `DATABASE_URL` и `REDIS_URL`, поэтому режимы запуска эквивалентны:
+Приложения используют `DATABASE_URL` и `REDIS_URL` для подключения к сервисам в обоих режимах запуска:
 
 - **С Docker:** `docker-compose.yml` — `yarn infra:up` (только MySQL+Redis) или `yarn docker:up` (всё, профиль `app`; web на :8080, nginx проксирует `/api` на `api`).
 - **Без Docker:** локально установленные MySQL 8 и Redis, `.env` из `.env.example`, затем `yarn dev`.
