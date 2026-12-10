@@ -61,13 +61,16 @@ $backtest = @{
   positionFraction = 1
   fees = @{ takerFee = 0.001; slippage = 0.0005 }
 } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/backtest `
+$run = Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/backtest `
   -ContentType 'application/json' -Body $backtest
+Invoke-RestMethod -Uri "http://localhost:3001/api/backtest/$($run.runId)"
 ```
 
 The worker runs the simulation synchronously and returns the parameters, closed
 trades, final equity, return, maximum drawdown, buy-and-hold return, and trade
-metrics. The response expresses timestamps as Unix milliseconds. Expectancy
+metrics. It saves the result in MySQL before returning a `runId` and
+`createdAt`. The GET request returns the saved result by ID after a worker
+restart. An unknown run ID returns HTTP 404. Timestamps use Unix milliseconds. Expectancy
 uses the quote currency. Sharpe is calculated per candle with a zero risk-free
 rate, and undefined metrics are returned as `null`.
 

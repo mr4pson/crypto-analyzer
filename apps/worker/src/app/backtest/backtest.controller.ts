@@ -2,8 +2,11 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Get,
   HttpCode,
   Inject,
+  Param,
+  ParseUUIDPipe,
   Post,
 } from '@nestjs/common';
 import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
@@ -76,5 +79,10 @@ export class BacktestController {
       ...data,
       exchange: data.exchange ?? this.env.EXCHANGE,
     });
+  }
+
+  @Get(':runId')
+  get(@Param('runId', new ParseUUIDPipe({ version: '4' })) runId: string) {
+    return this.backtest.get(runId);
   }
 }

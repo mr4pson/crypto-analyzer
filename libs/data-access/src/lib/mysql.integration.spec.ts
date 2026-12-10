@@ -1,5 +1,6 @@
 import type { Candle } from '@crypto-analyzer/core';
 import { randomUUID } from 'node:crypto';
+import { BacktestRunRepository } from './backtest-run.repository';
 import { CandleRepository } from './candle.repository';
 import { createDb } from './database';
 import { runMigrations } from './migrations';
@@ -20,7 +21,7 @@ function candle(minuteIndex: number): Candle {
 }
 
 it.skipIf(!databaseUrl)(
-  'stores, updates, and finds missing candles in MySQL',
+  'stores candles and round-trips backtest results in MySQL',
   async () => {
     if (!databaseUrl) throw new Error('MYSQL_INTEGRATION_URL is required');
     const db = createDb(databaseUrl);
@@ -56,6 +57,20 @@ it.skipIf(!databaseUrl)(
         expect(
           await candles.missingRanges(id, '1m', minute + 1, 3 * minute + 1),
         ).toEqual([]);
+
+        const runs = new BacktestRunRepository(transaction);
+        const result = {
+          parameters: { symbol, exchange, timeframe: '1m', from: 0, to: 60_000 },
+          trades: [{ entryPrice: 47535.956099999996, pnl: -0.123456789 }],
+          metrics: {
+            tradeCount: 1,
+            winRatePct: 15.384615384615385,
+            sharpePerBar: null,
+          },
+        };
+        const saved = await runs.save(id, result);
+        expect(await runs.findById(saved.runId)).toEqual({ ...saved, result });
+        expect(await runs.findById(randomUUID())).toBeUndefined();
       } finally {
         await transaction.rollback().execute();
       }

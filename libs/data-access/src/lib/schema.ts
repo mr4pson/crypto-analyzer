@@ -1,4 +1,4 @@
-import type { Generated } from 'kysely';
+import type { ColumnType, Generated } from 'kysely';
 import type { Timeframe } from '@crypto-analyzer/core';
 
 export interface SymbolsTable {
@@ -19,7 +19,15 @@ export interface CandlesTable {
   volume: number | string;
 }
 
+export interface BacktestRunsTable {
+  id: string;
+  symbol_id: number;
+  created_at: number;
+  result: ColumnType<string, string, never>;
+}
+
 export interface Database {
   symbols: SymbolsTable;
   candles: CandlesTable;
+  backtest_runs: BacktestRunsTable;
 }

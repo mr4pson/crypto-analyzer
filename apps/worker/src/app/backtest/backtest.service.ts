@@ -6,6 +6,7 @@ import {
 import { runBacktest, type BacktestConfig } from '@crypto-analyzer/backtest';
 import { timeframeToMs } from '@crypto-analyzer/core';
 import {
+  BacktestRunRepository,
   CandleRepository,
   SymbolRepository,
 } from '@crypto-analyzer/data-access';
@@ -23,6 +24,7 @@ export class BacktestService {
   constructor(
     private readonly symbols: SymbolRepository,
     private readonly candles: CandleRepository,
+    private readonly runs: BacktestRunRepository,
   ) {}
 
   async run(request: BacktestRequest) {
@@ -63,12 +65,20 @@ export class BacktestService {
       candles,
       request,
     );
-    return {
+    const record = {
       parameters: request,
       candleCount: candles.length,
       firstOpenTime: first.openTime,
       lastOpenTime: last.openTime,
       ...result,
     };
+    const saved = await this.runs.save(symbolId, record);
+    return { ...record, ...saved };
+  }
+
+  async get(runId: string) {
+    const run = await this.runs.findById(runId);
+    if (!run) throw new NotFoundException(`Backtest run ${runId} was not found`);
+    return { ...run.result, runId: run.runId, createdAt: run.createdAt };
   }
 }
