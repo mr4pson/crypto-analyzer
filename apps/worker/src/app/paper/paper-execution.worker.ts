@@ -8,7 +8,7 @@ import {
 import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
 import { PaperExecutionRepository } from '@crypto-analyzer/data-access';
 import { PaperSignalService } from './paper-signal.service';
-import { PAPER_DAILY_LOSS_LIMIT, simulatePaperFill } from './simulate-paper-fill';
+import { PAPER_DAILY_LOSS_LIMIT, PAPER_REFERENCE_CAPITAL, simulatePaperFill } from './simulate-paper-fill';
 
 const INTERVAL_MS = 1_000;
 const MAX_EVENTS_PER_POLL = 50;
@@ -19,6 +19,7 @@ export class PaperExecutionWorker implements OnApplicationBootstrap, BeforeAppli
   private timer?: ReturnType<typeof setInterval>;
   private processing?: Promise<void>;
   private stopping = false;
+  private initialized = false;
 
   constructor(
     @Inject(APP_ENV) private readonly env: AppEnv,
@@ -48,12 +49,18 @@ export class PaperExecutionWorker implements OnApplicationBootstrap, BeforeAppli
   }
 
   private async processCandles(): Promise<void> {
+    if (!this.initialized) {
+      await this.execution.initializePortfolios(PAPER_REFERENCE_CAPITAL);
+      this.initialized = true;
+    }
     for (let index = 0; index < MAX_EVENTS_PER_POLL && !this.stopping; index++) {
       const next = await this.execution.nextEvent();
       if (!next) return;
       // Store the decision before advancing so the next candle can use it after a restart.
       await this.signals.evaluate(String(next.id), next.event);
-      await this.execution.settle(next.id, { simulate: simulatePaperFill, dailyLossLimit: PAPER_DAILY_LOSS_LIMIT });
+      await this.execution.settle(next.id, {
+        simulate: simulatePaperFill, dailyLossLimit: PAPER_DAILY_LOSS_LIMIT, initialCapital: PAPER_REFERENCE_CAPITAL,
+      });
     }
   }
 }

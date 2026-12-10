@@ -260,6 +260,25 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('paper_daily_loss_halts').execute();
     },
   },
+  '011_paper_portfolios': {
+    async up(db: Kysely<unknown>) {
+      const money = sql`decimal(38,12)`;
+      await db.schema.createTable('paper_portfolios').ifNotExists()
+        .addColumn('quote', 'varchar(32)', (c) => c.primaryKey())
+        .addColumn('initial_capital', money, (c) => c.notNull())
+        .addColumn('realized_pnl', money, (c) => c.notNull())
+        .addColumn('open_cost', money, (c) => c.notNull())
+        .addColumn('market_value', money, (c) => c.notNull())
+        .addColumn('open_positions', 'integer', (c) => c.notNull())
+        .addColumn('equity', money, (c) => c.notNull())
+        .addColumn('peak_equity', money, (c) => c.notNull())
+        .addColumn('updated_at', 'bigint', (c) => c.notNull())
+        .execute();
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.dropTable('paper_portfolios').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {

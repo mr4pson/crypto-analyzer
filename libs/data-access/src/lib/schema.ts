@@ -94,6 +94,18 @@ export interface PaperDailyLossHaltsTable {
   realized_pnl: number | string;
 }
 
+export interface PaperPortfoliosTable {
+  quote: string;
+  initial_capital: number | string;
+  realized_pnl: number | string;
+  open_cost: number | string;
+  market_value: number | string;
+  open_positions: number;
+  equity: number | string;
+  peak_equity: number | string;
+  updated_at: number;
+}
+
 export interface Database {
   symbols: SymbolsTable;
   candles: CandlesTable;
@@ -104,4 +116,5 @@ export interface Database {
   paper_rejections: PaperRejectionsTable;
   paper_risk_books: { quote: string };
   paper_daily_loss_halts: PaperDailyLossHaltsTable;
+  paper_portfolios: PaperPortfoliosTable;
 }

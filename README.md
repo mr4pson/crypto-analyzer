@@ -100,6 +100,18 @@ Invoke-RestMethod 'http://localhost:3000/api/paper/fills?limit=20'
 Invoke-RestMethod 'http://localhost:3000/api/paper/rejections?limit=20'
 ```
 
+The worker values each open position at its latest processed closed candle.
+The portfolio summary combines cash, open market value, and realized and
+unrealized PnL for each quote currency. Entry fees reduce the value of an open
+position. Exit fees are included when an exit is filled. The portfolio peak
+starts at the greater of the reference capital and the first saved valuation.
+On upgrade the worker initializes missing portfolios from saved fills and
+candles. Subsequent valuations retain that peak across restarts.
+
+```powershell
+Invoke-RestMethod 'http://localhost:3000/api/paper/portfolios?limit=20'
+```
+
 ## Run a backtest
 
 Open **Backtests** in the web app to browse saved runs, check their statuses

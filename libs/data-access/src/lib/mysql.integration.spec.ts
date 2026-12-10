@@ -4,6 +4,7 @@ import { BacktestRunRepository } from './backtest-run.repository';
 import { CandleRepository } from './candle.repository';
 import { createDb } from './database';
 import { runMigrations } from './migrations';
+import { refreshPaperPortfolio } from './paper-portfolio';
 import { SymbolRepository } from './symbol.repository';
 
 const databaseUrl = process.env['MYSQL_INTEGRATION_URL'];
@@ -133,3 +134,57 @@ it.skipIf(!databaseUrl)(
     }
   },
 );
+
+it.skipIf(!databaseUrl)('values open paper positions from processed closes and preserves the peak', async () => {
+  if (!databaseUrl) throw new Error('MYSQL_INTEGRATION_URL is required');
+  const db = createDb(databaseUrl);
+  try {
+    await runMigrations(db);
+    const trx = await db.startTransaction().execute();
+    try {
+      const token = randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
+      const eventId = Number.parseInt(token, 16);
+      const quote = `P${token}`;
+      const exchange = 'integration';
+      const symbol = `MARK/${quote}`;
+      const symbolId = await new SymbolRepository(trx).ensure(exchange, symbol);
+      const fill = { symbol_id: symbolId, timeframe: '1m' as const, price: 100, market_open: 100, quantity: 2, fee: 1 };
+      await trx.insertInto('paper_fills').values({ ...fill, candle_event_id: eventId, filled_at: minute, side: 'buy' }).execute();
+
+      const portfolio = () => trx.selectFrom('paper_portfolios').selectAll().where('quote', '=', quote).executeTakeFirstOrThrow();
+      async function addMark(index: number, close: number, processed: 0 | 1) {
+        await trx.insertInto('candle_closed_outbox').values({
+          symbol_id: symbolId, timeframe: '1m', open_time: index * minute,
+          paper_processed: processed, payload: JSON.stringify({
+            exchange, symbol, timeframe: '1m', candle: { ...candle(index), close },
+          }),
+        }).execute();
+      }
+
+      await refreshPaperPortfolio(trx, quote, 1_000, 'initialize');
+      expect(Number((await portfolio()).equity)).toBe(999);
+      await addMark(2, 130, 1);
+      await addMark(5, 1_000, 0);
+      await refreshPaperPortfolio(trx, quote, 1_000, 'mark');
+      expect(Number((await portfolio()).equity)).toBe(1_059);
+      await addMark(3, 110, 1);
+      await addMark(4, 0, 1);
+      await refreshPaperPortfolio(trx, quote, 1_000, 'mark');
+      expect(Number((await portfolio()).equity)).toBe(1_019);
+
+      await trx.insertInto('paper_fills').values({
+        ...fill, candle_event_id: eventId + 1, price: 110, realized_pnl: 18, filled_at: 4 * minute, side: 'sell',
+      }).execute();
+      await refreshPaperPortfolio(trx, quote, 1_000, 'exit');
+      const closed = await portfolio();
+      expect(closed.open_positions).toBe(0);
+      expect(Number(closed.market_value)).toBe(0);
+      expect(Number(closed.equity)).toBe(1_018);
+      expect(Number(closed.peak_equity)).toBe(1_059);
+    } finally {
+      await trx.rollback().execute();
+    }
+  } finally {
+    await db.destroy();
+  }
+});

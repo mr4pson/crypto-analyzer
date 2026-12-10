@@ -1,10 +1,10 @@
 import type { PaperFillSimulation } from '@crypto-analyzer/data-access';
 
-const REFERENCE_CAPITAL = 1_000;
-export const PAPER_DAILY_LOSS_LIMIT = REFERENCE_CAPITAL * 0.02;
+export const PAPER_REFERENCE_CAPITAL = 1_000;
+export const PAPER_DAILY_LOSS_LIMIT = PAPER_REFERENCE_CAPITAL * 0.02;
 const RISK_FRACTION = 0.005;
 const STOP_DISTANCE = 0.02;
-const MAX_EXPOSURE = REFERENCE_CAPITAL * 0.60;
+const MAX_EXPOSURE = PAPER_REFERENCE_CAPITAL * 0.60;
 const MAX_POSITIONS = 3;
 const TAKER_FEE = 0.001;
 const SLIPPAGE = 0.0005;
@@ -62,7 +62,7 @@ export const simulatePaperFill: PaperFillSimulation = ({ action, candle, positio
   const stop = stopPrice(price);
   const entryCost = price * (1 + TAKER_FEE);
   const stopProceeds = stop * (1 - SLIPPAGE) * (1 - TAKER_FEE);
-  const maxRiskQuantity = REFERENCE_CAPITAL * RISK_FRACTION / (entryCost - stopProceeds);
+  const maxRiskQuantity = PAPER_REFERENCE_CAPITAL * RISK_FRACTION / (entryCost - stopProceeds);
   const quantity = Math.floor(Math.min(maxRiskQuantity, available / entryCost) * QUANTITY_SCALE)
     / QUANTITY_SCALE;
   if (quantity <= 0) return { fills: [], rejection: 'position_too_small' };
