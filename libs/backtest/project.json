@@ -17,6 +17,18 @@
     "h2": {
       "executor": "nx:run-commands",
       "options": { "command": "yarn tsx --tsconfig tsconfig.base.json scripts/h2-okx.ts" }
+    },
+    "h4-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python scripts/h4-okx-data.py" }
+    },
+    "h4": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python scripts/h4-okx.py" }
+    },
+    "h4-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h4_okx.py" }
     }
   }
 }
