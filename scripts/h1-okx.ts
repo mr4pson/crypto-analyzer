@@ -1,87 +1,15 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import {
-  checkH1Tape, H1_INITIAL_CASH, H1_SETTINGS, h1Schedule, measureDailyEquity, pairedBlockBootstrap,
-  randomizeH1, reconstructH1Basket, runH1Portfolio, UTC_DAY_MS,
+  H1_INITIAL_CASH, H1_SETTINGS, h1Schedule, measureDailyEquity, pairedBlockBootstrap,
+  randomizeH1, runH1Portfolio,
 } from '@crypto-analyzer/backtest';
 import type { H1Basket, H1Day, H1Delisting, H1Rebalance } from '@crypto-analyzer/backtest';
+
+import { loadOkxPortfolioData } from './okx-portfolio-data';
 
 const TEST_START = Date.parse('2024-01-01');
 const TEST_END = Date.parse('2026-12-01');
 const RANDOM_RUNS = 200;
-
-type ArchivedDay = H1Day & { archives: [string, string][] };
-type NoticeGroup = { symbols: string[]; published: string; effective: string; source: string; resumed?: string };
-
-function date(time: number) {
-  return new Date(time).toISOString().slice(0, 10);
-}
-
-function readNotices(path: string): H1Delisting[] {
-  const groups: NoticeGroup[] = JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
-  return groups.flatMap(({ symbols, published, effective, source, resumed }) => {
-    const url = new URL(source);
-    if (url.protocol !== 'https:' || url.hostname !== 'www.okx.com') throw new Error('Expected an OKX notice');
-    return symbols.map((symbol) => ({
-      symbol, announcedAt: Date.parse(published), effectiveAt: Date.parse(effective),
-      resumedAt: resumed === undefined ? undefined : Date.parse(resumed),
-    }));
-  });
-}
-
-function checkArchiveProvenance(days: readonly ArchivedDay[]) {
-  const manifest = new Map<string, string>();
-  for (const { openTime, archives } of days) {
-    if (archives?.length !== 2) throw new Error(`Two archive segments required for ${date(openTime)}`);
-    for (const [index, [label, sha256]] of archives.entries()) {
-      if (label !== date(openTime + index * UTC_DAY_MS) || !/^[a-f0-9]{64}$/.test(sha256)
-          || (manifest.has(label) && manifest.get(label) !== sha256)) {
-        throw new Error(`Invalid or inconsistent archive digest for ${label}`);
-      }
-      manifest.set(label, sha256);
-    }
-  }
-  return Object.fromEntries(manifest);
-}
-
-function auditCoverage(days: readonly H1Day[], baskets: readonly H1Basket[], notices: readonly H1Delisting[]) {
-  const firstSeen = new Map([['BTC-USDT', days[0].openTime]]);
-  for (const { openTime, basket } of baskets) {
-    for (const symbol of basket) if (!firstSeen.has(symbol)) firstSeen.set(symbol, openTime);
-  }
-  const bySymbol = new Map(notices.map((notice) => [notice.symbol, notice]));
-  const issues: { symbol: string; from: string; through: string; reason: string }[] = [];
-  for (const notice of notices) {
-    // A removal window can leave trades on its own date; later trades need another listing episode.
-    const dayAfterCutoff = (Math.floor(notice.effectiveAt / UTC_DAY_MS) + 1) * UTC_DAY_MS;
-    const unexpected = days.filter(({ openTime, markets }) => openTime >= dayAfterCutoff
-      && (markets[notice.symbol]?.[0] ?? Infinity) < (notice.resumedAt ?? Infinity));
-    if (unexpected.length) {
-      issues.push({ symbol: notice.symbol, from: date(unexpected[0].openTime),
-        through: date(unexpected[unexpected.length - 1].openTime), reason: 'unverified resumption' });
-    }
-  }
-  for (const [symbol, since] of firstSeen) {
-    const notice = bySymbol.get(symbol);
-    let gap: number | undefined;
-    for (const day of days) {
-      if (day.openTime < since) continue;
-      const bar = day.markets[symbol];
-      if (bar || (notice && notice.announcedAt < day.openTime + UTC_DAY_MS
-          && day.openTime < (notice.resumedAt ?? Infinity))) {
-        if (gap !== undefined) {
-          issues.push({ symbol, from: date(gap), through: date(day.openTime - UTC_DAY_MS), reason: 'unverified gap' });
-          gap = undefined;
-        }
-      } else {
-        gap ??= day.openTime;
-      }
-    }
-    if (gap !== undefined) {
-      issues.push({ symbol, from: date(gap), through: date(days[days.length - 1].openTime), reason: 'unverified gap' });
-    }
-  }
-  return issues;
-}
 
 function hold({ openTime }: H1Basket, markets: readonly string[]): H1Rebalance[] {
   return [{ openTime, basket: markets, weights: new Map(markets.map((symbol) => [symbol, 1 / markets.length])) }];
@@ -143,22 +71,8 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(fromText) || !/^\d{4}-\d{2}-\d{2}$/.test(endText
 if ((mode === 'development' && end > TEST_START) || (mode === 'final' && (from !== TEST_START || end !== TEST_END))) {
   throw new Error('Dates violate the preregistered development or holdout boundary');
 }
-const tape: ArchivedDay[] = readFileSync(tapePath, 'utf8').trim().split(/\r?\n/).map((line) => JSON.parse(line));
-const days = tape.filter(({ openTime }) => openTime < end);
-const trading = days.filter(({ openTime }) => openTime >= from);
-if (trading.length !== (end - from) / UTC_DAY_MS || trading[0]?.openTime !== from) {
-  throw new Error('Archive tape does not cover the requested dates');
-}
-const notices = readNotices(noticesPath);
-checkH1Tape(days, notices);
-const archives = checkArchiveProvenance(days);
-const baskets = reconstructH1Basket(days, from, notices);
-const issues = auditCoverage(trading, baskets, notices);
-const audit = { from: fromText, end: endText, days: trading.length, archives,
-  baskets: baskets.map(({ openTime, basket, quoteTurnover, eligibleMarkets }) => ({
-    monday: date(openTime), eligibleMarkets,
-    ranking: basket.map((symbol, index) => ({ symbol, quoteTurnover: quoteTurnover[index] })),
-  })), issues };
+const { days, trading, notices, baskets, audit } = loadOkxPortfolioData(tapePath, noticesPath, from, end);
+const { issues, archives } = audit;
 
 if (mode === 'audit') {
   writeFileSync(output, JSON.stringify(audit, null, 2) + '\n');
