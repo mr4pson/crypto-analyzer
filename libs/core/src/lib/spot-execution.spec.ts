@@ -114,4 +114,14 @@ describe('simulatePaperFill', () => {
     expect(aggressive({ ...input, position: { ...position, stop_price: null } }).fills[0])
       .toMatchObject({ execution_reason: 'stop_loss', stop_price: position.stop_price });
   });
+
+  it('sizes by the ATR distance from the fill and preserves the stop at exit', () => {
+    const { fills: [entry] } = simulatePaperFill({ ...enter, candle: candle(110), stopDistance: 4 });
+    expect(entry.stop_price).toBe(106.055);
+    expect(entry.quantity).toBeLessThan(simulatePaperFill({ ...enter, candle: candle(110) }).fills[0].quantity);
+    const { fills: [exit] } = simulatePaperFill({ ...enter, action: null, position: entry, candle: candle(100), stopDistance: 80 });
+    expect(exit.stop_price).toBe(entry.stop_price);
+    expect(exit.price).toBe(99.95);
+    expect(simulatePaperFill({ ...enter, stopDistance: 300 }).rejection).toBe('invalid_stop_distance');
+  });
 });

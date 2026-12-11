@@ -17,6 +17,9 @@ export interface BacktestFormValue {
   slippagePct: number;
   initialCash: number;
   riskProfile: RiskProfileId | '';
+  marketRegimeFilter: boolean;
+  atrStop: boolean;
+  warmupCandles: number;
 }
 
 export const DEFAULT_FORM: BacktestFormValue = {
@@ -30,6 +33,9 @@ export const DEFAULT_FORM: BacktestFormValue = {
   slippagePct: PAPER_SPOT_FEES.slippage * 100,
   initialCash: PAPER_REFERENCE_CAPITAL,
   riskProfile: '',
+  marketRegimeFilter: false,
+  atrStop: false,
+  warmupCandles: 0,
 };
 
 export const TIMEFRAME_OPTIONS: readonly Timeframe[] = TIMEFRAMES;
@@ -63,6 +69,9 @@ export function validateForm(form: BacktestFormValue, now = Date.now()): string[
   if (form.aggregate && form.timeframe === '1m') errors.push('Aggregation needs a timeframe larger than 1m.');
   const { from, to } = backtestPeriod(form, now);
   const candles = (to - from) / timeframeToMs(form.timeframe);
+  if (!Number.isInteger(form.warmupCandles) || form.warmupCandles < 0 || form.warmupCandles >= candles) {
+    errors.push('Warm-up must be a whole number of candles shorter than the selected period.');
+  }
   if (candles > MAX_BACKTEST_CANDLES) {
     errors.push(`This period is ${Math.round(candles).toLocaleString('en-US')} candles; at most ${MAX_BACKTEST_CANDLES.toLocaleString('en-US')} are allowed. Shorten the period or use a larger timeframe.`);
   }
@@ -77,9 +86,14 @@ export function toBacktestBody(form: BacktestFormValue, now = Date.now()) {
     timeframe: form.timeframe,
     ...(form.aggregate ? { aggregateFrom: '1m' as const } : {}),
     ...(form.riskProfile ? { riskProfile: form.riskProfile } : {}),
+    ...(form.warmupCandles > 0 ? { warmupCandles: form.warmupCandles } : {}),
     from: new Date(from).toISOString(),
     to: new Date(to).toISOString(),
-    strategy: { id: 'ema-cross' as const, fast: form.fast, slow: form.slow },
+    strategy: {
+      id: 'ema-cross' as const, fast: form.fast, slow: form.slow,
+      ...(form.marketRegimeFilter ? { marketRegimeFilter: true } : {}),
+      ...(form.atrStop ? { atrStop: true } : {}),
+    },
     initialCash: form.initialCash,
     positionFraction: 1,
     fees: { makerFee: 0, takerFee: form.takerFeePct / 100, slippage: form.slippagePct / 100 },

@@ -21,6 +21,7 @@ export type SpotRejectionReason =
   | 'position_limit'
   | 'exposure_limit'
   | 'insufficient_cash'
+  | 'invalid_stop_distance'
   | 'position_too_small';
 
 export type SpotEntryBlock = Extract<SpotRejectionReason, 'manual_pause' | 'daily_loss_limit' | 'drawdown_limit'>;
@@ -44,6 +45,7 @@ export type SpotFillSimulation = (input: {
   candle: Candle;
   position: Position | undefined;
   exposure: SpotExposure | null;
+  stopDistance?: number;
   entryRiskRejection?: SpotEntryBlock;
 }) => { fills: SpotFill[]; rejection?: SpotRejectionReason };
 
@@ -67,7 +69,7 @@ export function createSpotFillSimulator(
     };
   }
 
-  return ({ action, candle, position, exposure, entryRiskRejection }) => {
+  return ({ action, candle, position, exposure, stopDistance, entryRiskRejection }) => {
     const { open, low } = candle;
     if (!Number.isFinite(open) || open <= 0) {
       return action ? { fills: [], rejection: 'invalid_market_price' } : { fills: [] };
@@ -98,7 +100,10 @@ export function createSpotFillSimulator(
     const available = Math.min(remainingExposure, exposure.availableCash * positionFraction);
 
     const price = roundSpotAmount(open * (1 + slippage));
-    const stop = stopPrice(price, spec.stopDistance);
+    const stop = stopDistance === undefined
+      ? stopPrice(price, spec.stopDistance)
+      : roundSpotAmount(price - stopDistance);
+    if (!Number.isFinite(stop) || stop <= 0 || stop >= price) return { fills: [], rejection: 'invalid_stop_distance' };
     const entryCost = price * (1 + takerFee);
     const stopProceeds = stop * (1 - slippage) * (1 - takerFee);
     const maxRiskQuantity = initialCapital * spec.riskFraction / (entryCost - stopProceeds);

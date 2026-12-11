@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
 import { timeframeToMs, type CandleClosedEvent } from '@crypto-analyzer/core';
 import {
   CandleRepository,
@@ -16,6 +17,7 @@ export class PaperSignalService {
     private readonly symbols: SymbolRepository,
     private readonly candles: CandleRepository,
     private readonly signals: PaperSignalRepository,
+    @Inject(APP_ENV) private readonly env: Pick<AppEnv, 'PAPER_MARKET_REGIME_FILTER' | 'PAPER_ATR_STOP'>,
   ) {}
 
   async evaluate(
@@ -28,10 +30,15 @@ export class PaperSignalService {
 
     const step = timeframeToMs(timeframe);
     const { openTime } = candle;
+    const strategy = new EmaCrossStrategy({
+      timeframe, fast: FAST_EMA, slow: SLOW_EMA,
+      marketRegimeFilter: this.env.PAPER_MARKET_REGIME_FILTER,
+      atrStop: this.env.PAPER_ATR_STOP,
+    });
     const history = await this.candles.range(
       symbolId,
       timeframe,
-      openTime - (SLOW_EMA + 1) * step,
+      openTime - (strategy.historyLength - 1) * step,
       openTime,
     );
     let start = history.length;
@@ -41,11 +48,7 @@ export class PaperSignalService {
       expectedOpenTime -= step;
     }
 
-    const strategy = new EmaCrossStrategy({ timeframe, fast: FAST_EMA, slow: SLOW_EMA });
-    const signal = strategy.evaluateCandles([...history.slice(start), candle], symbol);
-    const reason = history.length - start < SLOW_EMA
-      ? 'Insufficient contiguous candle history'
-      : signal?.reason ?? null;
+    const { signal, reason } = strategy.evaluateDecision([...history.slice(start), candle], symbol);
     await this.signals.save({
       event_id: eventId,
       symbol_id: symbolId,
@@ -53,6 +56,7 @@ export class PaperSignalService {
       open_time: openTime,
       evaluated_at: Date.now(),
       action: signal?.action ?? null,
+      stop_distance: signal?.stopDistance ?? null,
       reason,
     });
   }

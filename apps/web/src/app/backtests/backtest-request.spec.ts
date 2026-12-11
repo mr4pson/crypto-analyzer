@@ -48,6 +48,15 @@ describe('toBacktestBody', () => {
     expect(toBacktestBody(form({ aggregate: true }), now).aggregateFrom).toBe('1m');
     expect(toBacktestBody(form(), now)).not.toHaveProperty('aggregateFrom');
   });
+
+  it('sends the same warm-up with only the selected strategy option', () => {
+    const regime = toBacktestBody(form({ warmupCandles: 57, marketRegimeFilter: true }), now);
+    const atr = toBacktestBody(form({ warmupCandles: 57, atrStop: true }), now);
+    expect(regime.warmupCandles).toBe(57);
+    expect(atr.warmupCandles).toBe(57);
+    expect(regime.strategy).toEqual({ id: 'ema-cross', fast: 12, slow: 26, marketRegimeFilter: true });
+    expect(atr.strategy).toEqual({ id: 'ema-cross', fast: 12, slow: 26, atrStop: true });
+  });
 });
 
 describe('history to download', () => {
@@ -75,6 +84,7 @@ describe('validateForm', () => {
     ['fee of 100%', { takerFeePct: 100 }, /between 0% and 100%/i],
     ['aggregating into 1m', { timeframe: '1m', aggregate: true }, /larger than 1m/i],
     ['more than 20000 candles', { timeframe: '1m', days: 30 }, /at most 20,000/i],
+    ['warm-up that consumes the run', { timeframe: '1h', days: 1, warmupCandles: 24 }, /warm-up/i],
   ])('rejects %s', (_name, patch, message) => {
     expect(validateForm(form(patch), now).join(' ')).toMatch(message);
   });

@@ -1,5 +1,15 @@
 import { ema } from './ema';
 import { sma } from './sma';
+import { atr } from './atr';
+
+it('seeds Wilder ATR from true ranges, including gaps from the previous close', () => {
+  const candles = [[10, 10, 10], [11, 9, 10], [14, 13, 14], [21, 20, 20]].map(
+    ([high, low, close], openTime) => ({ openTime, open: close, high, low, close, volume: 1 }),
+  );
+  expect(atr(candles.slice(0, 2), 2)).toBeUndefined();
+  expect(atr(candles.slice(0, 3), 2)).toBe(3);
+  expect(atr(candles, 2)).toBe(5);
+});
 
 describe('sma', () => {
   it('computes a simple moving average', () => {

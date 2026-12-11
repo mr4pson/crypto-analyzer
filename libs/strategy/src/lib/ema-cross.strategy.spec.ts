@@ -60,4 +60,25 @@ describe('EmaCrossStrategy', () => {
     expect(strategy.evaluateCandles(ctx.candles('1m', 6), ctx.symbol)?.action).toBe('close_long');
     expect(strategy.onCandle(ctx)).toBeNull();
   });
+
+  it('blocks a long crossover below SMA 50 while preserving the exit crossover', () => {
+    const base = new EmaCrossStrategy({ timeframe: '1m', fast: 12, slow: 26 });
+    const filtered = new EmaCrossStrategy({ ...base.params, marketRegimeFilter: true });
+    const history = [...Array<number>(22).fill(200), ...Array<number>(27).fill(100)];
+    const up = [...history, 101].map((close, index) => candle(index, close));
+    const down = [...history, 99].map((close, index) => candle(index, close));
+    expect(base.evaluateCandles(up, 'BTC/USDT')?.action).toBe('open_long');
+    expect(filtered.evaluateDecision(up, 'BTC/USDT')).toMatchObject({ signal: null, reason: expect.stringContaining('Market regime') });
+    expect(filtered.evaluateCandles(down, 'BTC/USDT')?.action).toBe('close_long');
+  });
+
+  it('derives the entry stop from the ATR window without changing the crossover', () => {
+    const adaptive = new EmaCrossStrategy({ timeframe: '1m', fast: 12, slow: 26, atrStop: true });
+    const history = Array.from({ length: 57 }, (_, index) => {
+      const close = index === 56 ? 101 : 100;
+      return { ...candle(index, close), high: close + 1, low: close - 1 };
+    });
+    expect(adaptive.evaluateCandles(history.slice(1), 'BTC/USDT')).toBeNull();
+    expect(adaptive.evaluateCandles(history, 'BTC/USDT')).toMatchObject({ action: 'open_long', stopDistance: 4 });
+  });
 });

@@ -337,6 +337,18 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('trading_risk_profile').execute();
     },
   },
+  '015_paper_signal_stop_distance': {
+    async up(db: Kysely<unknown>) {
+      const table = (await db.introspection.getTables()).find(({ name }) => name === 'paper_signal_evaluations');
+      if (!table?.columns.some(({ name }) => name === 'stop_distance')) {
+        await db.schema.alterTable('paper_signal_evaluations')
+          .addColumn('stop_distance', sql`decimal(38,12)`).execute();
+      }
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.alterTable('paper_signal_evaluations').dropColumn('stop_distance').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {

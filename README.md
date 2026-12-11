@@ -181,6 +181,18 @@ profile and rule version. Select a profile explicitly or use the current paper
 profile as of submission. The default 1,000 quote units, 0.1% taker fee and
 0.05% slippage match the paper bot.
 
+The backtest form offers two independent strategy options. The regime filter
+allows new EMA long entries only when the signal candle closes above its
+50-candle SMA on the selected timeframe. The ATR option sets a fixed initial
+stop at the entry fill price minus 2 × Wilder ATR(14). ATR uses the latest 57
+closed candles, including the signal candle. A wider stop reduces position size
+under the same risk budget. EMA exits and protective stops stay active.
+
+For paper, set `PAPER_MARKET_REGIME_FILTER=true` and/or `PAPER_ATR_STOP=true`
+in `.env`, then restart the worker. Both flags default to false. The worker
+saves the stop distance with each new ATR signal and keeps the stop of an
+existing position.
+
 With candle history loaded for the selected market, send a request to the worker.
 Use UTC timestamps and choose an exclusive end time. The example uses the
 OKX BTC/USDT history verified in the project work log.
@@ -220,6 +232,11 @@ makes an accepted run fail. Timestamps use Unix milliseconds. Expectancy uses
 the quote currency, Sharpe is calculated per candle with a zero risk-free rate,
 and undefined metrics are returned as `null`. Fee and slippage inputs are
 fractions, so `0.001` represents 0.1% per fill.
+
+To compare the options in isolation, use **Warm-up candles** set to 57 or
+submit the same request three times with `warmupCandles = 57`. Change only `strategy.marketRegimeFilter` or
+`strategy.atrStop`. Run the baseline with both options omitted. Warm-up candles
+are available to indicators, and the first fill can occur on the following candle.
 
 For a direct comparison with paper, replay the same ordered candle series and
 EMA warm-up from an empty portfolio, with one market and timeframe, the same

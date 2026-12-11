@@ -36,6 +36,8 @@ const body = z
         id: z.literal('ema-cross'),
         fast: period,
         slow: period,
+        marketRegimeFilter: z.boolean().optional(),
+        atrStop: z.boolean().optional(),
       })
       .refine(({ fast, slow }) => fast < slow, {
         path: ['fast'],
@@ -48,6 +50,7 @@ const body = z
       .max(Number.MAX_SAFE_INTEGER)
       .default(PAPER_REFERENCE_CAPITAL),
     positionFraction: z.number().positive().max(1).default(1),
+    warmupCandles: z.number().int().min(0).lt(MAX_CANDLES).optional(),
     fees: z.strictObject({
       makerFee: cost.default(0),
       takerFee: cost,

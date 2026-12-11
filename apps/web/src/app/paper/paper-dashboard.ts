@@ -81,6 +81,7 @@ export class PaperDashboard {
     drawdown_limit: 'Drawdown limit',
     exposure_limit: 'Exposure limit',
     insufficient_cash: 'Insufficient paper cash',
+    invalid_stop_distance: 'Invalid stop distance',
     position_limit: 'Position limit',
     position_already_open: 'Position already open',
     no_open_position: 'No open position',

@@ -46,6 +46,7 @@ export interface PaperSignalEvaluationsTable {
   open_time: number;
   evaluated_at: number;
   action: SignalAction | null;
+  stop_distance: Generated<number | string | null>;
   reason: string | null;
 }
 

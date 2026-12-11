@@ -10,14 +10,14 @@ import {
   CandleRepository,
   SymbolRepository,
 } from '@crypto-analyzer/data-access';
-import { EmaCrossStrategy } from '@crypto-analyzer/strategy';
+import { EmaCrossStrategy, type EmaCrossParams } from '@crypto-analyzer/strategy';
 
 export interface BacktestRequest extends BacktestConfig {
   exchange: string;
   from: number;
   to: number;
   aggregateFrom?: '1m';
-  strategy: { id: 'ema-cross'; fast: number; slow: number };
+  strategy: { id: 'ema-cross' } & Omit<EmaCrossParams, 'timeframe'>;
 }
 
 @Injectable()
@@ -69,10 +69,17 @@ export class BacktestService {
     }
     const first = candles[0];
     const last = candles[candles.length - 1];
-    if (!first || !last || candles.length < strategy.slow + 2) {
+    const ema = new EmaCrossStrategy({
+      timeframe, fast: strategy.fast, slow: strategy.slow,
+      marketRegimeFilter: strategy.marketRegimeFilter, atrStop: strategy.atrStop,
+    });
+    if (!first || !last || candles.length <= ema.minimumEntryHistory) {
       throw new UnprocessableEntityException(
-        `At least ${strategy.slow + 2} candles are required for this EMA configuration`,
+        `At least ${ema.minimumEntryHistory + 1} candles are required for this EMA configuration`,
       );
+    }
+    if (candles.length <= (request.warmupCandles ?? 0)) {
+      throw new UnprocessableEntityException('The candle range must extend past the requested warm-up');
     }
     const hasGap =
       first.openTime - from >= step ||
@@ -87,12 +94,11 @@ export class BacktestService {
       );
     }
 
-    const ema = new EmaCrossStrategy({ timeframe, fast: strategy.fast, slow: strategy.slow });
     const result = runBacktest(request.execution ? {
       id: ema.id,
       params: ema.params,
       // Paper records the raw crossover. The simulator decides whether the current position permits it.
-      onCandle: (context) => ema.evaluateCandles(context.candles(timeframe, strategy.slow + 2), context.symbol),
+      onCandle: (context) => ema.evaluateCandles(context.candles(timeframe, ema.historyLength), context.symbol),
     } : ema, candles, request);
     return {
       parameters: request,

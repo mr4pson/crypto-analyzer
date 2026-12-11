@@ -45,6 +45,9 @@ export class BacktestForm {
   protected readonly slippagePct = signal(DEFAULT_FORM.slippagePct);
   protected readonly initialCash = signal(DEFAULT_FORM.initialCash);
   protected readonly riskProfile = signal(DEFAULT_FORM.riskProfile);
+  protected readonly marketRegimeFilter = signal(DEFAULT_FORM.marketRegimeFilter);
+  protected readonly atrStop = signal(DEFAULT_FORM.atrStop);
+  protected readonly warmupCandles = signal(DEFAULT_FORM.warmupCandles);
 
   protected readonly submitting = signal(false);
   protected readonly serverError = signal<string | null>(null);
@@ -62,6 +65,9 @@ export class BacktestForm {
     slippagePct: this.slippagePct(),
     initialCash: this.initialCash(),
     riskProfile: this.riskProfile(),
+    marketRegimeFilter: this.marketRegimeFilter(),
+    atrStop: this.atrStop(),
+    warmupCandles: this.warmupCandles(),
   }));
   protected readonly errors = computed(() => validateForm(this.value()));
   protected readonly source = computed(() => sourceTimeframe(this.value()));

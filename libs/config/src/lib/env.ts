@@ -34,6 +34,8 @@ const schema = z
     /** Extra lock: live + aggressive requires an explicit opt-in flag. */
     ALLOW_AGGRESSIVE_TRADING: bool.default(false),
     PAPER_SIGNALS_ENABLED: bool.default(false),
+    PAPER_MARKET_REGIME_FILTER: bool.default(false),
+    PAPER_ATR_STOP: bool.default(false),
     PAPER_EXECUTION_ENABLED: bool.default(false),
     PAPER_MAX_DRAWDOWN_PCT: z.coerce.number().min(0.01).max(100).default(5),
     PAPER_CONTROL_TOKEN: z.string().regex(/^(?:[A-Za-z0-9._~+/-]+=*)?$/).default(''),

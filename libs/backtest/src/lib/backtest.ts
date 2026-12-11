@@ -12,6 +12,8 @@ export interface BacktestConfig {
   fees: FeeModel;
   /** Additional cap as a fraction of available cash (0..1). */
   positionFraction: number;
+  /** Leading candles used only as indicator context, before the first possible fill. */
+  warmupCandles?: number;
   /** Snapshot attached to new requests. Queued historical requests may omit it. */
   execution?: { version: typeof SPOT_EXECUTION_VERSION; profile: RiskProfileSpec };
 }
@@ -157,7 +159,7 @@ function runSpotBacktest(
     const position: Position | null = entry ? {
       symbol: cfg.symbol, side: 'long', quantity: entry.quantity, entryPrice: entry.price, openedAt: entry.time,
     } : null;
-    const action = contiguous ? strategy.onCandle({
+    const signal = contiguous && index >= (cfg.warmupCandles ?? 0) ? strategy.onCandle({
       symbol: cfg.symbol,
       now: previous.openTime,
       candles: (tf, count) => tf === cfg.timeframe && count > 0
@@ -165,7 +167,8 @@ function runSpotBacktest(
         : [],
       position,
       equity: markedEquity,
-    })?.action ?? null : null;
+    }) : null;
+    const action = signal?.action ?? null;
     if (!contiguous) firstContiguous = index;
 
     const nextDay = Math.floor(candle.openTime / dayMs);
@@ -182,6 +185,7 @@ function runSpotBacktest(
     }
     const { fills, rejection } = simulate({
       action, candle, position: entry,
+      stopDistance: signal?.stopDistance,
       exposure: quote ? { positions: entry ? 1 : 0, cost: openCost, availableCash: cfg.initialCash + totalPnl - openCost } : null,
       entryRiskRejection,
     });

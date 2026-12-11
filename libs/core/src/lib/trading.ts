@@ -9,6 +9,8 @@ export interface Signal {
   action: SignalAction;
   reason: string;
   stopLoss?: number;
+  /** Absolute distance in quote units, applied to the actual entry fill price. */
+  stopDistance?: number;
   takeProfit?: number;
   confidence?: number;
 }

@@ -71,7 +71,7 @@ export class PaperExecutionRepository {
           ? String(previous.id)
           : null;
         const signal = signalId === null ? null : await transaction
-          .selectFrom('paper_signal_evaluations').select('action')
+          .selectFrom('paper_signal_evaluations').select(['action', 'stop_distance'])
           .where('event_id', '=', signalId).executeTakeFirstOrThrow();
         const action = signal?.action ?? null;
 
@@ -122,7 +122,8 @@ export class PaperExecutionRepository {
 
         const { candle: snapshot } = JSON.parse(candle.payload) as CandleClosedEvent;
         const simulate = createSpotFillSimulator(spec, { initialCapital });
-        const { fills, rejection } = simulate({ action, candle: snapshot, position, exposure, entryRiskRejection });
+        const stopDistance = signal?.stop_distance == null ? undefined : Number(signal.stop_distance);
+        const { fills, rejection } = simulate({ action, candle: snapshot, position, exposure, entryRiskRejection, stopDistance });
         const market = { candle_event_id: eventId, symbol_id: candle.symbol_id, timeframe: candle.timeframe };
         const realizedPnlChanged = fills.some((fill) => fill.realized_pnl !== null);
         if (fills.length) {

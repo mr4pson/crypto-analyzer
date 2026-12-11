@@ -27,6 +27,7 @@ function setup(history: Candle[], alreadyEvaluated = false) {
     symbols as unknown as SymbolRepository,
     candles as unknown as CandleRepository,
     signals as unknown as PaperSignalRepository,
+    { PAPER_MARKET_REGIME_FILTER: false, PAPER_ATR_STOP: false },
   );
   return { service, candles, signals };
 }

@@ -51,8 +51,22 @@
         <option value="aggressive">Aggressive</option>
       </select>
     </label>
+    <label>
+      Warm-up candles
+      <input name="warmupCandles" type="number" min="0" step="1"
+        [ngModel]="warmupCandles()" (ngModelChange)="warmupCandles.set(+$event)" />
+    </label>
   </div>
 
+  <label class="check">
+    <input name="marketRegimeFilter" type="checkbox" [ngModel]="marketRegimeFilter()"
+      (ngModelChange)="marketRegimeFilter.set($event)" />
+    Only enter above SMA 50
+  </label>
+  <label class="check">
+    <input name="atrStop" type="checkbox" [ngModel]="atrStop()" (ngModelChange)="atrStop.set($event)" />
+    Use a 2 × ATR(14) stop
+  </label>
   <label class="check">
     <input name="aggregate" type="checkbox" [ngModel]="aggregate()" (ngModelChange)="aggregate.set($event)" />
     Build candles from stored 1m data

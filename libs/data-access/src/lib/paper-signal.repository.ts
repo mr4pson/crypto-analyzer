@@ -1,4 +1,5 @@
 import type { Db } from './database';
+import type { Insertable } from 'kysely';
 import type { PaperSignalEvaluationsTable } from './schema';
 
 export class PaperSignalRepository {
@@ -13,7 +14,7 @@ export class PaperSignalRepository {
     return row !== undefined;
   }
 
-  async save(evaluation: PaperSignalEvaluationsTable): Promise<void> {
+  async save(evaluation: Insertable<PaperSignalEvaluationsTable>): Promise<void> {
     await this.db
       .insertInto('paper_signal_evaluations')
       .values(evaluation)
@@ -34,6 +35,7 @@ export class PaperSignalRepository {
         'e.open_time as openTime',
         'e.evaluated_at as evaluatedAt',
         'e.action',
+        'e.stop_distance as stopDistance',
         'e.reason',
       ])
       .where('e.action', 'is not', null)
@@ -45,6 +47,7 @@ export class PaperSignalRepository {
       ...row,
       openTime: Number(row.openTime),
       evaluatedAt: Number(row.evaluatedAt),
+      stopDistance: row.stopDistance === null ? null : Number(row.stopDistance),
     }));
   }
 }

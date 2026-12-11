@@ -78,6 +78,15 @@
         <div><dt>Candle source</dt><dd>Aggregated from {{ source }}</dd></div>
       }
       <div><dt>Initial balance</dt><dd>{{ detail.parameters.initialCash | number:'1.2-2' }}</dd></div>
+      @if (detail.parameters.strategy.marketRegimeFilter) {
+        <div><dt>Market regime</dt><dd>Close above SMA 50</dd></div>
+      }
+      @if (detail.parameters.strategy.atrStop) {
+        <div><dt>Stop distance</dt><dd>2 × ATR(14)</dd></div>
+      }
+      @if (detail.parameters.warmupCandles) {
+        <div><dt>Warm-up candles</dt><dd>{{ detail.parameters.warmupCandles | number }}</dd></div>
+      }
       @if (detail.parameters.execution; as execution) {
         <div><dt>Risk profile</dt><dd>{{ execution.profile.label }}</dd></div>
         <div><dt>Execution rules</dt><dd>{{ execution.version }}</dd></div>
