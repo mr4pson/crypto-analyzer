@@ -27,9 +27,9 @@
 - **Лимит просадки:** `PAPER_MAX_DRAWDOWN_PCT` задаёт порог по котируемой валюте, по умолчанию 5%. Запись `drawdown_limit` фиксирует отказ во входе. Стопы и выходы по EMA продолжают исполняться. При восстановлении оценки ниже порога входы снова доступны с учётом других лимитов.
 - **Ручная пауза:** `GET /api/paper/control` показывает состояние, `PUT /api/paper/control` меняет его, а `GET /api/paper/control/history` возвращает журнал. Изменения и журнал защищены токеном `PAPER_CONTROL_TOKEN`. Отказы новых входов получают `manual_pause`. Стопы и выходы по EMA продолжают работать.
 - **Веб-страница paper:** `/paper` показывает портфели по валютам, просадку, последние исполнения, причины отказов и ручную паузу. Ошибки отдельных запросов отображаются в своих разделах. Кнопка Refresh перечитывает данные.
-- **История портфеля:** MySQL сохраняет капитал и максимум при каждой новой оценке закрытой свечи. `/paper` отображает последние 240 точек по выбранной валюте и показывает капитал и просадку на выбранный момент. История существующего портфеля начинает накапливаться со следующей оценки.
-- **Следующий шаг:** добавить выбор периода истории по UTC и выгрузку точек портфеля.
-- **Блокеры / открытые вопросы:** исходный `yarn dev` требует перезапуска, API и worker не отвечают, web-прокси возвращает 502. Браузер показывает предупреждение `Invalid PrimeUI License` на Overview, Backtests и Paper. **Binance (451) и Bybit (403) блокируют регион пользователя** — по умолчанию `EXCHANGE=okx` (обходить блокировки нельзя; не пытаться). Для локального MySQL в `DATABASE_URL` закреплён публичный RSA-ключ контейнера. Если MySQL сгенерирует новый ключ (например, при создании нового тома), обновить параметр `serverPublicKey`. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
+- **История портфеля:** MySQL сохраняет капитал и максимум при каждой новой оценке закрытой свечи. `GET /api/paper/portfolios/:quote/history` поддерживает UTC-диапазон (`from` включительно, `to` исключительно, в мс), а `GET /api/paper/portfolios/:quote/history/export?format=csv|json` отдаёт файл (до 50 000 точек) для выбранного периода. На `/paper` доступны пресеты (`Latest`, `24h`, `7d`, `30d`), произвольные даты UTC и ссылка Export CSV.
+- **Следующий шаг:** добавить в `/paper` управление ручной паузой (форма с токеном и причиной + журнал переключений из `GET /api/paper/control/history`), либо перейти к графику свечей с маркерами сделок (Lightweight Charts) и запуску бэктестов из UI.
+- **Блокеры / открытые вопросы:** PrimeNG 22 в браузере показывает предупреждение `Invalid PrimeUI License` (PrimeTek перевёл v22+ на модель PrimeUI License — нужен бесплатный Community License ключ с primeui.dev либо откат/миграция на open-source UI). **Binance (451) и Bybit (403) блокируют регион пользователя** — по умолчанию `EXCHANGE=okx` (обходить блокировки нельзя; не пытаться). Для локального MySQL в `DATABASE_URL` закреплён публичный RSA-ключ контейнера. Если MySQL сгенерирует новый ключ (например, при создании нового тома), обновить параметр `serverPublicKey`. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
 
 ## 2. Принятые решения
 
@@ -103,6 +103,17 @@ libs/
 - Для изменения паузы и чтения её журнала у API используется `PAPER_CONTROL_TOKEN`. При пустом значении состояние доступно через GET, а изменение и история отключены. Токен настраивается в `.env`.
 
 ## 5. Журнал (новые записи сверху)
+
+### 2026-12-11 03:15 — Agent: Antigravity (Claude Sonnet 5.5 / Gemini 4 Neon)
+
+- **Выбор периода UTC и экспорт истории портфеля:**
+  - `libs/data-access`: `PaperExecutionRepository.portfolioHistory` принимает опциональный диапазон `{ from?, to? }` (`observed_at >= from` и `observed_at < to`). Расширен интеграционный тест `mysql.integration.spec.ts`.
+  - `apps/api`: вынесена валидация запросов и сериализация CSV в `paper-history-query.ts`; `GET /api/paper/portfolios/:quote/history` принимает `from`, `to`, `limit`; добавлен `GET /api/paper/portfolios/:quote/history/export?format=csv|json&from=...&to=...` (лимит 50 000 строк, `Content-Disposition: attachment`). Добавлены юнит-тесты `paper-history-query.spec.ts` (12 тестов) и `paper-signals.controller.spec.ts` (5 тестов).
+  - `apps/web`: на `/paper` (`PaperPortfolioHistory`) добавлен выбор периода UTC (`Latest valuations`, `Last 24 hours`, `Last 7 days`, `Last 30 days`, `Custom dates` с включительной конечной датой и валидацией инвертированного диапазона) и кнопка `Export CSV`, повторяющая текущий фильтр. Стили `PaperHistoryChart` вынесены в `paper-history-chart.scss` (исправило падение Vitest/Analog с `virtual:angular:jit:style:inline` на Windows). Расширен `paper-portfolio-history.spec.ts` (4 теста).
+- **Проверено:**
+  - `nx run-many -t test lint typecheck build -p api web data-access --skip-nx-cache` с `MYSQL_INTEGRATION_URL`: все проверки прошли без ошибок и предупреждений (`data-access`: 5 тестов включая MySQL, `api`: 24 теста, `web`: 8 тестов + production build).
+  - Живой API на `http://localhost:3000`: проверены `/history`, `/history?from=...&to=...`, `/history/export?format=csv`, `/history/export?format=json` (200) и инвертированный диапазон (400).
+- **Следующий агент:** добавить в `/paper` управление ручной паузой (переключатель с токеном, причиной и историей из `/api/paper/control/history`) либо экран свечного графика с маркерами сделок и запуском бэктестов из UI.
 
 ### 2026-12-11 02:12 — Agent: Codex (GPT-6)
 

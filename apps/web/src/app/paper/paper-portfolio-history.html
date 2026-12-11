@@ -1,41 +1,100 @@
 <section aria-labelledby="paper-history-heading">
   <header>
     <h2 id="paper-history-heading">Portfolio history</h2>
-    @if (portfolios().length > 1) {
+    <div class="controls">
+      @if (portfolios().length > 1) {
       <label>
         Currency
-        <select [value]="quote() ?? ''" (change)="selectQuote($event)">
+        <select
+          id="paper-history-quote"
+          [value]="quote()"
+          (change)="selectQuote($event)"
+        >
           @for (portfolio of portfolios(); track portfolio.quote) {
-            <option [value]="portfolio.quote">{{ portfolio.quote }}</option>
+          <option [value]="portfolio.quote">{{ portfolio.quote }}</option>
           }
         </select>
       </label>
-    }
-  </header>
-  @let view = history();
-  <div class="history-panel" [attr.aria-busy]="view.status === 'loading'">
-    @if (view.status === 'ready') {
-      @if (view.points.length) {
-        <div class="chart-grid">
-          <app-paper-history-chart [points]="view.points" metric="equity" [selectedIndex]="selectedIndex()" />
-          <app-paper-history-chart [points]="view.points" metric="drawdownPct" [selectedIndex]="selectedIndex()" />
-        </div>
-        <div class="inspection">
-          @let selectedDate = (view.points[selectedIndex()].observedAt | date:'yyyy-MM-dd HH:mm':'UTC') + ' UTC';
-          @if (view.points.length > 1) {
-            <label for="paper-valuation-point">Valuation</label>
-            <input id="paper-valuation-point" type="range" min="0" [max]="view.points.length - 1"
-              [value]="selectedIndex()" (input)="inspect($event)" [attr.aria-valuetext]="selectedDate" />
-          }
-          <span>{{ selectedDate }}</span>
-        </div>
-      } @else {
-        <p>No saved valuations for {{ quote() }} yet.</p>
       }
-    } @else if (view.status === 'error') {
-      <p class="error" role="alert">Could not load portfolio history.</p>
+      <label>
+        Period (UTC)
+        <select
+          id="paper-history-period"
+          [value]="period()"
+          (change)="selectPeriod($event)"
+        >
+          <option value="latest">Latest valuations</option>
+          <option value="24h">Last 24 hours</option>
+          <option value="7d">Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+          <option value="custom">Custom dates</option>
+        </select>
+      </label>
+      @if (period() === 'custom') {
+      <label>
+        From
+        <input
+          id="paper-history-from"
+          type="date"
+          [value]="customFrom()"
+          (change)="setCustom('from', $event)"
+        />
+      </label>
+      <label>
+        To
+        <input
+          id="paper-history-to"
+          type="date"
+          [value]="customTo()"
+          (change)="setCustom('to', $event)"
+        />
+      </label>
+      } @if (exportUrl(); as url) {
+      <a class="export" [href]="url" download>Export CSV</a>
+      }
+    </div>
+  </header>
+  @if (range().error; as rangeError) {
+  <p class="error" role="alert">{{ rangeError }}</p>
+  } @let view = history();
+  <div class="history-panel" [attr.aria-busy]="view.status === 'loading'">
+    @if (view.status === 'ready') { @if (view.points.length) {
+    <div class="chart-grid">
+      <app-paper-history-chart
+        [points]="view.points"
+        metric="equity"
+        [selectedIndex]="selectedIndex()"
+      />
+      <app-paper-history-chart
+        [points]="view.points"
+        metric="drawdownPct"
+        [selectedIndex]="selectedIndex()"
+      />
+    </div>
+    <div class="inspection">
+      @let selectedDate = (view.points[selectedIndex()].observedAt |
+      date:'yyyy-MM-dd HH:mm':'UTC') + ' UTC'; @if (view.points.length > 1) {
+      <label for="paper-valuation-point">Valuation</label>
+      <input
+        id="paper-valuation-point"
+        type="range"
+        min="0"
+        [max]="view.points.length - 1"
+        [value]="selectedIndex()"
+        (input)="inspect($event)"
+        [attr.aria-valuetext]="selectedDate"
+      />
+      }
+      <span>{{ selectedDate }}</span>
+    </div>
+    } @else if (period() === 'latest') {
+    <p>No saved valuations for {{ quote() }} yet.</p>
     } @else {
-      <p role="status">Loading portfolio history…</p>
+    <p>No saved valuations for {{ quote() }} in this period.</p>
+    } } @else if (view.status === 'error') {
+    <p class="error" role="alert">Could not load portfolio history.</p>
+    } @else {
+    <p role="status">Loading portfolio history…</p>
     }
   </div>
 </section>

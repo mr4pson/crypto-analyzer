@@ -186,6 +186,15 @@ it.skipIf(!databaseUrl)('values open paper positions from processed closes and p
       expect(history.map(({ observedAt, equity, peakEquity }) => [observedAt, equity, peakEquity]))
         .toEqual([[3 * minute, 1_019, 1_059], [5 * minute, 1_018, 1_059]]);
       expect(history[1].drawdownPct).toBeCloseTo(41 / 1_059 * 100);
+      const repository = new PaperExecutionRepository(trx);
+      const times = async (range: { from?: number; to?: number }) =>
+        (await repository.portfolioHistory(quote, 10, range)).map((point) => point.observedAt);
+      // three valuations: two marks observed at minute 3 (the later one arrived for an earlier close) and the exit at minute 5
+      expect(await times({})).toEqual([3 * minute, 3 * minute, 5 * minute]);
+      expect(await times({ from: 4 * minute })).toEqual([5 * minute]);
+      expect(await times({ to: 5 * minute })).toEqual([3 * minute, 3 * minute]);
+      expect(await times({ from: 3 * minute, to: 5 * minute + 1 })).toEqual([3 * minute, 3 * minute, 5 * minute]);
+      expect(await times({ from: 6 * minute })).toEqual([]);
     } finally {
       await trx.rollback().execute();
     }

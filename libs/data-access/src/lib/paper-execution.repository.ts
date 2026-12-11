@@ -218,10 +218,14 @@ export class PaperExecutionRepository {
     });
   }
 
-  async portfolioHistory(quote: string, limit: number) {
-    const rows = await this.db.selectFrom('paper_portfolio_history')
+  /** Newest `limit` valuations inside [from, to) (UTC ms, both optional), returned oldest first. */
+  async portfolioHistory(quote: string, limit: number, range: { from?: number; to?: number } = {}) {
+    let query = this.db.selectFrom('paper_portfolio_history')
       .select(['candle_event_id', 'observed_at', 'equity', 'peak_equity'])
-      .where('quote', '=', quote).orderBy('id', 'desc').limit(limit).execute();
+      .where('quote', '=', quote);
+    if (range.from !== undefined) query = query.where('observed_at', '>=', range.from);
+    if (range.to !== undefined) query = query.where('observed_at', '<', range.to);
+    const rows = await query.orderBy('id', 'desc').limit(limit).execute();
     return rows.reverse().map((row) => {
       const equity = Number(row.equity);
       const peakEquity = Number(row.peak_equity);
