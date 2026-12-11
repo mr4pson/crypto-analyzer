@@ -24,3 +24,19 @@ it('exits at a fresh crossing of the mean and skips a sell when the account is f
   })?.action).toBe('close_long');
   expect(strategy.evaluateCandles(tape([...opens, 96, 102, 103]), symbol)).toBeNull();
 });
+
+it('allows an entry only after a full, sideways trailing window', () => {
+  const filtered = new MeanReversionStrategy({ timeframe: '1h', sidewaysFilter: true });
+  const sideways = Array.from({ length: 148 }, (_, index) => index % 2 === 0 ? 98 : 100);
+  const trending = Array.from({ length: 148 }, (_, index) => 65 + index * 0.23);
+  expect(filtered.historyLength).toBe(169);
+  expect(filtered.evaluateCandles(tape([...sideways, ...opens, 96]), symbol)?.action).toBe('open_long');
+  expect(filtered.evaluateCandles(tape([...sideways.slice(1), ...opens, 96]), symbol)).toBeNull();
+  expect(filtered.evaluateCandles(tape([...trending, ...opens, 96]), symbol)).toBeNull();
+  expect(strategy.evaluateCandles(tape([...trending, ...opens, 96]), symbol)?.action).toBe('open_long');
+});
+
+it('evaluates the exit even when history for the entry filter is unavailable', () => {
+  const filtered = new MeanReversionStrategy({ timeframe: '1h', sidewaysFilter: true });
+  expect(filtered.evaluateCandles(tape([...opens, 96, 102]), symbol)?.action).toBe('close_long');
+});

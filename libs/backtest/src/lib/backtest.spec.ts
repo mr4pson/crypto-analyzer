@@ -1,5 +1,5 @@
 import { getRiskProfileSpec, PAPER_SPOT_FEES, SPOT_EXECUTION_VERSION, type Candle } from '@crypto-analyzer/core';
-import type { Strategy } from '@crypto-analyzer/strategy';
+import { MeanReversionStrategy, type Strategy } from '@crypto-analyzer/strategy';
 import { runBacktest } from './backtest';
 
 const candles: Candle[] = [10, 10, 12, 12, 12].map((p, i) => ({
@@ -142,5 +142,21 @@ describe('spot-v1 execution', () => {
     expect(result.rejections).toMatchObject({ drawdown_limit: 5 });
     expect(result.rejections?.daily_loss_limit).toBeUndefined();
     expect(result.finalEquity).toBeCloseTo(1000 + result.trades[0].pnl, 10);
+  });
+
+  it('keeps the sideways entry decision when the next candle closes far outside the range', () => {
+    const model = new MeanReversionStrategy({ timeframe: '1m', sidewaysFilter: true });
+    const closes = [...Array.from({ length: 148 }, (_, index) => index % 2 ? 100 : 98),
+      ...Array<number>(19).fill(100), 90, 96];
+    const history = closes.map((close, index) => ({
+      openTime: index * 60_000, open: close, high: close, low: close, close, volume: 1,
+    }));
+    const entryTime = history.length * 60_000;
+    const results = [96, 150].map((close) => runBacktest(model, [
+      ...history, { openTime: entryTime, open: 96, high: close, low: 90, close, volume: 1 },
+    ], { ...config(5), warmupCandles: 169 }));
+    expect(results[0].trades).toHaveLength(1);
+    expect(results[0].trades[0]).toMatchObject({ entryTime, exitTime: entryTime, exitReason: 'stop_loss' });
+    expect(results[1].trades).toEqual(results[0].trades);
   });
 });

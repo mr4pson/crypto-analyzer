@@ -77,6 +77,12 @@
       <input name="atrStop" type="checkbox" [ngModel]="atrStop()" (ngModelChange)="atrStop.set($event)" />
       Use a 2 × ATR(14) stop
     </label>
+  } @else {
+    <label class="check">
+      <input name="sidewaysFilter" type="checkbox" [ngModel]="sidewaysFilter()"
+        (ngModelChange)="sidewaysFilter.set($event)" />
+      Only enter in a sideways market (168 bars)
+    </label>
   }
   <label class="check">
     <input name="aggregate" type="checkbox" [ngModel]="aggregate()" (ngModelChange)="aggregate.set($event)" />

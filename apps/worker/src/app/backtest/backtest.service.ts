@@ -10,14 +10,15 @@ import {
   CandleRepository,
   SymbolRepository,
 } from '@crypto-analyzer/data-access';
-import { EmaCrossStrategy, MeanReversionStrategy, type EmaCrossParams } from '@crypto-analyzer/strategy';
+import { EmaCrossStrategy, MeanReversionStrategy, type EmaCrossParams, type MeanReversionParams } from '@crypto-analyzer/strategy';
 
 export interface BacktestRequest extends BacktestConfig {
   exchange: string;
   from: number;
   to: number;
   aggregateFrom?: '1m';
-  strategy: ({ id: 'ema-cross' } & Omit<EmaCrossParams, 'timeframe'>) | { id: 'mean-reversion' };
+  strategy: ({ id: 'ema-cross' } & Omit<EmaCrossParams, 'timeframe'>)
+    | ({ id: 'mean-reversion' } & Omit<MeanReversionParams, 'timeframe'>);
 }
 
 @Injectable()
@@ -70,7 +71,7 @@ export class BacktestService {
     const first = candles[0];
     const last = candles[candles.length - 1];
     const model = strategy.id === 'mean-reversion'
-      ? new MeanReversionStrategy({ timeframe })
+      ? new MeanReversionStrategy({ timeframe, sidewaysFilter: strategy.sidewaysFilter })
       : new EmaCrossStrategy({
           timeframe, fast: strategy.fast, slow: strategy.slow,
           marketRegimeFilter: strategy.marketRegimeFilter, atrStop: strategy.atrStop,

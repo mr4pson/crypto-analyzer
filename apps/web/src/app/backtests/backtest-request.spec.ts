@@ -36,6 +36,13 @@ describe('toBacktestBody', () => {
     expect(toBacktestBody(input, now).strategy).toEqual({ id: 'mean-reversion' });
   });
 
+  it('sends the sideways filter only for mean reversion', () => {
+    expect(toBacktestBody(form({ strategy: 'mean-reversion', sidewaysFilter: true }), now).strategy)
+      .toEqual({ id: 'mean-reversion', sidewaysFilter: true });
+    expect(toBacktestBody(form({ sidewaysFilter: true }), now).strategy)
+      .toEqual({ id: 'ema-cross', fast: 12, slow: 26 });
+  });
+
   it('converts percentages to fractions and dates to ISO UTC', () => {
     const body = toBacktestBody(form({ days: 1, takerFeePct: 0.1, slippagePct: 0.05 }), now);
     expect(body).toEqual({

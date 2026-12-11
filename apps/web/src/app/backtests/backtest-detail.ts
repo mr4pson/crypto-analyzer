@@ -22,7 +22,7 @@ interface BacktestDetailResponse {
     aggregateFrom?: '1m';
     from: number;
     to: number;
-    strategy: { id: 'mean-reversion' }
+    strategy: { id: 'mean-reversion'; sidewaysFilter?: boolean }
       | { id?: 'ema-cross'; fast: number; slow: number; marketRegimeFilter?: boolean; atrStop?: boolean };
     warmupCandles?: number;
     initialCash: number;

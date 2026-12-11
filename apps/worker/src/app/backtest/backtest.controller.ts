@@ -45,7 +45,7 @@ const body = z
     to: utcTimestamp,
     strategy: z.discriminatedUnion('id', [
       emaStrategy,
-      z.strictObject({ id: z.literal('mean-reversion') }),
+      z.strictObject({ id: z.literal('mean-reversion'), sidewaysFilter: z.boolean().optional() }),
     ])
       .default({ id: 'ema-cross', fast: 12, slow: 26 }),
     initialCash: z

@@ -19,6 +19,7 @@ export interface BacktestFormValue {
   initialCash: number;
   riskProfile: RiskProfileId | '';
   marketRegimeFilter: boolean;
+  sidewaysFilter: boolean;
   atrStop: boolean;
   warmupCandles: number;
 }
@@ -36,6 +37,7 @@ export const DEFAULT_FORM: BacktestFormValue = {
   initialCash: PAPER_REFERENCE_CAPITAL,
   riskProfile: '',
   marketRegimeFilter: false,
+  sidewaysFilter: false,
   atrStop: false,
   warmupCandles: 0,
 };
@@ -93,7 +95,10 @@ export function toBacktestBody(form: BacktestFormValue, now = Date.now()) {
     ...(form.warmupCandles > 0 ? { warmupCandles: form.warmupCandles } : {}),
     from: new Date(from).toISOString(),
     to: new Date(to).toISOString(),
-    strategy: form.strategy === 'mean-reversion' ? { id: 'mean-reversion' as const } : {
+    strategy: form.strategy === 'mean-reversion' ? {
+      id: 'mean-reversion' as const,
+      ...(form.sidewaysFilter ? { sidewaysFilter: true } : {}),
+    } : {
       id: 'ema-cross' as const, fast: form.fast, slow: form.slow,
       ...(form.marketRegimeFilter ? { marketRegimeFilter: true } : {}),
       ...(form.atrStop ? { atrStop: true } : {}),

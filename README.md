@@ -194,6 +194,11 @@ It buys after a bounce back above the lower band (SMA 20 minus two population
 standard deviations) while the close is still below SMA 20. A fresh cross up
 through SMA 20 exits the trade. Both signals use closed candles and execute
 on the next candle under `spot-v1` with the chosen profile's fixed stop.
+The optional sideways filter (`strategy.sidewaysFilter: true`) allows an
+entry when absolute price change is at most 3% and directional efficiency
+is at most 0.08 over the last 168 completed price changes on the run's
+timeframe, ending at the signal candle. Use 169 warm-up candles to make
+the filter available from the first trading candle. Existing exit rules apply.
 See the [comparison by market regime](docs/REGIME_COMPARISON.md).
 
 For paper, set `PAPER_MARKET_REGIME_FILTER=true` and/or `PAPER_ATR_STOP=true`

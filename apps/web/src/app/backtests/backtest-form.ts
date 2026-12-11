@@ -47,6 +47,7 @@ export class BacktestForm {
   protected readonly initialCash = signal(DEFAULT_FORM.initialCash);
   protected readonly riskProfile = signal(DEFAULT_FORM.riskProfile);
   protected readonly marketRegimeFilter = signal(DEFAULT_FORM.marketRegimeFilter);
+  protected readonly sidewaysFilter = signal(DEFAULT_FORM.sidewaysFilter);
   protected readonly atrStop = signal(DEFAULT_FORM.atrStop);
   protected readonly warmupCandles = signal(DEFAULT_FORM.warmupCandles);
 
@@ -68,6 +69,7 @@ export class BacktestForm {
     initialCash: this.initialCash(),
     riskProfile: this.riskProfile(),
     marketRegimeFilter: this.marketRegimeFilter(),
+    sidewaysFilter: this.sidewaysFilter(),
     atrStop: this.atrStop(),
     warmupCandles: this.warmupCandles(),
   }));

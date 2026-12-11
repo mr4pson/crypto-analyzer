@@ -85,6 +85,9 @@
       @if (detail.parameters.strategy.id !== 'mean-reversion' && detail.parameters.strategy.marketRegimeFilter) {
         <div><dt>Market regime</dt><dd>Close above SMA 50</dd></div>
       }
+      @if (detail.parameters.strategy.id === 'mean-reversion' && detail.parameters.strategy.sidewaysFilter) {
+        <div><dt>Market regime</dt><dd>Sideways filter (168 bars)</dd></div>
+      }
       @if (detail.parameters.strategy.id !== 'mean-reversion' && detail.parameters.strategy.atrStop) {
         <div><dt>Stop distance</dt><dd>2 × ATR(14)</dd></div>
       }
