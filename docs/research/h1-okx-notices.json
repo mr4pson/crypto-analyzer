@@ -1,0 +1,128 @@
+[
+  {
+    "symbols": ["XMR-USDT"],
+    "published": "2023-12-30T00:00:00Z",
+    "effective": "2024-01-05T08:00:00Z",
+    "source": "https://www.okx.com/en-gb/help/okx-to-delist-several-spot-trading-pairs-12-29"
+  },
+  {
+    "symbols": ["DASH-USDT"],
+    "published": "2023-12-30T00:00:00Z",
+    "effective": "2024-01-05T08:00:00Z",
+    "source": "https://www.okx.com/en-gb/help/okx-to-delist-several-spot-trading-pairs-12-29",
+    "resumed": "2025-11-26T12:00:00Z",
+    "resumeSource": "https://static.okx.com/cdn/okex/traderecords/candlesticks/daily/20251126/allspot-candlesticks-2025-11-26.zip?v=1001"
+  },
+  {
+    "symbols": ["ZEC-USDT"],
+    "published": "2023-12-30T00:00:00Z",
+    "effective": "2024-01-05T08:00:00Z",
+    "source": "https://www.okx.com/en-gb/help/okx-to-delist-several-spot-trading-pairs-12-29",
+    "resumed": "2025-11-24T12:00:00Z",
+    "resumeSource": "https://static.okx.com/cdn/okex/traderecords/candlesticks/daily/20251124/allspot-candlesticks-2025-11-24.zip?v=1001"
+  },
+  {
+    "symbols": ["ZEN-USDT"],
+    "published": "2023-12-30T00:00:00Z",
+    "effective": "2024-01-05T08:00:00Z",
+    "source": "https://www.okx.com/en-gb/help/okx-to-delist-several-spot-trading-pairs-12-29",
+    "resumed": "2025-11-18T06:00:00Z",
+    "resumeSource": "https://static.okx.com/cdn/okex/traderecords/candlesticks/daily/20251118/allspot-candlesticks-2025-11-18.zip?v=1001"
+  },
+  {
+    "symbols": ["FSN-USDT", "ZKS-USDT", "CAPO-USDT", "CVP-USDT"],
+    "published": "2023-12-30T00:00:00Z",
+    "effective": "2024-01-12T08:00:00Z",
+    "source": "https://www.okx.com/en-gb/help/okx-to-delist-several-spot-trading-pairs-12-29"
+  },
+  {
+    "symbols": ["AGIX-USDT"],
+    "published": "2024-06-28T00:00:00Z",
+    "effective": "2024-07-01T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-support-agix-token-migration"
+  },
+  {
+    "symbols": ["RNDR-USDT"],
+    "published": "2024-07-03T00:00:00Z",
+    "effective": "2024-07-09T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-support-rndr-token-migration"
+  },
+  {
+    "symbols": ["MATIC-USDT"],
+    "published": "2024-08-30T00:00:00Z",
+    "effective": "2024-09-07T11:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-support-matic-token-migration"
+  },
+  {
+    "symbols": ["EOS-USDT"],
+    "published": "2025-05-18T00:00:00Z",
+    "effective": "2025-05-26T03:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-support-eos-crypto-migration"
+  },
+  {
+    "symbols": ["X-USDT", "BSV-USDT"],
+    "published": "2025-07-01T00:00:00Z",
+    "effective": "2025-07-07T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-delist-x-bsv-gog-dia-bone-and-oxt-spot-trading-pairs"
+  },
+  {
+    "symbols": ["FORTH-USDT", "RUNECOIN-USDT", "POLYDOGE-USDT", "SC-USDT", "USTC-USDT", "LUNC-USDT"],
+    "published": "2025-09-23T00:00:00Z",
+    "effective": "2025-09-29T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-delist-forth-runecoin-polydoge-sc-ustc-and-lunc-spot-trading-pairs"
+  },
+  {
+    "symbols": ["CEL-USDT"],
+    "published": "2024-07-18T00:00:00Z",
+    "effective": "2024-07-23T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-delist-cel-omg-spell-apm-lhinu-and-pols-spot-trading-pairs"
+  },
+  {
+    "symbols": ["MAX-USDT"],
+    "published": "2025-04-23T00:00:00Z",
+    "effective": "2025-04-29T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-delist-kishu-max-milo-mxc-and-sswp-spot-trading-pairs"
+  },
+  {
+    "symbols": ["ULTI-USDT"],
+    "published": "2026-01-21T00:00:00Z",
+    "effective": "2026-01-30T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-delist-ulti-gear-vra-dao-cxt-rdnt-and-elon-spot-trading-pairs"
+  },
+  {
+    "symbols": ["OM-USDT"],
+    "published": "2026-02-14T00:00:00Z",
+    "effective": "2026-02-26T07:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-support-om-crypto-migration-02132026"
+  },
+  {
+    "symbols": ["MEMEFI-USDT"],
+    "published": "2026-03-13T00:00:00Z",
+    "effective": "2026-03-22T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-delist-rss3-memefi-ghst-rio-and-sweat-spot-trading-pairs"
+  },
+  {
+    "symbols": ["UXLINK-USDT"],
+    "published": "2026-03-28T00:00:00Z",
+    "effective": "2026-04-06T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-delist-uxlink-spot-trading-pairs"
+  },
+  {
+    "symbols": ["TON-USDT"],
+    "published": "2026-06-12T00:00:00Z",
+    "effective": "2026-06-16T09:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-support-ton-crypto-migration"
+  },
+  {
+    "symbols": ["IP-USDT"],
+    "published": "2026-06-27T00:00:00Z",
+    "effective": "2026-07-02T09:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-support-ip-crypto-migration"
+  },
+  {
+    "symbols": ["AERGO-USDT"],
+    "published": "2026-07-15T00:00:00Z",
+    "effective": "2026-07-27T08:00:00Z",
+    "source": "https://www.okx.com/help/okx-to-support-aergo-crypto-migration"
+  }
+]
