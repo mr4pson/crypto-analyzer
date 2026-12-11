@@ -1,0 +1,72 @@
+<form class="panel" (ngSubmit)="start()" aria-labelledby="backtest-form-heading">
+  <h2 id="backtest-form-heading">New backtest</h2>
+  <p class="hint">EMA crossover on stored candles. Fills happen at the next candle's open, with fees and slippage.</p>
+
+  <div class="fields">
+    <label>
+      Market
+      <input name="symbol" [ngModel]="symbol()" (ngModelChange)="symbol.set($event)" autocomplete="off" />
+    </label>
+    <label>
+      Timeframe
+      <select name="timeframe" [ngModel]="timeframe()" (ngModelChange)="timeframe.set($event)">
+        @for (option of timeframes; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Period
+      <select name="days" [ngModel]="days()" (ngModelChange)="days.set(+$event)">
+        @for (option of periods; track option) {
+          <option [ngValue]="option">Last {{ option }} days</option>
+        }
+      </select>
+    </label>
+    <label>
+      Fast EMA
+      <input name="fast" type="number" min="1" step="1" [ngModel]="fast()" (ngModelChange)="fast.set(+$event)" />
+    </label>
+    <label>
+      Slow EMA
+      <input name="slow" type="number" min="1" step="1" [ngModel]="slow()" (ngModelChange)="slow.set(+$event)" />
+    </label>
+    <label>
+      Taker fee, %
+      <input name="fee" type="number" min="0" step="0.01" [ngModel]="takerFeePct()" (ngModelChange)="takerFeePct.set(+$event)" />
+    </label>
+    <label>
+      Slippage, %
+      <input name="slippage" type="number" min="0" step="0.01" [ngModel]="slippagePct()" (ngModelChange)="slippagePct.set(+$event)" />
+    </label>
+    <label>
+      Initial balance
+      <input name="cash" type="number" min="1" step="100" [ngModel]="initialCash()" (ngModelChange)="initialCash.set(+$event)" />
+    </label>
+  </div>
+
+  <label class="check">
+    <input name="aggregate" type="checkbox" [ngModel]="aggregate()" (ngModelChange)="aggregate.set($event)" />
+    Build candles from stored 1m data
+  </label>
+
+  @if (errors().length) {
+    <ul class="errors" role="alert">
+      @for (message of errors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+  @if (serverError(); as message) {
+    <p class="errors" role="alert">{{ message }}</p>
+  }
+
+  <div class="actions">
+    <p-button type="submit" label="Run backtest" icon="pi pi-play" [loading]="submitting()" [disabled]="errors().length > 0" />
+    <p-button type="button" label="Download {{ source() }} candles" icon="pi pi-download" severity="secondary"
+      [outlined]="true" [loading]="downloading()" [disabled]="!symbol().trim()" (onClick)="downloadCandles()" />
+    @if (download(); as message) {
+      <span class="status" role="status">{{ message }}</span>
+    }
+  </div>
+</form>

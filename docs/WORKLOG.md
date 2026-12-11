@@ -28,8 +28,9 @@
 - **Ручная пауза:** `GET /api/paper/control` показывает состояние, `PUT /api/paper/control` меняет его, а `GET /api/paper/control/history` возвращает журнал. Изменения и журнал защищены токеном `PAPER_CONTROL_TOKEN`. Отказы новых входов получают `manual_pause`. Стопы и выходы по EMA продолжают работать.
 - **Веб-страница paper:** `/paper` показывает портфели по валютам, просадку, последние исполнения, причины отказов и ручную паузу. Ошибки отдельных запросов отображаются в своих разделах. Кнопка Refresh перечитывает данные.
 - **История портфеля:** MySQL сохраняет капитал и максимум при каждой новой оценке закрытой свечи. `GET /api/paper/portfolios/:quote/history` поддерживает UTC-диапазон (`from` включительно, `to` исключительно, в мс), а `GET /api/paper/portfolios/:quote/history/export?format=csv|json` отдаёт файл (до 50 000 точек) для выбранного периода. На `/paper` доступны пресеты (`Latest`, `24h`, `7d`, `30d`), произвольные даты UTC и ссылка Export CSV.
-- **Следующий шаг:** добавить в `/paper` управление ручной паузой (форма с токеном и причиной + журнал переключений из `GET /api/paper/control/history`), либо перейти к графику свечей с маркерами сделок (Lightweight Charts) и запуску бэктестов из UI.
-- **Блокеры / открытые вопросы:** PrimeNG 22 в браузере показывает предупреждение `Invalid PrimeUI License` (PrimeTek перевёл v22+ на модель PrimeUI License — нужен бесплатный Community License ключ с primeui.dev либо откат/миграция на open-source UI). **Binance (451) и Bybit (403) блокируют регион пользователя** — по умолчанию `EXCHANGE=okx` (обходить блокировки нельзя; не пытаться). Для локального MySQL в `DATABASE_URL` закреплён публичный RSA-ключ контейнера. Если MySQL сгенерирует новый ключ (например, при создании нового тома), обновить параметр `serverPublicKey`. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
+- **Запуск бэктестов и график свечей:** добавлен `GET /api/candles` (чтение и опциональная агрегация из `1m` до 20 000 свечей). На `/backtests` появилась форма запуска EMA-бэктеста (`BacktestForm`) и кнопка докачки свечей (`POST /api/backfill`, запрашивает `days + 1` для покрытия начальной границы свечи). На `/backtests/:runId` добавлены фоновый поллинг статуса (`queued`/`running` → `completed`) и свечной график на `lightweight-charts` с маркерами покупок/продаж (`BacktestChart`). Dev-прокси и `docker/nginx.conf` маршрутизируют `/api/backfill` и `/api/backtest` на worker (порт 3001).
+- **Следующий шаг:** добавить в `/paper` управление ручной паузой (форма с токеном и причиной + журнал переключений из `GET /api/paper/control/history`), уведомления в Telegram (сигналы, исполнения, лимиты риска) или дополнительные стратегии (RSI/ATR-пробой).
+- **Блокеры / открытые вопросы:** после обновления `apps/web/proxy.conf.json` нужно перезапустить `yarn dev` (Angular dev-server), чтобы запросы `/api/backfill` и `/api/backtest` из браузера проксировались на worker. PrimeNG 22 в браузере показывает предупреждение `Invalid PrimeUI License` (PrimeTek перевёл v22+ на модель PrimeUI License — нужен бесплатный Community License ключ с primeui.dev либо откат/миграция на open-source UI). **Binance (451) и Bybit (403) блокируют регион пользователя** — по умолчанию `EXCHANGE=okx` (обходить блокировки нельзя; не пытаться). Для локального MySQL в `DATABASE_URL` закреплён публичный RSA-ключ контейнера. Если MySQL сгенерирует новый ключ (например, при создании нового тома), обновить параметр `serverPublicKey`. Бюджет бандла web поднят до 800kb/1.5mb из-за PrimeNG.
 
 ## 2. Принятые решения
 
@@ -103,6 +104,21 @@ libs/
 - Для изменения паузы и чтения её журнала у API используется `PAPER_CONTROL_TOKEN`. При пустом значении состояние доступно через GET, а изменение и история отключены. Токен настраивается в `.env`.
 
 ## 5. Журнал (новые записи сверху)
+
+### 2026-12-11 03:35 — Agent: Antigravity (Claude Sonnet 5.5 / Gemini 4 Neon)
+
+- **Запуск бэктестов из UI и свечной график со сделками:**
+  - Установлен `lightweight-charts@5.4.0` (Apache-2.0).
+  - `apps/api`: добавлен `CandlesController` (`GET /api/candles?symbol=...&timeframe=...&from=...&to=...[&exchange=...][&aggregateFrom=1m]`, максимум 20 000 свечей) и 11 юнит-тестов (`candles.controller.spec.ts`).
+  - `apps/web`:
+    - `BacktestChart` + `backtest-chart-data.ts`: свечной график на Lightweight Charts с маркерами Buy/Sell (привязка к бару, цвет выхода по PnL, очистка на destroy) + 6 юнит-тестов.
+    - `BacktestDetail`: встроен график свечей для завершённых прогонов (`GET /api/candles`), добавлен фоновый поллинг раз в 2 с для `queued`/`running` прогонов без перерисовки всей страницы + 4 юнит-теста (`backtest-detail.spec.ts`).
+    - `BacktestForm` + `backtest-request.ts`: форма запуска EMA-бэктеста и кнопка докачки свечей (`POST /api/backfill` с `days + 1` для покрытия начальной границы свечи + отслеживание прогресса) на `/backtests` + 19 юнит-тестов (`backtest-request.spec.ts`, `backtest-form.spec.ts`).
+  - Прокси: `apps/web/proxy.conf.json` и `docker/nginx.conf` обновлены для маршрутизации `/api/backfill` и `/api/backtest` (не `/api/backtests`) на `worker:3001`.
+- **Проверено:**
+  - `nx run-many -t test lint build -p api web --skip-nx-cache`: всё прошло (`api`: 35 тестов, `web`: 37 тестов, production-сборки без предупреждений).
+  - Живой сквозной прогон против локальных worker (`:3001`) и api (`:3000`): `POST /api/backfill` (`BTC/USDT 1h`, 31 день) → `POST /api/backtest` (30 дней) → статус `completed` (4 сделки, return −26,75% против buy&hold −36,42%, `runId: 3900f975-d257-4225-b73e-8e6448a06875`) → `GET /api/candles` вернул 720 свечей.
+- **Следующий агент:** добавить в `/paper` управление ручной паузой (форма с токеном/причиной и журнал из `/api/paper/control/history`), либо Telegram-уведомления, либо новые стратегии (RSI/ATR).
 
 ### 2026-12-11 03:15 — Agent: Antigravity (Claude Sonnet 5.5 / Gemini 4 Neon)
 

@@ -7553,6 +7553,11 @@ express@^4.22.1:
     utils-merge "1.0.1"
     vary "~1.1.2"
 
+fancy-canvas@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/fancy-canvas/-/fancy-canvas-2.1.0.tgz#44b40e40419ad8ef8304df365e4276767e918552"
+  integrity sha512-nifxXJ95JNLFR2NgRV4/MxVP45G9909wJTEKz5fg/TZS20JJZA6hfgRVh/bC9bwl2zBtBNcYPjiBE4njQHVBwQ==
+
 fast-deep-equal@^3.1.1, fast-deep-equal@^3.1.3:
   version "3.1.3"
   resolved "https://registry.yarnpkg.com/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz#3a7d56b559d6cbc3eb512325244e619a65c6c525"
@@ -9091,6 +9096,13 @@ lightningcss@^1.33.0:
     lightningcss-linux-x64-musl "1.33.0"
     lightningcss-win32-arm64-msvc "1.33.0"
     lightningcss-win32-x64-msvc "1.33.0"
+
+lightweight-charts@^5.4.0:
+  version "5.4.0"
+  resolved "https://registry.yarnpkg.com/lightweight-charts/-/lightweight-charts-5.4.0.tgz#152aa3c1d9884b067f6ba28cd53ae2c084d67cc3"
+  integrity sha512-DElrN5H4pUYve0///f+BlhfIZpR9jrBuFp/ti+sawcJZld/0Jy3ydlBg2iDExfYUKP7qyeAkrQtlDuhlMd8LKw==
+  dependencies:
+    fancy-canvas "2.1.0"
 
 lilconfig@^3.1.3:
   version "3.1.5"

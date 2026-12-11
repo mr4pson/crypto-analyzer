@@ -54,6 +54,22 @@
     </p>
   }
 
+  @if (detail.status === 'completed') {
+    <section class="panel chart-panel">
+      <h2>Price and trades</h2>
+      @if (candles(); as shown) {
+        @if (shown.length) {
+          <app-backtest-chart [candles]="shown" [trades]="detail.trades ?? []" />
+        } @else {
+          <p class="muted">No stored candles for this period.</p>
+        }
+      } @else if (candlesError()) {
+        <p class="message error" role="alert">Could not load candles for the chart.</p>
+      } @else {
+        <p class="muted" role="status">Loading chart…</p>
+      }
+    </section>
+  }
   <section class="panel details">
     <h2>Run parameters</h2>
     <dl class="parameters">

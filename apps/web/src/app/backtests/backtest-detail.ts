@@ -1,12 +1,13 @@
 import { DatePipe, DecimalPipe, SlicePipe, UpperCasePipe } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import type { BacktestRunStatus, FeeModel, Timeframe } from '@crypto-analyzer/core';
+import type { BacktestRunStatus, Candle, FeeModel, Timeframe } from '@crypto-analyzer/core';
 import { Button } from 'primeng/button';
 import { Tag } from 'primeng/tag';
 import { EMPTY, Subject, catchError, combineLatest, startWith, switchMap } from 'rxjs';
+import { BacktestChart } from './backtest-chart';
 import { backtestStatus } from './backtest-status';
 
 interface BacktestDetailResponse {
@@ -47,28 +48,43 @@ interface BacktestDetailResponse {
 
 @Component({
   selector: 'app-backtest-detail',
-  imports: [DatePipe, DecimalPipe, SlicePipe, UpperCasePipe, RouterLink, Button, Tag],
+  imports: [DatePipe, DecimalPipe, SlicePipe, UpperCasePipe, RouterLink, Button, Tag, BacktestChart],
   templateUrl: './backtest-detail.html',
   styleUrl: './backtests.scss',
 })
 export class BacktestDetail {
   private readonly http = inject(HttpClient);
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
+  private pollTimer: ReturnType<typeof setTimeout> | undefined;
+  private silentRefresh = false;
+  private candlesRunId: string | null = null;
   protected readonly refresh = new Subject<void>();
   protected readonly status = backtestStatus;
   protected readonly run = signal<BacktestDetailResponse | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly loading = signal(true);
   protected readonly shownTrades = signal(25);
+  /** 
+ull until the chart candles of a completed run are loaded. */
+  protected readonly candles = signal<Candle[] | null>(null);
+  protected readonly candlesError = signal(false);
 
   constructor() {
     combineLatest([this.route.paramMap, this.refresh.pipe(startWith(undefined))])
       .pipe(
         switchMap(([parameters]) => {
-          this.loading.set(true);
-          this.run.set(null);
-          this.error.set(null);
-          this.shownTrades.set(25);
+          if (this.silentRefresh) {
+            this.silentRefresh = false; // background poll: keep the page as it is
+          } else {
+            this.loading.set(true);
+            this.run.set(null);
+            this.error.set(null);
+            this.shownTrades.set(25);
+            this.candles.set(null);
+            this.candlesError.set(false);
+            this.candlesRunId = null;
+          }
           const id = encodeURIComponent(parameters.get('runId') ?? '');
           return this.http.get<BacktestDetailResponse>(`/api/backtests/${id}`).pipe(
             catchError((error: HttpErrorResponse) => {
@@ -85,10 +101,44 @@ export class BacktestDetail {
       .subscribe((run) => {
         this.run.set(run);
         this.loading.set(false);
+        this.afterRun(run);
       });
+    this.destroyRef.onDestroy(() => clearTimeout(this.pollTimer));
   }
 
   protected showMoreTrades(): void {
     this.shownTrades.update((count) => count + 25);
+  }
+
+  /** Polls while the worker has not finished and loads the chart candles once the run is complete. */
+  private afterRun(run: BacktestDetailResponse): void {
+    clearTimeout(this.pollTimer);
+    if (run.status === 'queued' || run.status === 'running') {
+      this.pollTimer = setTimeout(() => {
+        this.silentRefresh = true;
+        this.refresh.next();
+      }, 2000);
+    } else if (run.status === 'completed' && this.candlesRunId !== run.runId) {
+      this.candlesRunId = run.runId;
+      this.loadCandles(run);
+    }
+  }
+
+  private loadCandles({ parameters }: BacktestDetailResponse): void {
+    const params: Record<string, string> = {
+      exchange: parameters.exchange,
+      symbol: parameters.symbol,
+      timeframe: parameters.timeframe,
+      from: String(parameters.from),
+      to: String(parameters.to),
+    };
+    if (parameters.aggregateFrom) params['aggregateFrom'] = parameters.aggregateFrom;
+    this.http
+      .get<{ candles: Candle[] }>('/api/candles', { params })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: ({ candles }) => this.candles.set(candles),
+        error: () => this.candlesError.set(true),
+      });
   }
 }

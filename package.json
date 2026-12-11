@@ -30,6 +30,7 @@
     "ccxt": "^4.5.97",
     "ioredis": "5.11.1",
     "kysely": "^0.29.9",
+    "lightweight-charts": "^5.4.0",
     "mysql2": "^3.26.6",
     "primeicons": "^8.1.0",
     "primeng": "^22.1.6",

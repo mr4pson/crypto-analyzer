@@ -4,6 +4,8 @@
     [outlined]="true" [disabled]="loading()" (onClick)="load()" />
 </header>
 
+<app-backtest-form />
+
 @if (error()) {
   <p class="message error" role="alert">Could not load backtest history.</p>
 }

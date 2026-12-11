@@ -7,11 +7,12 @@ import type { BacktestRunPage, BacktestRunSummary } from '@crypto-analyzer/core'
 import { Button } from 'primeng/button';
 import { Tag } from 'primeng/tag';
 import { finalize } from 'rxjs';
+import { BacktestForm } from './backtest-form';
 import { backtestStatus } from './backtest-status';
 
 @Component({
   selector: 'app-backtest-history',
-  imports: [DatePipe, DecimalPipe, UpperCasePipe, RouterLink, Button, Tag],
+  imports: [DatePipe, DecimalPipe, UpperCasePipe, RouterLink, Button, Tag, BacktestForm],
   templateUrl: './backtest-history.html',
   styleUrl: './backtests.scss',
 })
