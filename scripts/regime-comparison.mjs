@@ -14,9 +14,10 @@ const COSTS = {
 const HOUR = 3_600_000;
 const WARMUP = 57;
 const HOURS_PER_WINDOW = 168;
-const WINDOW_COUNT = 12;
-const FIRST_WINDOW = Date.UTC(2026, 4, 18);
-const END_WINDOW = FIRST_WINDOW + WINDOW_COUNT * HOURS_PER_WINDOW * HOUR;
+const SAMPLES = new Map([
+  ['original', { from: Date.UTC(2026, 4, 18), weeks: 12, regimes: ['up', 'down', 'sideways'] }],
+  ['independent-trends', { from: Date.UTC(2025, 6, 7), weeks: 44, regimes: ['up', 'down'] }],
+]);
 const iso = (ms) => new Date(ms).toISOString();
 
 function classify(closes) {
@@ -33,18 +34,19 @@ function classify(closes) {
   return { regime, netReturnPct: netReturn * 100, efficiency };
 }
 
-async function classifyMarket(symbol) {
-  const start = FIRST_WINDOW - HOUR;
-  const query = new URLSearchParams({ exchange: 'okx', symbol, timeframe: '1h', from: start, to: END_WINDOW });
+async function classifyMarket(symbol, sample) {
+  const start = sample.from - HOUR;
+  const end = sample.from + sample.weeks * HOURS_PER_WINDOW * HOUR;
+  const query = new URLSearchParams({ exchange: 'okx', symbol, timeframe: '1h', from: start, to: end });
   const { candles } = await requestJson(`${CANDLES_API}/candles?${query}`);
-  if (candles.length !== WINDOW_COUNT * HOURS_PER_WINDOW + 1
+  if (candles.length !== sample.weeks * HOURS_PER_WINDOW + 1
     || candles.some((candle, index) => candle.openTime !== start + index * HOUR
       || !Number.isFinite(candle.close) || candle.close <= 0)) {
     throw new Error(`Missing or invalid hourly candles for ${symbol}`);
   }
-  return Array.from({ length: WINDOW_COUNT }, (_, index) => {
+  return Array.from({ length: sample.weeks }, (_, index) => {
     const offset = index * HOURS_PER_WINDOW;
-    const from = FIRST_WINDOW + offset * HOUR;
+    const from = sample.from + offset * HOUR;
     const to = from + HOURS_PER_WINDOW * HOUR;
     const closes = candles.slice(offset, offset + HOURS_PER_WINDOW + 1).map((candle) => candle.close);
     return { symbol, from, to, ...classify(closes) };
@@ -72,12 +74,17 @@ async function compareMarket(windows) {
 }
 
 function summarize(windows) {
+  // Results from correlated markets in one week share that week's weight.
+  const weeks = Map.groupBy(windows, (window) => window.from);
+  const average = (values) => values.length ? values.reduce((total, value) => total + value, 0) / values.length : null;
   return Object.fromEntries(Object.keys(COSTS).map((cost) => [
     cost,
     Object.fromEntries(Object.keys(STRATEGIES).map((id) => {
       const rows = windows.map((window) => window.results[cost][id]);
       return [id, {
-        meanReturnPct: rows.length ? rows.reduce((total, row) => total + row.returnPct, 0) / rows.length : null,
+        meanReturnPct: average(rows.map((row) => row.returnPct)),
+        meanReturnByWeekPct: average([...weeks.values()].map((week) =>
+          average(week.map((window) => window.results[cost][id].returnPct)))),
         worstDrawdownPct: rows.length ? Math.max(...rows.map((row) => row.drawdownPct)) : null,
         trades: rows.reduce((total, row) => total + row.trades, 0),
         stops: rows.reduce((total, row) => total + row.stops, 0),
@@ -88,10 +95,15 @@ function summarize(windows) {
 }
 
 try {
-  const classified = (await Promise.all(MARKETS.map(classifyMarket))).flat();
-  const included = classified.filter(({ regime }) => regime !== 'mixed');
-  if (!included.some(({ regime }) => regime === 'sideways') || !included.some(({ regime }) => regime !== 'sideways')) {
-    throw new Error('The predefined sample must include trending and sideways windows');
+  const name = process.argv[4] ?? 'original';
+  const sample = SAMPLES.get(name);
+  if (!sample) throw new Error(`Unknown sample: ${name}. Choose original or independent-trends.`);
+  const classified = (await Promise.all(MARKETS.map((symbol) => classifyMarket(symbol, sample)))).flat();
+  const included = classified.filter(({ regime }) => sample.regimes.includes(regime));
+  for (const regime of sample.regimes) {
+    const dates = new Set(included.filter((window) => window.regime === regime).map(({ from }) => from));
+    const minimum = name === 'independent-trends' ? 2 : 1;
+    if (dates.size < minimum) throw new Error(`Sample ${name} needs at least ${minimum} distinct ${regime} weeks`);
   }
   const windows = (await Promise.all(MARKETS.map((symbol) =>
     compareMarket(included.filter((window) => window.symbol === symbol))))).flat();
@@ -102,12 +114,13 @@ try {
     sideways: windows.filter(({ regime }) => regime === 'sideways'),
   };
   const summary = Object.fromEntries(Object.entries(groups).map(([key, rows]) => [
-    key, { observations: rows.length, ...summarize(rows) },
+    key, { observations: rows.length, calendarWeeks: new Set(rows.map((window) => window.from)).size, ...summarize(rows) },
   ]));
   console.log(JSON.stringify({
+    sample: name,
     summary,
     windows,
-    excluded: classified.filter(({ regime }) => regime === 'mixed')
+    excluded: classified.filter(({ regime }) => !sample.regimes.includes(regime))
       .map((window) => ({ ...window, from: iso(window.from), to: iso(window.to) })),
   }));
 } catch (error) {
