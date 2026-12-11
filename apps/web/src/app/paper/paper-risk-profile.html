@@ -7,7 +7,7 @@
       </p>
     </div>
     @if (state(); as current) {
-      <p-tag [value]="current.spec.label" [severity]="current.profile === 'aggressive' ? 'warn' : 'success'" />
+      <span class="ui-badge" [attr.data-tone]="current.profile === 'aggressive' ? 'warn' : 'success'">{{ current.spec.label }}</span>
     }
   </header>
 
@@ -38,11 +38,11 @@
     <dl class="specs">
       <div><dt>Leverage</dt><dd>{{ target.maxLeverage }}×</dd></div>
       <div><dt>Shorts</dt><dd>{{ target.allowShorts ? 'Allowed' : 'Disabled (spot)' }}</dd></div>
-      <div><dt>Risk / trade</dt><dd>{{ target.riskFraction * 100 | number:'1.1-2' }}%</dd></div>
-      <div><dt>Stop distance</dt><dd>{{ target.stopDistance * 100 | number:'1.1-2' }}%</dd></div>
+      <div><dt>Risk / trade</dt><dd>{{ target.riskFraction * 100 | number:'1.0-2' }}%</dd></div>
+      <div><dt>Stop distance</dt><dd>{{ target.stopDistance * 100 | number:'1.0-2' }}%</dd></div>
       <div><dt>Max exposure</dt><dd>{{ target.maxExposureFraction * 100 | number:'1.0-0' }}%</dd></div>
       <div><dt>Max positions</dt><dd>{{ target.maxPositions }}</dd></div>
-      <div><dt>Daily loss limit</dt><dd>{{ target.dailyLossFraction * 100 | number:'1.0-1' }}%</dd></div>
+      <div><dt>Daily loss limit</dt><dd>{{ target.dailyLossFraction * 100 | number:'1.0-2' }}%</dd></div>
       <div><dt>Drawdown entry halt</dt><dd>{{ target.maxDrawdownPct | number:'1.0-2' }}%</dd></div>
     </dl>
 
@@ -64,13 +64,7 @@
           <input name="reason" type="text" [ngModel]="reason()" (ngModelChange)="reason.set($event)"
             [disabled]="saving()" maxlength="255" placeholder="e.g. Compare paper profiles" />
         </label>
-        <p-button
-          type="submit"
-          [label]="'Switch to ' + target.label"
-          [severity]="target.id === 'aggressive' ? 'warn' : 'primary'"
-          [loading]="saving()"
-          [disabled]="!canSubmit()"
-        />
+        <button type="submit" class="ui-button" [class.ui-button--warn]="target.id === 'aggressive'" [disabled]="saving() || !canSubmit()" [attr.aria-busy]="saving()">{{ 'Switch to ' + target.label }}</button>
       </form>
     }
 

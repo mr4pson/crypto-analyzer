@@ -1,18 +1,17 @@
+import { LucideRefreshCw } from '@lucide/angular';
 import { DatePipe, DecimalPipe, UpperCasePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import type { BacktestRunPage, BacktestRunSummary } from '@crypto-analyzer/core';
-import { Button } from 'primeng/button';
-import { Tag } from 'primeng/tag';
 import { finalize } from 'rxjs';
 import { BacktestForm } from './backtest-form';
 import { backtestStatus } from './backtest-status';
 
 @Component({
   selector: 'app-backtest-history',
-  imports: [DatePipe, DecimalPipe, UpperCasePipe, RouterLink, Button, Tag, BacktestForm],
+  imports: [DatePipe, DecimalPipe, UpperCasePipe, RouterLink, BacktestForm, LucideRefreshCw],
   templateUrl: './backtest-history.html',
   styleUrl: './backtests.scss',
 })

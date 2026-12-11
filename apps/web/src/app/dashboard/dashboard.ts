@@ -1,8 +1,6 @@
+import { LucideRefreshCw } from '@lucide/angular';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { Card } from 'primeng/card';
-import { Tag } from 'primeng/tag';
-import { Button } from 'primeng/button';
 
 export interface Health {
   status: string;
@@ -13,7 +11,7 @@ export interface Health {
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Card, Tag, Button],
+  imports: [LucideRefreshCw],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })

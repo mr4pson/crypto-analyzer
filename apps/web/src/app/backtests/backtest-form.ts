@@ -1,8 +1,8 @@
+import { LucidePlay, LucideDownload } from '@lucide/angular';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Button } from 'primeng/button';
 import {
   DEFAULT_FORM,
   TIMEFRAME_OPTIONS,
@@ -23,7 +23,7 @@ interface BackfillJob {
 /** Starts an EMA-cross backtest (and downloads the candles it needs) from the browser. */
 @Component({
   selector: 'app-backtest-form',
-  imports: [FormsModule, Button],
+  imports: [FormsModule, LucidePlay, LucideDownload],
   templateUrl: './backtest-form.html',
   styleUrl: './backtest-form.scss',
 })

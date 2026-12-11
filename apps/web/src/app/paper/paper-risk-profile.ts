@@ -4,8 +4,6 @@ import { Component, computed, DestroyRef, inject, input, output, signal } from '
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import type { RiskProfileId, RiskProfileSpec } from '@crypto-analyzer/core';
-import { Button } from 'primeng/button';
-import { Tag } from 'primeng/tag';
 
 export interface RiskProfileResponse {
   profile: RiskProfileId;
@@ -17,7 +15,7 @@ export interface RiskProfileResponse {
 /** Displays and switches the trading bot's active risk profile (conservative vs aggressive). */
 @Component({
   selector: 'app-paper-risk-profile',
-  imports: [DatePipe, DecimalPipe, FormsModule, Button, Tag],
+  imports: [DatePipe, DecimalPipe, FormsModule],
   templateUrl: './paper-risk-profile.html',
   styleUrl: './paper-risk-profile.scss',
 })

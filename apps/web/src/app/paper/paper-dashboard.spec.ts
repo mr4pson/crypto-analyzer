@@ -26,8 +26,8 @@ describe('PaperDashboard', () => {
     const fixture = TestBed.createComponent(PaperDashboard);
     const time = Date.UTC(2026, 11, 10, 23, 51);
     http.expectOne('/api/paper/portfolios').flush({ portfolios: [{
-      quote: 'USDT', cash: 820, equity: 940, peakEquity: 1000, marketValue: 120,
-      realizedPnl: 15, unrealizedPnl: -75, openPositions: 1, drawdownPct: 6, maxDrawdownPct: 5,
+      quote: 'USDT', cash: 820.000000004, equity: 940.123456, peakEquity: 1000, marketValue: 120,
+      realizedPnl: 15, unrealizedPnl: -75, openPositions: 1, drawdownPct: 6.012345, maxDrawdownPct: 5,
       drawdownLimitReached: true, updatedAt: time,
     }] });
     const market = { eventId: '42', exchange: 'okx', symbol: 'BTC/USDT', timeframe: '1m' };
@@ -52,6 +52,8 @@ describe('PaperDashboard', () => {
     expect(element.textContent).toContain('Manual pause active');
     expect(element.querySelector('app-paper-risk-profile')?.textContent).toContain('Conservative');
     expect(element.textContent).toContain('Drawdown limit reached');
+    expect(element.querySelector('.equity')?.textContent?.trim()).toBe('940.12');
+    expect(element.querySelector('.drawdown-label strong')?.textContent?.trim()).toBe('6.01% / 5%');
     expect(element.querySelectorAll('app-paper-history-chart')).toHaveLength(2);
     expect(element.textContent).toContain('2026-12-10 23:51');
     const rows = element.querySelectorAll('[aria-labelledby="executions-heading"] tbody tr');
@@ -82,7 +84,7 @@ describe('PaperDashboard', () => {
     expect(element.textContent).toContain('Could not load manual pause status.');
     expect(element.textContent).toContain('Could not load trading risk profile.');
     expect(element.textContent).toContain('No paper executions yet.');
-    const refresh = element.querySelector<HTMLButtonElement>('p-button button');
+    const refresh = element.querySelector<HTMLButtonElement>('button.ui-button');
     if (!refresh) throw new Error('Refresh button was not rendered');
     refresh.click();
     respond(true);

@@ -5,9 +5,9 @@
 
 .panel {
   padding: clamp(1rem, 2.5vw, 1.5rem);
-  border: 1px solid var(--p-content-border-color);
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: var(--p-content-background);
+  background: var(--surface);
 }
 
 h2 {
@@ -17,7 +17,7 @@ h2 {
 
 .hint,
 .status {
-  color: var(--p-text-muted-color);
+  color: var(--muted);
   font-size: 0.8125rem;
 }
 
@@ -36,15 +36,15 @@ label {
   flex-direction: column;
   gap: 0.25rem;
   font-size: 0.8125rem;
-  color: var(--p-text-muted-color);
+  color: var(--muted);
 }
 
 input:not([type='checkbox']),
 select {
   font: inherit;
-  color: var(--p-text-color);
-  background: var(--p-content-background);
-  border: 1px solid var(--p-content-border-color);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 0.375rem;
   padding: 0.4375rem 0.5rem;
   min-width: 0;
@@ -60,7 +60,7 @@ select {
 .errors {
   margin: 0.875rem 0 0;
   padding-left: 1.25rem;
-  color: var(--p-red-700);
+  color: var(--negative);
   font-size: 0.8125rem;
 }
 
@@ -69,7 +69,7 @@ p.errors {
 }
 
 :host-context(.app-dark) .errors {
-  color: var(--p-red-400);
+  color: var(--negative);
 }
 
 .actions {

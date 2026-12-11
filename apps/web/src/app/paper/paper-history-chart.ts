@@ -16,7 +16,7 @@ export interface PortfolioPoint {
       <figcaption>
         <strong>{{ title() }}</strong>
         @if (points()[selectedIndex()]; as selected) {
-          <span>{{ selected[metric()] | number:'1.2-4' }}{{ unit() }}</span>
+          <span>{{ selected[metric()] | number:'1.2-2' }}{{ unit() }}</span>
         }
       </figcaption>
       <div class="plot">

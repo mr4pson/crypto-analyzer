@@ -1,11 +1,11 @@
+import { TradeNumberPipe } from '../trade-number.pipe';
+import { LucideArrowLeft, LucideRefreshCw } from '@lucide/angular';
 import { DatePipe, DecimalPipe, SlicePipe, UpperCasePipe } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import type { BacktestRunStatus, Candle, FeeModel, Timeframe } from '@crypto-analyzer/core';
-import { Button } from 'primeng/button';
-import { Tag } from 'primeng/tag';
 import { EMPTY, Subject, catchError, combineLatest, startWith, switchMap } from 'rxjs';
 import { BacktestChart } from './backtest-chart';
 import { backtestStatus } from './backtest-status';
@@ -48,7 +48,7 @@ interface BacktestDetailResponse {
 
 @Component({
   selector: 'app-backtest-detail',
-  imports: [DatePipe, DecimalPipe, SlicePipe, UpperCasePipe, RouterLink, Button, Tag, BacktestChart],
+  imports: [TradeNumberPipe, DatePipe, DecimalPipe, SlicePipe, UpperCasePipe, RouterLink, BacktestChart, LucideArrowLeft, LucideRefreshCw],
   templateUrl: './backtest-detail.html',
   styleUrl: './backtests.scss',
 })

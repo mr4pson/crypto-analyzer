@@ -62,9 +62,8 @@
   }
 
   <div class="actions">
-    <p-button type="submit" label="Run backtest" icon="pi pi-play" [loading]="submitting()" [disabled]="errors().length > 0" />
-    <p-button type="button" label="Download {{ source() }} candles" icon="pi pi-download" severity="secondary"
-      [outlined]="true" [loading]="downloading()" [disabled]="!symbol().trim()" (onClick)="downloadCandles()" />
+    <button type="submit" class="ui-button" [disabled]="submitting() || errors().length > 0" [attr.aria-busy]="submitting()"><svg lucidePlay aria-hidden="true"></svg> Run backtest</button>
+    <button type="button" class="ui-button ui-button--secondary" [disabled]="downloading() || !symbol().trim()" [attr.aria-busy]="downloading()" (click)="downloadCandles()"><svg lucideDownload aria-hidden="true"></svg> Download {{ source() }} candles</button>
     @if (download(); as message) {
       <span class="status" role="status">{{ message }}</span>
     }

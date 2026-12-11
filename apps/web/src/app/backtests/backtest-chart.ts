@@ -29,17 +29,22 @@ export class BacktestChart {
       const candles = this.candles();
       const trades = this.trades();
       const element = this.host().nativeElement;
-      const style = getComputedStyle(element);
-      const text = style.getPropertyValue('--p-text-color').trim() || '#64748b';
-      const grid = style.getPropertyValue('--p-content-border-color').trim() || '#e2e8f0';
+      const themeOptions = () => {
+        const style = getComputedStyle(element);
+        const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
+        const grid = read('--chart-grid', '#2c3b53');
+        return {
+          layout: { background: { color: 'transparent' }, textColor: read('--muted', '#a7b7ce') },
+          grid: { vertLines: { color: grid }, horzLines: { color: grid } },
+          rightPriceScale: { borderColor: grid },
+          timeScale: { borderColor: grid, timeVisible: true, secondsVisible: false },
+        };
+      };
 
       const chart: IChartApi = createChart(element, {
         autoSize: true,
         height: 360,
-        layout: { background: { color: 'transparent' }, textColor: text },
-        grid: { vertLines: { color: grid }, horzLines: { color: grid } },
-        rightPriceScale: { borderColor: grid },
-        timeScale: { borderColor: grid, timeVisible: true, secondsVisible: false },
+        ...themeOptions(),
       });
       const series = chart.addSeries(CandlestickSeries, {
         upColor: '#16a34a',
@@ -56,7 +61,12 @@ export class BacktestChart {
         ),
       );
       chart.timeScale().fitContent();
-      onCleanup(() => chart.remove());
+      const themeObserver = new MutationObserver(() => chart.applyOptions(themeOptions()));
+      themeObserver.observe(element.ownerDocument.documentElement, { attributeFilter: ['class'] });
+      onCleanup(() => {
+        themeObserver.disconnect();
+        chart.remove();
+      });
     });
   }
 }

@@ -1,15 +1,112 @@
-@use 'primeicons/primeicons.css';
+:root {
+  color-scheme: light;
+  --canvas: #f4f6fa;
+  --surface: #fff;
+  --surface-raised: #edf1f7;
+  --border: #d8e0ec;
+  --ink: #18243a;
+  --muted: #52627c;
+  --accent: #155bb6;
+  --accent-surface: #e0edff;
+  --action: #155bb6;
+  --on-action: #fff;
+  --positive: #087856;
+  --negative: #ad303d;
+  --warning: #86520d;
+  --chart-grid: #e2e8f1;
+}
+
+:root.app-dark {
+  color-scheme: dark;
+  --canvas: #0d1320;
+  --surface: #141e30;
+  --surface-raised: #1a2940;
+  --border: #2c3b53;
+  --ink: #edf3ff;
+  --muted: #a7b7ce;
+  --accent: #83bcff;
+  --accent-surface: #1b3556;
+  --action: #83bcff;
+  --on-action: #0b203b;
+  --positive: #62d7b0;
+  --negative: #ff929c;
+  --warning: #f5c176;
+  --chart-grid: #233149;
+}
 
 html,
 body {
   margin: 0;
   min-height: 100%;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  background: var(--p-surface-ground, #0b0f14);
-  color: var(--p-text-color);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+button, input, select {
+  font: inherit;
+}
+
+:where(a, button, input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  color: var(--on-action);
+  background: var(--action);
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+
+  svg { width: 1rem; height: 1rem; }
+  &:hover:enabled { box-shadow: inset 0 0 0 1px currentColor; }
+  &:disabled { opacity: 0.65; cursor: default; }
+}
+
+.ui-button--secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.ui-button--warn {
+  background: var(--surface);
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.ui-badge {
+  --badge-color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--badge-color) 12%, var(--surface));
+  color: var(--badge-color);
+  font-size: 0.75rem;
+  font-weight: 650;
+
+  &::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    background: currentColor;
+    border-radius: 50%;
+  }
+
+  &[data-tone='success'] { --badge-color: var(--positive); }
+  &[data-tone='danger'] { --badge-color: var(--negative); }
+  &[data-tone='warn'] { --badge-color: var(--warning); }
+  &[data-tone='info'] { --badge-color: var(--accent); }
 }

@@ -1,10 +1,10 @@
+import { TradeNumberPipe } from '../trade-number.pipe';
+import { LucideRefreshCw } from '@lucide/angular';
 import { DatePipe, DecimalPipe, UpperCasePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Side, SignalAction, Timeframe } from '@crypto-analyzer/core';
-import { Button } from 'primeng/button';
-import { Tag } from 'primeng/tag';
 import { catchError, finalize, forkJoin, map, of, type Subscription } from 'rxjs';
 import { PaperPortfolioHistory } from './paper-portfolio-history';
 import { PaperRiskProfile, type RiskProfileResponse } from './paper-risk-profile';
@@ -62,7 +62,7 @@ interface PaperData {
 
 @Component({
   selector: 'app-paper-dashboard',
-  imports: [DatePipe, DecimalPipe, UpperCasePipe, Button, Tag, PaperPortfolioHistory, PaperRiskProfile],
+  imports: [TradeNumberPipe, DatePipe, DecimalPipe, UpperCasePipe, PaperPortfolioHistory, PaperRiskProfile, LucideRefreshCw],
   templateUrl: './paper-dashboard.html',
   styleUrl: './paper-dashboard.scss',
 })

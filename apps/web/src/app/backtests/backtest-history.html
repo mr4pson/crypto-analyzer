@@ -1,7 +1,6 @@
 <header class="page-heading">
   <h1>Backtests</h1>
-  <p-button label="Refresh" icon="pi pi-refresh" severity="secondary"
-    [outlined]="true" [disabled]="loading()" (onClick)="load()" />
+  <button type="button" class="ui-button ui-button--secondary" [disabled]="loading()" (click)="load()"><svg lucideRefreshCw aria-hidden="true"></svg> Refresh</button>
 </header>
 
 <app-backtest-form />
@@ -33,7 +32,7 @@
             </td>
             <td>{{ run.timeframe }}</td>
             <td class="date">{{ run.createdAt | date:'yyyy-MM-dd HH:mm':'UTC' }}</td>
-            <td><p-tag [value]="status[run.status].label" [severity]="status[run.status].severity" /></td>
+            <td><span class="ui-badge" [attr.data-tone]="status[run.status].severity">{{ status[run.status].label }}</span></td>
             <td class="numeric" [class.gain]="(run.returnPct ?? 0) > 0" [class.loss]="(run.returnPct ?? 0) < 0">
               {{ run.returnPct === null ? '—' : (run.returnPct | number:'1.2-2') + '%' }}
             </td>
@@ -45,8 +44,7 @@
   </section>
   @if (nextBefore(); as cursor) {
     <div class="pagination">
-      <p-button label="Load more" severity="secondary" [outlined]="true"
-        [loading]="loading()" (onClick)="load(cursor)" />
+      <button type="button" class="ui-button ui-button--secondary" [disabled]="loading()" [attr.aria-busy]="loading()" (click)="load(cursor)">Load more</button>
     </div>
   }
 } @else if (!error()) {

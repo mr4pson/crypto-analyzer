@@ -3192,6 +3192,13 @@
   resolved "https://registry.yarnpkg.com/@lmdb/lmdb-win32-x64/-/lmdb-win32-x64-3.5.6.tgz#8e26cbb62abb1454130fe73bd475df3b24a97567"
   integrity sha512-1g7G0knRX2iV/voDu54yxrGqw5Dk0w2oIYb7dgJq8IkOi+m7wbD8Q3QpPFjh0C01G58S88dqGn03len6UPCXsg==
 
+"@lucide/angular@^1.90.0":
+  version "1.90.0"
+  resolved "https://registry.yarnpkg.com/@lucide/angular/-/angular-1.90.0.tgz#95d95b522f6a11bb73619a7be1a4b8fa6ca8e989"
+  integrity sha512-JXNSP4XT5EuqrX/pqV9v2C68oIEbY62hGPCH/EoajCbBauRHoRGKqw6tiQHdagkzln/4ocpDDcMvvfZqIyEoNQ==
+  dependencies:
+    tslib "^2.3.0"
+
 "@lukeed/csprng@^1.0.0":
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@lukeed/csprng/-/csprng-1.1.0.tgz#1e3e4bd05c1cc7a0b2ddbd8a03f39f6e4b5e6cfe"
@@ -4309,60 +4316,6 @@
   version "1.0.0-next.29"
   resolved "https://registry.yarnpkg.com/@polka/url/-/url-1.0.0-next.29.tgz#5a40109a1ab5f84d6fd8fc928b19f367cbe7e7b1"
   integrity sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==
-
-"@primeicons/angular@^8.0.0":
-  version "8.1.0"
-  resolved "https://registry.yarnpkg.com/@primeicons/angular/-/angular-8.1.0.tgz#c589c33b5fc3a65c08f8fd1e01c304886b187e90"
-  integrity sha512-6tSaNMro/8FEddATnUH3yBK1/GNhS2UnekDz/h9Yy2vBet4iB08ianJo6nStWkc1lg8KmOkRK7pqeHN7X5rSNQ==
-  dependencies:
-    "@primeicons/core" "8.1.0"
-    "@primeuix/utils" "^0.8.0"
-    tslib "^2"
-
-"@primeicons/core@8.1.0":
-  version "8.1.0"
-  resolved "https://registry.yarnpkg.com/@primeicons/core/-/core-8.1.0.tgz#9c1d8150d44232bb2bcdd8d01751829587412d6d"
-  integrity sha512-1R+ZHF8gBiF6MR2Bro/RQd+fv7BhUywot74t7wZ77YaNk9K8UbgqlqRerur9oWRHTlnmMq8guJ3iQBGxy4Q4zA==
-  dependencies:
-    "@primeuix/utils" "^0.8.0"
-
-"@primeui/license-manager@^1.0.0":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@primeui/license-manager/-/license-manager-1.1.0.tgz#d19ec4c6c4831b9b7b64a91a35b8c83cb50e69ed"
-  integrity sha512-irjhOGs6Xjwh1JhMyXtdUsYCsve6kBySZzDUhS/mWxsjwQm/wSN7oulyP/f5huJKdhZSzaN6rVApwpp4nDWE1g==
-
-"@primeuix/motion@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@primeuix/motion/-/motion-1.0.0.tgz#625c2423adee9fa22cfd298a595828a8c20bf028"
-  integrity sha512-rqpFRKmUVp9BI3YQKdok0rLUwzYShXzuuxy72Kq74xYRV14eR+4+XrIXOdyVs7j7CYV0ajYowiRpJCrVgdrq6A==
-  dependencies:
-    "@primeuix/utils" "^0.8.0"
-
-"@primeuix/styled@^1.2.0":
-  version "1.2.0"
-  resolved "https://registry.yarnpkg.com/@primeuix/styled/-/styled-1.2.0.tgz#8ef8bcdefe8642db3ce605c0319b52cec22cf757"
-  integrity sha512-PaZ2CMkMGcW03XO3CawHbCCxB9rj0IFKj/7lOmNLYw9s4UqgeleJVii2BJ7P0Un3OxIG7oU9wnjsamrp1QFchQ==
-  dependencies:
-    "@primeuix/utils" "^0.8.3"
-
-"@primeuix/styles@^3.1.1":
-  version "3.1.1"
-  resolved "https://registry.yarnpkg.com/@primeuix/styles/-/styles-3.1.1.tgz#c828520d4f7e0c8748c231b80573cebf15b0fdd3"
-  integrity sha512-7ujpnhU5cU/ZCE/RoQJoKBFJEV6OWZSILWipEk8yfXnaNnED3jmBsG/qATv8DhLEJeJPiCGE2t64iWyfwSDBjg==
-  dependencies:
-    "@primeuix/styled" "^1.2.0"
-
-"@primeuix/themes@^3.1.1":
-  version "3.1.1"
-  resolved "https://registry.yarnpkg.com/@primeuix/themes/-/themes-3.1.1.tgz#e7afaa55ae277366380ef4a788a4c844fb7f1524"
-  integrity sha512-NDempN4bFl3ZYh8ZX/f3lUuvOPwgmmTV/tD44SOfUYJ3yX+UD5umwCjU40Y4TWjUsdbEvQZa/FtUXIWqbr6aZA==
-  dependencies:
-    "@primeuix/styled" "^1.2.0"
-
-"@primeuix/utils@^0.8.0", "@primeuix/utils@^0.8.3":
-  version "0.8.3"
-  resolved "https://registry.yarnpkg.com/@primeuix/utils/-/utils-0.8.3.tgz#fff5dbd2e9c3c5953d340ef82b9a0bc872f3588f"
-  integrity sha512-UyFtnzxHfG7UqbOqUsjMXpe96h36eDre9Iw+zkZuJHsplHdoXNWgovDkoGZNxw4V5ZUHP1Y3pIu0kJw0OhmT0g==
 
 "@rolldown/binding-android-arm-eabi@1.2.16":
   version "1.2.16"
@@ -10602,24 +10555,6 @@ pretty-format@30.5.1:
     "@jest/schemas" "30.5.0"
     ansi-styles "^5.2.0"
 
-primeicons@^8.1.0:
-  version "8.1.0"
-  resolved "https://registry.yarnpkg.com/primeicons/-/primeicons-8.1.0.tgz#94cfb18f529564140bf890183139981ab0359429"
-  integrity sha512-IzkmsF957XVhx8wWabeCJ8fzzKQY+zLNrkOo7ta8fr03lC+E6A1EpcRpkP3Q0T/HLhaK9SR+Z4IMybZOT+19EA==
-
-primeng@^22.1.6:
-  version "22.1.6"
-  resolved "https://registry.yarnpkg.com/primeng/-/primeng-22.1.6.tgz#0eee674ecd005ad62ad0958686dbc6595c816262"
-  integrity sha512-xnGACbOyH9iXWDcxxGEs6S585aEyQY6nSUh8m+lY37+BWN4J0NRhrbDRBRyROSfVO+gjGOZo4mbDRaQdH4/JDQ==
-  dependencies:
-    "@primeicons/angular" "^8.0.0"
-    "@primeui/license-manager" "^1.0.0"
-    "@primeuix/motion" "^1.0.0"
-    "@primeuix/styled" "^1.2.0"
-    "@primeuix/styles" "^3.1.1"
-    "@primeuix/utils" "^0.8.3"
-    tslib "^2.3.0"
-
 probe-image-size@^7.2.3:
   version "7.5.0"
   resolved "https://registry.yarnpkg.com/probe-image-size/-/probe-image-size-7.5.0.tgz#8246c0f004fd35bbbd246333fc57c5550859395b"
@@ -12093,7 +12028,7 @@ tslib@2.8.1:
   resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.8.1.tgz#612efe4ed235d567e8aba5f2a5fab70280ade83f"
   integrity sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==
 
-tslib@2.9.1, tslib@^2, tslib@^2.0.0, tslib@^2.1.0, tslib@^2.3.0, tslib@^2.4.0, tslib@^2.8.0, tslib@^2.8.1:
+tslib@2.9.1, tslib@^2.0.0, tslib@^2.1.0, tslib@^2.3.0, tslib@^2.4.0, tslib@^2.8.0, tslib@^2.8.1:
   version "2.9.1"
   resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.9.1.tgz#8986213ba2f17f38ba39a7c43d0e565a9134ff5f"
   integrity sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==

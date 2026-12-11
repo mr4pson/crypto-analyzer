@@ -1,32 +1,23 @@
+<h1 class="overview-heading">Overview</h1>
 <div class="grid">
-  <p-card header="API status">
+  <section class="overview-card" aria-labelledby="api-heading">
+    <h2 id="api-heading">API status</h2>
     @if (health(); as h) {
-    <p-tag value="online" severity="success" />
-    <p class="meta">Trading mode: <strong>{{ h.tradingMode }}</strong></p>
-    <p class="meta">
-      Database:
-      <p-tag
-        [value]="h.database"
-        [severity]="h.database === 'up' ? 'success' : 'danger'"
-      />
-    </p>
-    <p class="meta">Server time: {{ h.time }}</p>
+      <span class="ui-badge" data-tone="success">Online</span>
+      <p class="meta">Trading mode <strong>{{ h.tradingMode }}</strong></p>
+      <p class="meta">
+        Database <span class="ui-badge" [attr.data-tone]="h.database === 'up' ? 'success' : 'danger'">{{ h.database }}</span>
+      </p>
+      <p class="meta">Server time <time [attr.datetime]="h.time">{{ h.time }}</time></p>
     } @else {
-    <p-tag [value]="error() ?? 'loading'" severity="danger" />
+      <span class="ui-badge" [attr.data-tone]="error() ? 'danger' : 'secondary'">{{ error() ?? 'Loading' }}</span>
     }
-    <ng-template #footer>
-      <p-button
-        label="Refresh"
-        icon="pi pi-refresh"
-        size="small"
-        (onClick)="refresh()"
-      />
-    </ng-template>
-  </p-card>
-
-  <p-card header="Bot">
-    <p class="meta">
-      No strategies running yet.
-    </p>
-  </p-card>
+    <button type="button" class="ui-button ui-button--secondary meta" (click)="refresh()">
+      <svg lucideRefreshCw aria-hidden="true"></svg> Refresh
+    </button>
+  </section>
+  <section class="overview-card" aria-labelledby="bot-heading">
+    <h2 id="bot-heading">Bot</h2>
+    <p class="meta">No strategies running yet.</p>
+  </section>
 </div>

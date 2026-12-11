@@ -1,18 +1,16 @@
-<p-toolbar styleClass="app-toolbar">
-  <ng-template #start>
-    <i class="pi pi-chart-line"></i>
-    <strong class="app-title">Crypto Analyzer</strong>
-  </ng-template>
-  <ng-template #end>
-    <p-button
-      [icon]="dark() ? 'pi pi-sun' : 'pi pi-moon'"
-      [text]="true"
-      [rounded]="true"
-      aria-label="Toggle theme"
-      (onClick)="toggleTheme()"
-    />
-  </ng-template>
-</p-toolbar>
+<header class="app-toolbar">
+  <div class="app-toolbar-inner">
+    <a class="app-brand" routerLink="/">
+      <span class="brand-icon"><svg lucideChartNoAxesCombined aria-hidden="true"></svg></span>
+      <strong>Crypto Analyzer</strong>
+    </a>
+    <button type="button" class="ui-button ui-button--secondary theme-toggle" aria-label="Toggle theme"
+      [attr.aria-pressed]="dark()" (click)="toggleTheme()">
+      @if (dark()) { <svg lucideSun aria-hidden="true"></svg> }
+      @else { <svg lucideMoon aria-hidden="true"></svg> }
+    </button>
+  </div>
+</header>
 
 <div class="app-content">
   <nav class="app-nav" aria-label="Main navigation">

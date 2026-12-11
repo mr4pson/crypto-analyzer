@@ -1,4 +1,4 @@
-<a routerLink="/backtests" class="back-link"><i class="pi pi-arrow-left" aria-hidden="true"></i> Backtests</a>
+<a routerLink="/backtests" class="back-link"><svg lucideArrowLeft aria-hidden="true"></svg> Backtests</a>
 
 <header class="page-heading">
   <div>
@@ -14,10 +14,9 @@
   </div>
   <div class="actions">
     @if (run(); as detail) {
-      <p-tag [value]="status[detail.status].label" [severity]="status[detail.status].severity" />
+      <span class="ui-badge" [attr.data-tone]="status[detail.status].severity">{{ status[detail.status].label }}</span>
     }
-    <p-button label="Refresh" icon="pi pi-refresh" severity="secondary"
-      [outlined]="true" [disabled]="loading()" (onClick)="refresh.next()" />
+    <button type="button" class="ui-button ui-button--secondary" [disabled]="loading()" (click)="refresh.next()"><svg lucideRefreshCw aria-hidden="true"></svg> Refresh</button>
   </div>
 </header>
 
@@ -79,13 +78,13 @@
         <div><dt>Candle source</dt><dd>Aggregated from {{ source }}</dd></div>
       }
       <div><dt>Initial balance</dt><dd>{{ detail.parameters.initialCash | number:'1.2-2' }}</dd></div>
-      <div><dt>Taker fee</dt><dd>{{ detail.parameters.fees.takerFee * 100 | number:'1.2-4' }}%</dd></div>
-      <div><dt>Slippage</dt><dd>{{ detail.parameters.fees.slippage * 100 | number:'1.2-4' }}%</dd></div>
+      <div><dt>Taker fee</dt><dd>{{ detail.parameters.fees.takerFee * 100 | number:'1.2-2' }}%</dd></div>
+      <div><dt>Slippage</dt><dd>{{ detail.parameters.fees.slippage * 100 | number:'1.2-2' }}%</dd></div>
       @if (detail.metrics; as metrics) {
         <div><dt>Buy and hold</dt><dd>{{ detail.buyAndHoldReturnPct | number:'1.2-2' }}%</dd></div>
         <div><dt>Profit factor</dt><dd>{{ (metrics.profitFactor | number:'1.2-2') ?? '—' }}</dd></div>
         <div><dt>Expectancy per trade</dt><dd>{{ (metrics.expectancy | number:'1.2-2') ?? '—' }}</dd></div>
-        <div><dt>Sharpe per candle</dt><dd>{{ (metrics.sharpePerBar | number:'1.3-3') ?? '—' }}</dd></div>
+        <div><dt>Sharpe per candle</dt><dd>{{ (metrics.sharpePerBar | number:'1.2-2') ?? '—' }}</dd></div>
       }
     </dl>
   </section>
@@ -109,11 +108,11 @@
                 <tr>
                   <td class="date">{{ trade.entryTime | date:'yyyy-MM-dd HH:mm':'UTC' }}</td>
                   <td class="date">{{ trade.exitTime | date:'yyyy-MM-dd HH:mm':'UTC' }}</td>
-                  <td class="numeric">{{ trade.entryPrice | number:'1.2-8' }}</td>
-                  <td class="numeric">{{ trade.exitPrice | number:'1.2-8' }}</td>
-                  <td class="numeric">{{ trade.quantity | number:'1.0-8' }}</td>
+                  <td class="numeric">{{ trade.entryPrice | tradeNumber:'price' }}</td>
+                  <td class="numeric">{{ trade.exitPrice | tradeNumber:'price' }}</td>
+                  <td class="numeric">{{ trade.quantity | tradeNumber:'quantity' }}</td>
                   <td class="numeric" [class.gain]="trade.pnl > 0" [class.loss]="trade.pnl < 0">
-                    {{ trade.pnl | number:'1.2-8' }}
+                    {{ trade.pnl | number:'1.2-2' }}
                   </td>
                 </tr>
               }
@@ -122,8 +121,7 @@
         </div>
         @if (shownTrades() < trades.length) {
           <div class="pagination">
-            <p-button label="Show more trades" severity="secondary" [outlined]="true"
-              (onClick)="showMoreTrades()" />
+            <button type="button" class="ui-button ui-button--secondary" (click)="showMoreTrades()">Show more trades</button>
           </div>
         }
       } @else {

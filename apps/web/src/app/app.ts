@@ -1,10 +1,9 @@
+import { LucideChartNoAxesCombined, LucideMoon, LucideSun } from '@lucide/angular';
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { Toolbar } from 'primeng/toolbar';
-import { Button } from 'primeng/button';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Toolbar, Button],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideChartNoAxesCombined, LucideSun, LucideMoon],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',

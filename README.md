@@ -1,7 +1,7 @@
 # crypto-analyzer
 
 Research and (later) trading-bot platform for crypto on minute/hour horizons.
-Nx monorepo: NestJS (`apps/api`, `apps/worker`), Angular + PrimeNG (`apps/web`), shared libs in `libs/`.
+Nx monorepo: NestJS (`apps/api`, `apps/worker`), Angular with SCSS and Lucide icons (`apps/web`), shared libs in `libs/`.
 
 Docs for developers and agents: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/WORKLOG.md](docs/WORKLOG.md).
 
