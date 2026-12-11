@@ -55,6 +55,33 @@ class CarryTest(unittest.TestCase):
         self.assertEqual(audit["alignedWithin3Seconds"], 1)
         self.assertIsNone(audit["restFirst"])
 
+    def test_rare_signal_excludes_current_day_prices_and_funding(self):
+        day = 90 * H4.DAY
+        prices = {day - H4.DAY: [100, 100, 100, 100], day: [200, 200, 200, 200]}
+        rates = {ts: 0.0002 for ts in range(0, day, H4.STANDARD_FUNDING)}
+        result = H4.rare_entry_yield(day, prices, prices, rates)
+        prices[day] = [1, 1, 1, 1]
+        rates[day] = -1.0
+        self.assertGreater(result, H4.CAPITAL_HURDLE)
+        self.assertEqual(H4.rare_entry_yield(day, prices, prices, rates), result)
+
+    def test_rare_margin_exit_waits_for_the_next_utc_open_and_monitors_the_wait(self):
+        day, step = H4.DAY, H4.MARK_STEP
+        prices = {ts: [100, 100, 100, 100] for ts in (0, day, 2 * day)}
+        marks = {ts: [100, 100, 100, 100] for ts in range(0, 2 * day, step)}
+        marks[step][1] = 260
+        rates = {2 * step: 0.001, 4 * step: -0.002, day: 0.20}
+        result = H4.rare_trade(0, 2 * day, prices, prices, marks, rates, 2, 0.04)
+        self.assertEqual(result["days"], 1)
+        self.assertEqual(result["exitReason"], "margin")
+        self.assertEqual(result["settlements"], 2)
+        self.assertTrue(result["marginOk"])
+        self.assertLess(result["capital"]["3%"]["vsCash"], result["net"])
+        self.assertEqual(result["capital"]["0%"]["netMinusCost"], result["net"])
+        marks[4 * step][1] = 310
+        result = H4.rare_trade(0, 2 * day, prices, prices, marks, rates, 2, 0.04)
+        self.assertFalse(result["marginOk"])
+
 
 if __name__ == "__main__":
     unittest.main()

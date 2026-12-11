@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -14,6 +15,18 @@ MARK_STEP = 4 * HOUR
 STANDARD_FUNDING = 8 * HOUR
 SETTLEMENT_CLOCK_TOLERANCE = 3_000
 UTC = timezone.utc
+SPOT_TAKER = 0.001
+PERP_TAKER = 0.0005
+SLIPPAGE = 0.0005
+BTC_RARE_START = date(2023, 4, 1)
+BTC_RARE_END = date(2026, 12, 1)
+LOOKBACK_DAYS = 90
+HOLD_DAYS = 365
+MARGIN_MULTIPLE = 2
+MARGIN_RESERVE = 0.05
+MARGIN_EXIT = 0.25
+CAPITAL_HURDLE = 0.03
+CAPITAL_SCENARIOS = (0.0, CAPITAL_HURDLE, 0.05)
 
 
 def millis(day):
@@ -89,16 +102,16 @@ def funding_data(archive, recent, end):
     return merged, report
 
 
-def round_trip(spot_open, perp_open, spot_exit, perp_exit, funding, cost_scale):
-    slip = 0.0005 * cost_scale
-    spot_fee = 0.001 * cost_scale
-    perp_fee = 0.0005 * cost_scale
+def round_trip(spot_open, perp_open, spot_exit, perp_exit, funding, cost_scale, margin_multiple=1):
+    slip = SLIPPAGE * cost_scale
+    spot_fee = SPOT_TAKER * cost_scale
+    perp_fee = PERP_TAKER * cost_scale
     buy_spot, sell_spot = spot_open * (1 + slip), spot_exit * (1 - slip)
     sell_perp, buy_perp = perp_open * (1 - slip), perp_exit * (1 + slip)
     fees = (buy_spot + sell_spot) * spot_fee + (sell_perp + buy_perp) * perp_fee
     basis = (spot_exit - spot_open) + (perp_open - perp_exit)
     slippage = slip * (spot_open + spot_exit + perp_open + perp_exit)
-    capital = buy_spot * (1 + spot_fee) + perp_open
+    capital = buy_spot * (1 + spot_fee) + margin_multiple * perp_open
     return {"funding": funding / capital, "basis": basis / capital, "fees": fees / capital,
             "slippage": slippage / capital, "net": (funding + basis - fees - slippage) / capital}
 
@@ -121,8 +134,8 @@ def carry_window(start, end, spot, perp, mark, rates):
     for name, scale in (("normal", 1), ("stress", 2)):
         accrued = 0.0
         buffer = math.inf
-        start_perp_fill = perp_open * (1 - 0.0005 * scale)
-        initial_margin = perp_open - start_perp_fill * 0.0005 * scale
+        start_perp_fill = perp_open * (1 - SLIPPAGE * scale)
+        initial_margin = perp_open - start_perp_fill * PERP_TAKER * scale
         for ts in range(start, end, MARK_STEP):
             accrued += cashflows.get(ts, 0)
             high = mark[ts][1]
@@ -205,15 +218,147 @@ def assess(market, end_day):
     }
 
 
+def rare_entry_yield(day, spot, perp, rates):
+    previous_spot, previous_perp = spot[day - DAY][3], perp[day - DAY][3]
+    trailing = math.fsum(rates[ts] for ts in range(day - LOOKBACK_DAYS * DAY, day, STANDARD_FUNDING))
+    funding_projection = trailing * HOLD_DAYS / LOOKBACK_DAYS * previous_perp
+    return round_trip(previous_spot, previous_perp, previous_spot, previous_perp,
+                      funding_projection, 2, MARGIN_MULTIPLE)["net"]
+
+
+def rare_trade(start, cutoff, spot, perp, mark, rates, cost_scale, projected_yield):
+    maturity = start + HOLD_DAYS * DAY
+    end = min(maturity, cutoff)
+    reason = "maturity" if maturity <= cutoff else "cutoff"
+    slip, perp_fee = SLIPPAGE * cost_scale, PERP_TAKER * cost_scale
+    spot_open, perp_open = spot[start][0], perp[start][0]
+    initial_margin = MARGIN_MULTIPLE * perp_open
+    short_fill = perp_open * (1 - slip)
+    short_balance = initial_margin + short_fill * (1 - perp_fee)
+    accrued = 0.0
+    minimum = math.inf
+    trigger = None
+    settlements = 0
+    for ts in range(start, end, MARK_STEP):
+        if ts >= end:
+            break
+        if ts > start and ts in rates:
+            accrued += mark[ts - MARK_STEP][3] * rates[ts]
+            settlements += 1
+        high = mark[ts][1]
+        buffer = (short_balance + accrued - high * (1 + MARGIN_RESERVE)) / initial_margin
+        minimum = min(minimum, buffer)
+        if buffer <= MARGIN_EXIT and trigger is None:
+            trigger = ts + MARK_STEP
+            next_open = ((trigger + DAY - 1) // DAY) * DAY
+            if next_open < end or (next_open == end and reason == "cutoff"):
+                end, reason = next_open, "margin"
+
+    spot_exit, perp_exit = spot[end][0], perp[end][0]
+    exit_fill = perp_exit * (1 + slip)
+    closing_buffer = (short_balance + accrued - exit_fill * (1 + perp_fee)
+                      - perp_exit * MARGIN_RESERVE) / initial_margin
+    minimum = min(minimum, closing_buffer)
+    days = (end - start) // DAY
+    pnl = round_trip(spot_open, perp_open, spot_exit, perp_exit, accrued, cost_scale, MARGIN_MULTIPLE)
+    capital = {}
+    for rate in CAPITAL_SCENARIOS:
+        hurdle = (1 + rate) ** (days / HOLD_DAYS) - 1
+        capital[f"{rate:.0%}"] = {
+            "cost": hurdle,
+            "netMinusCost": pnl["net"] - hurdle,
+            "vsCash": (1 + pnl["net"]) / (1 + hurdle) - 1,
+        }
+    return {
+        "entry": stamp(start), "exit": stamp(end), "days": days, "exitReason": reason,
+        "entryYield": projected_yield, "settlements": settlements, "minMarginBuffer": minimum,
+        "marginTriggerTime": stamp(trigger) if trigger is not None else None,
+        "marginOk": minimum > 0, **pnl, "capital": capital,
+    }
+
+
+def rare_path(dates, end, spot, perp, mark, rates, cost_scale, unconditional=False):
+    trades, decisions = [], []
+    occupied_through = -1
+    for day in dates:
+        if day <= occupied_through:
+            decisions.append({"date": stamp(day), "action": "occupied"})
+            continue
+        projected = rare_entry_yield(day, spot, perp, rates)
+        enter = unconditional or projected > CAPITAL_HURDLE
+        decisions.append({"date": stamp(day), "entryYield": projected, "action": "enter" if enter else "cash"})
+        if enter:
+            trade = rare_trade(day, end, spot, perp, mark, rates, cost_scale, projected)
+            trades.append(trade)
+            occupied_through = day + trade["days"] * DAY
+            if not trade["marginOk"]:
+                break
+
+    margin_ok = all(row["marginOk"] for row in trades)
+    relative = {
+        scenario: math.prod(1 + row["capital"][scenario]["vsCash"] for row in trades) - 1 if margin_ok else None
+        for scenario in (f"{rate:.0%}" for rate in CAPITAL_SCENARIOS)
+    }
+    completed = [row for row in trades if row["exitReason"] == "maturity" and row["marginOk"]]
+    hurdle_key = f"{CAPITAL_HURDLE:.0%}"
+    return {
+        "decisions": decisions, "trades": trades,
+        "daysInvested": sum(row["days"] for row in trades),
+        "completed365": len(completed),
+        "positiveCompleted365": sum(row["capital"][hurdle_key]["vsCash"] > 0 for row in completed),
+        "marginOk": margin_ok, "vsCash": relative,
+    }
+
+
+def assess_rare_btc(market, end_day):
+    if end_day != BTC_RARE_END:
+        raise ValueError("BTC rare-entry evaluation requires the preregistered 2026-12-01 cutoff")
+    start, end = millis(BTC_RARE_START), millis(end_day)
+    spot, perp = (prices(market[kind], end, DAY) for kind in ("spot", "perp"))
+    mark = prices(market["mark"], end - MARK_STEP, MARK_STEP)
+    rates, _ = funding_data(market["archiveRates"], market["recent"], end)
+    funding_start = start - LOOKBACK_DAYS * DAY
+    expected = set(range(funding_start, end, STANDARD_FUNDING))
+    if expected != {ts for ts in rates if ts >= funding_start}:
+        raise ValueError("unmatched funding slots in the preregistered period or warmup")
+    if any(ts not in spot or ts not in perp for ts in range(start - DAY, end + 1, DAY)):
+        raise ValueError("missing UTC spot or perp open/close")
+    if any(ts not in mark for ts in range(start, end, MARK_STEP)):
+        raise ValueError("missing 4H mark candle")
+
+    dates = [millis(day) for day in month_starts(BTC_RARE_START, end_day) if day < end_day]
+    result = {}
+    for mode, cost in (("normal", 1), ("stress", 2)):
+        result[mode] = {
+            "rare": rare_path(dates, end, spot, perp, mark, rates, cost),
+            "always": rare_path(dates, end, spot, perp, mark, rates, cost, unconditional=True),
+        }
+    primary = result["stress"]["rare"]
+    hurdle_key = f"{CAPITAL_HURDLE:.0%}"
+    excess = primary["vsCash"][hurdle_key]
+    checks = {"positiveVsCash": excess is not None and excess > 0,
+              "twoPositiveYears": primary["positiveCompleted365"] >= 2, "marginOk": primary["marginOk"]}
+    return {"start": str(BTC_RARE_START), "end": str(end_day), "checks": checks, "go": all(checks.values()),
+            "scheduledChecks": len(dates), **result}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--btc-rare", action="store_true", help="run the preregistered BTC rare-entry experiment")
     args = parser.parse_args()
-    source = json.loads(args.data.read_text(encoding="utf-8"))
+    snapshot = args.data.read_bytes()
+    source = json.loads(snapshot)
     end = date.fromisoformat(source["end"])
     if end.day != 1:
         raise ValueError("screen expects the first day of a month as the exclusive UTC cutoff")
+    if args.btc_rare:
+        result = assess_rare_btc(source["markets"]["BTC-USDT"], end)
+        result["inputSha256"] = hashlib.sha256(snapshot).hexdigest()
+        args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({"checks": result["checks"], "stressVsCash": result["stress"]["rare"]["vsCash"]}))
+        return
     markets = {family: assess(market, end) for family, market in source["markets"].items()}
     args.output.write_text(json.dumps({"end": str(end), "markets": markets}, indent=2) + "\n", encoding="utf-8")
     for family, report in markets.items():
