@@ -21,6 +21,18 @@ const name = z.string().trim().min(1).max(32);
 const utcTimestamp = z.iso.datetime().transform((value) => Date.parse(value));
 const cost = z.number().min(0).lt(1);
 const period = z.number().int().positive().max(2_000);
+const emaStrategy = z
+  .strictObject({
+    id: z.literal('ema-cross'),
+    fast: period,
+    slow: period,
+    marketRegimeFilter: z.boolean().optional(),
+    atrStop: z.boolean().optional(),
+  })
+  .refine(({ fast, slow }) => fast < slow, {
+    path: ['fast'],
+    message: 'fast must be less than slow',
+  });
 
 const body = z
   .strictObject({
@@ -31,18 +43,10 @@ const body = z
     aggregateFrom: z.literal('1m').optional(),
     from: utcTimestamp,
     to: utcTimestamp,
-    strategy: z
-      .strictObject({
-        id: z.literal('ema-cross'),
-        fast: period,
-        slow: period,
-        marketRegimeFilter: z.boolean().optional(),
-        atrStop: z.boolean().optional(),
-      })
-      .refine(({ fast, slow }) => fast < slow, {
-        path: ['fast'],
-        message: 'fast must be less than slow',
-      })
+    strategy: z.discriminatedUnion('id', [
+      emaStrategy,
+      z.strictObject({ id: z.literal('mean-reversion') }),
+    ])
       .default({ id: 'ema-cross', fast: 12, slow: 26 }),
     initialCash: z
       .number()

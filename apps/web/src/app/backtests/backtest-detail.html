@@ -6,7 +6,11 @@
       <h1>{{ detail.parameters.symbol }}</h1>
       <p class="muted subheading">
         {{ detail.parameters.exchange | uppercase }} · {{ detail.parameters.timeframe }} ·
-        EMA {{ detail.parameters.strategy.fast }}/{{ detail.parameters.strategy.slow }}
+        @if (detail.parameters.strategy.id === 'mean-reversion') {
+          Mean reversion · Bollinger Bands (20, 2σ)
+        } @else {
+          EMA {{ detail.parameters.strategy.fast }}/{{ detail.parameters.strategy.slow }}
+        }
       </p>
     } @else {
       <h1>Backtest details</h1>
@@ -78,10 +82,10 @@
         <div><dt>Candle source</dt><dd>Aggregated from {{ source }}</dd></div>
       }
       <div><dt>Initial balance</dt><dd>{{ detail.parameters.initialCash | number:'1.2-2' }}</dd></div>
-      @if (detail.parameters.strategy.marketRegimeFilter) {
+      @if (detail.parameters.strategy.id !== 'mean-reversion' && detail.parameters.strategy.marketRegimeFilter) {
         <div><dt>Market regime</dt><dd>Close above SMA 50</dd></div>
       }
-      @if (detail.parameters.strategy.atrStop) {
+      @if (detail.parameters.strategy.id !== 'mean-reversion' && detail.parameters.strategy.atrStop) {
         <div><dt>Stop distance</dt><dd>2 × ATR(14)</dd></div>
       }
       @if (detail.parameters.warmupCandles) {

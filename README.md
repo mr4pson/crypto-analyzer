@@ -188,6 +188,14 @@ stop at the entry fill price minus 2 × Wilder ATR(14). ATR uses the latest 57
 closed candles, including the signal candle. A wider stop reduces position size
 under the same risk budget. EMA exits and protective stops stay active.
 
+The **Mean reversion (Bollinger Bands)** strategy is available in Backtests
+and through `strategy: { id: 'mean-reversion' }` in `POST /api/backtest`.
+It buys after a bounce back above the lower band (SMA 20 minus two population
+standard deviations) while the close is still below SMA 20. A fresh cross up
+through SMA 20 exits the trade. Both signals use closed candles and execute
+on the next candle under `spot-v1` with the chosen profile's fixed stop.
+See the [comparison by market regime](docs/REGIME_COMPARISON.md).
+
 For paper, set `PAPER_MARKET_REGIME_FILTER=true` and/or `PAPER_ATR_STOP=true`
 in `.env`, then restart the worker. Both flags default to false. The worker
 saves the stop distance with each new ATR signal and keeps the stop of an

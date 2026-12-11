@@ -20,7 +20,7 @@ interface BackfillJob {
   error?: string;
 }
 
-/** Starts an EMA-cross backtest (and downloads the candles it needs) from the browser. */
+/** Starts a backtest and downloads the candles it needs from the browser. */
 @Component({
   selector: 'app-backtest-form',
   imports: [FormsModule, LucidePlay, LucideDownload],
@@ -36,6 +36,7 @@ export class BacktestForm {
   protected readonly timeframes = TIMEFRAME_OPTIONS;
   protected readonly periods = [7, 30, 90, 180, 365];
   protected readonly symbol = signal(DEFAULT_FORM.symbol);
+  protected readonly strategy = signal(DEFAULT_FORM.strategy);
   protected readonly timeframe = signal(DEFAULT_FORM.timeframe);
   protected readonly days = signal(DEFAULT_FORM.days);
   protected readonly aggregate = signal(DEFAULT_FORM.aggregate);
@@ -55,6 +56,7 @@ export class BacktestForm {
   protected readonly downloading = signal(false);
 
   private readonly value = computed<BacktestFormValue>(() => ({
+    strategy: this.strategy(),
     symbol: this.symbol(),
     timeframe: this.timeframe(),
     days: this.days(),

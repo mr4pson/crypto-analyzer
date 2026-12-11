@@ -5,6 +5,7 @@ export const MAX_BACKTEST_CANDLES = 20_000;
 const DAY = 86_400_000;
 
 export interface BacktestFormValue {
+  strategy: 'ema-cross' | 'mean-reversion';
   symbol: string;
   timeframe: Timeframe;
   days: number;
@@ -23,6 +24,7 @@ export interface BacktestFormValue {
 }
 
 export const DEFAULT_FORM: BacktestFormValue = {
+  strategy: 'ema-cross',
   symbol: 'BTC/USDT',
   timeframe: '1h',
   days: 30,
@@ -57,10 +59,12 @@ export function validateForm(form: BacktestFormValue, now = Date.now()): string[
   const errors: string[] = [];
   if (form.symbol.trim().length < 3) errors.push('Enter a market symbol, for example BTC/USDT.');
   if (!(form.days > 0)) errors.push('The period must be at least one day.');
-  if (!Number.isInteger(form.fast) || form.fast < 1 || !Number.isInteger(form.slow) || form.slow < 1) {
-    errors.push('EMA periods must be whole numbers of at least 1.');
-  } else if (form.fast >= form.slow) {
-    errors.push('The fast EMA period must be smaller than the slow one.');
+  if (form.strategy === 'ema-cross') {
+    if (!Number.isInteger(form.fast) || form.fast < 1 || !Number.isInteger(form.slow) || form.slow < 1) {
+      errors.push('EMA periods must be whole numbers of at least 1.');
+    } else if (form.fast >= form.slow) {
+      errors.push('The fast EMA period must be smaller than the slow one.');
+    }
   }
   if (!(form.initialCash > 0)) errors.push('The initial balance must be positive.');
   if (!(form.takerFeePct >= 0 && form.takerFeePct < 100) || !(form.slippagePct >= 0 && form.slippagePct < 100)) {
@@ -89,7 +93,7 @@ export function toBacktestBody(form: BacktestFormValue, now = Date.now()) {
     ...(form.warmupCandles > 0 ? { warmupCandles: form.warmupCandles } : {}),
     from: new Date(from).toISOString(),
     to: new Date(to).toISOString(),
-    strategy: {
+    strategy: form.strategy === 'mean-reversion' ? { id: 'mean-reversion' as const } : {
       id: 'ema-cross' as const, fast: form.fast, slow: form.slow,
       ...(form.marketRegimeFilter ? { marketRegimeFilter: true } : {}),
       ...(form.atrStop ? { atrStop: true } : {}),

@@ -1,4 +1,4 @@
-import { setTimeout as delay } from 'node:timers/promises';
+import { runResearchBacktest } from './research-api.mjs';
 
 // Fixed experiment design. The last test ends before the earlier BTC/USDT sample.
 const API = (process.argv[2] ?? 'http://localhost:3001/api').replace(/\/$/, '');
@@ -21,12 +21,6 @@ const COSTS = {
 };
 const iso = (timestamp) => new Date(timestamp).toISOString();
 
-async function request(path, init) {
-  const response = await fetch(API + path, { ...init, signal: AbortSignal.timeout(15_000) });
-  if (!response.ok) throw new Error(`${path} returned ${response.status}: ${await response.text()}`);
-  return response.json();
-}
-
 async function run(symbol, from, to, variant, costs) {
   const historyFrom = from - WARMUP * HOUR;
   const settings = {
@@ -42,34 +36,7 @@ async function run(symbol, from, to, variant, costs) {
     positionFraction: 1,
     fees: { makerFee: 0, ...costs },
   };
-  const { runId } = await request('/backtest', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(settings),
-  });
-  const deadline = Date.now() + 180_000;
-  while (Date.now() < deadline) {
-    const result = await request(`/backtest/${runId}`);
-    if (result.status === 'failed') throw new Error(`${symbol} ${variant.id} ${iso(from)}: ${result.error}`);
-    if (result.status === 'completed') {
-      if (result.firstOpenTime !== historyFrom || result.lastOpenTime !== to - HOUR
-        || result.candleCount !== (to - historyFrom) / HOUR
-        || result.parameters?.execution?.version !== 'spot-v1'
-        || result.parameters?.execution?.profile?.maxDrawdownPct !== 5
-        || result.parameters?.warmupCandles !== WARMUP
-        || result.trades.some((trade) => trade.entryTime < from || trade.exitTime >= to)) {
-        throw new Error(`Unexpected data or parameters in run ${runId}`);
-      }
-      return {
-        returnPct: result.returnPct,
-        drawdownPct: result.maxDrawdownPct,
-        trades: result.metrics.tradeCount,
-        stops: result.trades.filter((trade) => trade.exitReason === 'stop_loss').length,
-      };
-    }
-    await delay(250);
-  }
-  throw new Error(`Timed out waiting for ${runId}`);
+  return runResearchBacktest(API, settings);
 }
 
 function selectVariant(training) {

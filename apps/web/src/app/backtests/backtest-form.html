@@ -1,8 +1,15 @@
 <form class="panel" (ngSubmit)="start()" aria-labelledby="backtest-form-heading">
   <h2 id="backtest-form-heading">New backtest</h2>
-  <p class="hint">EMA crossover on stored candles with the paper bot's stops and risk limits.</p>
+  <p class="hint">Test a strategy on stored candles using the spot execution model.</p>
 
   <div class="fields">
+    <label>
+      Strategy
+      <select name="strategy" [ngModel]="strategy()" (ngModelChange)="strategy.set($event)">
+        <option value="ema-cross">EMA crossover</option>
+        <option value="mean-reversion">Mean reversion (Bollinger Bands)</option>
+      </select>
+    </label>
     <label>
       Market
       <input name="symbol" [ngModel]="symbol()" (ngModelChange)="symbol.set($event)" autocomplete="off" />
@@ -23,14 +30,16 @@
         }
       </select>
     </label>
-    <label>
-      Fast EMA
-      <input name="fast" type="number" min="1" step="1" [ngModel]="fast()" (ngModelChange)="fast.set(+$event)" />
-    </label>
-    <label>
-      Slow EMA
-      <input name="slow" type="number" min="1" step="1" [ngModel]="slow()" (ngModelChange)="slow.set(+$event)" />
-    </label>
+    @if (strategy() === 'ema-cross') {
+      <label>
+        Fast EMA
+        <input name="fast" type="number" min="1" step="1" [ngModel]="fast()" (ngModelChange)="fast.set(+$event)" />
+      </label>
+      <label>
+        Slow EMA
+        <input name="slow" type="number" min="1" step="1" [ngModel]="slow()" (ngModelChange)="slow.set(+$event)" />
+      </label>
+    }
     <label>
       Taker fee, %
       <input name="fee" type="number" min="0" step="0.01" [ngModel]="takerFeePct()" (ngModelChange)="takerFeePct.set(+$event)" />
@@ -58,15 +67,17 @@
     </label>
   </div>
 
-  <label class="check">
-    <input name="marketRegimeFilter" type="checkbox" [ngModel]="marketRegimeFilter()"
-      (ngModelChange)="marketRegimeFilter.set($event)" />
-    Only enter above SMA 50
-  </label>
-  <label class="check">
-    <input name="atrStop" type="checkbox" [ngModel]="atrStop()" (ngModelChange)="atrStop.set($event)" />
-    Use a 2 × ATR(14) stop
-  </label>
+  @if (strategy() === 'ema-cross') {
+    <label class="check">
+      <input name="marketRegimeFilter" type="checkbox" [ngModel]="marketRegimeFilter()"
+        (ngModelChange)="marketRegimeFilter.set($event)" />
+      Only enter above SMA 50
+    </label>
+    <label class="check">
+      <input name="atrStop" type="checkbox" [ngModel]="atrStop()" (ngModelChange)="atrStop.set($event)" />
+      Use a 2 × ATR(14) stop
+    </label>
+  }
   <label class="check">
     <input name="aggregate" type="checkbox" [ngModel]="aggregate()" (ngModelChange)="aggregate.set($event)" />
     Build candles from stored 1m data

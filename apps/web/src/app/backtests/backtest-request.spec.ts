@@ -30,6 +30,12 @@ describe('backtestPeriod', () => {
 });
 
 describe('toBacktestBody', () => {
+  it('omits EMA inputs from a mean-reversion request', () => {
+    const input = form({ strategy: 'mean-reversion', fast: 0, slow: 0, marketRegimeFilter: true, atrStop: true });
+    expect(validateForm(input, now)).toEqual([]);
+    expect(toBacktestBody(input, now).strategy).toEqual({ id: 'mean-reversion' });
+  });
+
   it('converts percentages to fractions and dates to ISO UTC', () => {
     const body = toBacktestBody(form({ days: 1, takerFeePct: 0.1, slippagePct: 0.05 }), now);
     expect(body).toEqual({

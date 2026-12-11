@@ -10,14 +10,14 @@ import {
   CandleRepository,
   SymbolRepository,
 } from '@crypto-analyzer/data-access';
-import { EmaCrossStrategy, type EmaCrossParams } from '@crypto-analyzer/strategy';
+import { EmaCrossStrategy, MeanReversionStrategy, type EmaCrossParams } from '@crypto-analyzer/strategy';
 
 export interface BacktestRequest extends BacktestConfig {
   exchange: string;
   from: number;
   to: number;
   aggregateFrom?: '1m';
-  strategy: { id: 'ema-cross' } & Omit<EmaCrossParams, 'timeframe'>;
+  strategy: ({ id: 'ema-cross' } & Omit<EmaCrossParams, 'timeframe'>) | { id: 'mean-reversion' };
 }
 
 @Injectable()
@@ -69,13 +69,15 @@ export class BacktestService {
     }
     const first = candles[0];
     const last = candles[candles.length - 1];
-    const ema = new EmaCrossStrategy({
-      timeframe, fast: strategy.fast, slow: strategy.slow,
-      marketRegimeFilter: strategy.marketRegimeFilter, atrStop: strategy.atrStop,
-    });
-    if (!first || !last || candles.length <= ema.minimumEntryHistory) {
+    const model = strategy.id === 'mean-reversion'
+      ? new MeanReversionStrategy({ timeframe })
+      : new EmaCrossStrategy({
+          timeframe, fast: strategy.fast, slow: strategy.slow,
+          marketRegimeFilter: strategy.marketRegimeFilter, atrStop: strategy.atrStop,
+        });
+    if (!first || !last || candles.length <= model.minimumEntryHistory) {
       throw new UnprocessableEntityException(
-        `At least ${ema.minimumEntryHistory + 1} candles are required for this EMA configuration`,
+        `At least ${model.minimumEntryHistory + 1} candles are required for this strategy`,
       );
     }
     if (candles.length <= (request.warmupCandles ?? 0)) {
@@ -95,11 +97,10 @@ export class BacktestService {
     }
 
     const result = runBacktest(request.execution ? {
-      id: ema.id,
-      params: ema.params,
-      // Paper records the raw crossover. The simulator decides whether the current position permits it.
-      onCandle: (context) => ema.evaluateCandles(context.candles(timeframe, ema.historyLength), context.symbol),
-    } : ema, candles, request);
+      id: model.id,
+      params: model.params,
+      onCandle: (context) => model.evaluateCandles(context.candles(timeframe, model.historyLength), context.symbol),
+    } : model, candles, request);
     return {
       parameters: request,
       candleCount: candles.length,
