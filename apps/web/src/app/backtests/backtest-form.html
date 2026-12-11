@@ -1,6 +1,6 @@
 <form class="panel" (ngSubmit)="start()" aria-labelledby="backtest-form-heading">
   <h2 id="backtest-form-heading">New backtest</h2>
-  <p class="hint">EMA crossover on stored candles. Fills happen at the next candle's open, with fees and slippage.</p>
+  <p class="hint">EMA crossover on stored candles with the paper bot's stops and risk limits.</p>
 
   <div class="fields">
     <label>
@@ -42,6 +42,14 @@
     <label>
       Initial balance
       <input name="cash" type="number" min="1" step="100" [ngModel]="initialCash()" (ngModelChange)="initialCash.set(+$event)" />
+    </label>
+    <label>
+      Risk profile
+      <select name="riskProfile" [ngModel]="riskProfile()" (ngModelChange)="riskProfile.set($event)">
+        <option value="">Current paper profile</option>
+        <option value="conservative">Conservative</option>
+        <option value="aggressive">Aggressive</option>
+      </select>
     </label>
   </div>
 

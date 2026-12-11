@@ -44,6 +44,7 @@ export class BacktestForm {
   protected readonly takerFeePct = signal(DEFAULT_FORM.takerFeePct);
   protected readonly slippagePct = signal(DEFAULT_FORM.slippagePct);
   protected readonly initialCash = signal(DEFAULT_FORM.initialCash);
+  protected readonly riskProfile = signal(DEFAULT_FORM.riskProfile);
 
   protected readonly submitting = signal(false);
   protected readonly serverError = signal<string | null>(null);
@@ -60,6 +61,7 @@ export class BacktestForm {
     takerFeePct: this.takerFeePct(),
     slippagePct: this.slippagePct(),
     initialCash: this.initialCash(),
+    riskProfile: this.riskProfile(),
   }));
   protected readonly errors = computed(() => validateForm(this.value()));
   protected readonly source = computed(() => sourceTimeframe(this.value()));

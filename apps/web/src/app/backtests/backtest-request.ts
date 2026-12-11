@@ -1,4 +1,4 @@
-import { TIMEFRAMES, timeframeToMs, type Timeframe } from '@crypto-analyzer/core';
+import { PAPER_REFERENCE_CAPITAL, PAPER_SPOT_FEES, TIMEFRAMES, timeframeToMs, type RiskProfileId, type Timeframe } from '@crypto-analyzer/core';
 
 /** Same ceiling as the worker; a longer period would be rejected there. */
 export const MAX_BACKTEST_CANDLES = 20_000;
@@ -16,6 +16,7 @@ export interface BacktestFormValue {
   takerFeePct: number;
   slippagePct: number;
   initialCash: number;
+  riskProfile: RiskProfileId | '';
 }
 
 export const DEFAULT_FORM: BacktestFormValue = {
@@ -25,9 +26,10 @@ export const DEFAULT_FORM: BacktestFormValue = {
   aggregate: false,
   fast: 12,
   slow: 26,
-  takerFeePct: 0.1,
-  slippagePct: 0.05,
-  initialCash: 10_000,
+  takerFeePct: PAPER_SPOT_FEES.takerFee * 100,
+  slippagePct: PAPER_SPOT_FEES.slippage * 100,
+  initialCash: PAPER_REFERENCE_CAPITAL,
+  riskProfile: '',
 };
 
 export const TIMEFRAME_OPTIONS: readonly Timeframe[] = TIMEFRAMES;
@@ -74,6 +76,7 @@ export function toBacktestBody(form: BacktestFormValue, now = Date.now()) {
     symbol: form.symbol.trim(),
     timeframe: form.timeframe,
     ...(form.aggregate ? { aggregateFrom: '1m' as const } : {}),
+    ...(form.riskProfile ? { riskProfile: form.riskProfile } : {}),
     from: new Date(from).toISOString(),
     to: new Date(to).toISOString(),
     strategy: { id: 'ema-cross' as const, fast: form.fast, slow: form.slow },

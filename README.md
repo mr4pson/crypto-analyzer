@@ -174,6 +174,13 @@ Invoke-RestMethod "$control/profile/history?limit=20" -Headers $headers
 Open **Backtests** in the web app to browse saved runs, check their statuses
 and open a run's parameters, metrics and trades.
 
+New backtests use the paper bot's spot execution rules (`spot-v1`). These
+include position sizing from stop risk, cash and exposure limits, stop fills,
+the UTC daily loss halt and the drawdown limit. The run saves the effective
+profile and rule version. Select a profile explicitly or use the current paper
+profile as of submission. The default 1,000 quote units, 0.1% taker fee and
+0.05% slippage match the paper bot.
+
 With candle history loaded for the selected market, send a request to the worker.
 Use UTC timestamps and choose an exclusive end time. The example uses the
 OKX BTC/USDT history verified in the project work log.
@@ -186,7 +193,8 @@ $backtest = @{
   from = '2026-12-08T20:29:00Z'
   to = '2026-12-10T20:28:00Z'
   strategy = @{ id = 'ema-cross'; fast = 12; slow = 26 }
-  initialCash = 10000
+  riskProfile = 'conservative'
+  initialCash = 1000
   positionFraction = 1
   fees = @{ takerFee = 0.001; slippage = 0.0005 }
 } | ConvertTo-Json
@@ -212,6 +220,12 @@ makes an accepted run fail. Timestamps use Unix milliseconds. Expectancy uses
 the quote currency, Sharpe is calculated per candle with a zero risk-free rate,
 and undefined metrics are returned as `null`. Fee and slippage inputs are
 fractions, so `0.001` represents 0.1% per fill.
+
+For a direct comparison with paper, replay the same ordered candle series and
+EMA warm-up from an empty portfolio, with one market and timeframe, the same
+balance, profile and fees, and the paper pause off. The bot can also share its
+cash and limits among several markets in one quote currency. A backtest
+models one market at a time and marks an open position at the final close.
 
 Set `aggregateFrom = '1m'` in the PowerShell request to build the chosen
 timeframe from stored minute candles. For example, use `timeframe = '5m'`,

@@ -11,7 +11,8 @@ import {
   Post,
 } from '@nestjs/common';
 import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
-import { TIMEFRAMES, timeframeToMs } from '@crypto-analyzer/core';
+import { getRiskProfileSpec, PAPER_REFERENCE_CAPITAL, PAPER_SPOT_FEES, RISK_PROFILES, SPOT_EXECUTION_VERSION, TIMEFRAMES, timeframeToMs } from '@crypto-analyzer/core';
+import { TradingRiskProfileRepository } from '@crypto-analyzer/data-access';
 import { z } from 'zod';
 import { BacktestService } from './backtest.service';
 
@@ -26,6 +27,7 @@ const body = z
     exchange: name.optional(),
     symbol: name,
     timeframe: z.enum(TIMEFRAMES),
+    riskProfile: z.enum(RISK_PROFILES).optional(),
     aggregateFrom: z.literal('1m').optional(),
     from: utcTimestamp,
     to: utcTimestamp,
@@ -44,13 +46,13 @@ const body = z
       .number()
       .positive()
       .max(Number.MAX_SAFE_INTEGER)
-      .default(10_000),
+      .default(PAPER_REFERENCE_CAPITAL),
     positionFraction: z.number().positive().max(1).default(1),
     fees: z.strictObject({
       makerFee: cost.default(0),
       takerFee: cost,
       slippage: cost,
-    }),
+    }).default(PAPER_SPOT_FEES),
   })
   .refine(({ from, to }) => to > from, {
     path: ['to'],
@@ -87,17 +89,24 @@ const body = z
 export class BacktestController {
   constructor(
     private readonly backtest: BacktestService,
+    private readonly riskProfiles: TradingRiskProfileRepository,
     @Inject(APP_ENV) private readonly env: AppEnv,
   ) {}
 
   @Post()
   @HttpCode(HttpStatus.ACCEPTED)
-  enqueue(@Body() raw: unknown) {
+  async enqueue(@Body() raw: unknown) {
     const { success, data, error } = body.safeParse(raw);
     if (!success) throw new BadRequestException(error.issues);
+    const { riskProfile, ...request } = data;
+    const profile = riskProfile ?? (await this.riskProfiles.status(this.env.TRADING_RISK_PROFILE)).profile;
     return this.backtest.enqueue({
-      ...data,
+      ...request,
       exchange: data.exchange ?? this.env.EXCHANGE,
+      execution: {
+        version: SPOT_EXECUTION_VERSION,
+        profile: getRiskProfileSpec(profile, this.env.PAPER_MAX_DRAWDOWN_PCT),
+      },
     });
   }
 

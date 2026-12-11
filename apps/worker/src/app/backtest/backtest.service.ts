@@ -87,15 +87,13 @@ export class BacktestService {
       );
     }
 
-    const result = runBacktest(
-      new EmaCrossStrategy({
-        timeframe,
-        fast: strategy.fast,
-        slow: strategy.slow,
-      }),
-      candles,
-      request,
-    );
+    const ema = new EmaCrossStrategy({ timeframe, fast: strategy.fast, slow: strategy.slow });
+    const result = runBacktest(request.execution ? {
+      id: ema.id,
+      params: ema.params,
+      // Paper records the raw crossover. The simulator decides whether the current position permits it.
+      onCandle: (context) => ema.evaluateCandles(context.candles(timeframe, strategy.slow + 2), context.symbol),
+    } : ema, candles, request);
     return {
       parameters: request,
       candleCount: candles.length,

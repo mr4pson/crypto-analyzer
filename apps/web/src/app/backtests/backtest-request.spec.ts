@@ -38,7 +38,7 @@ describe('toBacktestBody', () => {
       from: '2026-12-10T03:00:00.000Z',
       to: '2026-12-11T03:00:00.000Z',
       strategy: { id: 'ema-cross', fast: 12, slow: 26 },
-      initialCash: 10_000,
+      initialCash: 1000,
       positionFraction: 1,
       fees: { makerFee: 0, takerFee: 0.001, slippage: 0.0005 },
     });

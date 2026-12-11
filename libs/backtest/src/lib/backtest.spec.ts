@@ -1,4 +1,4 @@
-import type { Candle } from '@crypto-analyzer/core';
+import { getRiskProfileSpec, PAPER_SPOT_FEES, SPOT_EXECUTION_VERSION, type Candle } from '@crypto-analyzer/core';
 import type { Strategy } from '@crypto-analyzer/strategy';
 import { runBacktest } from './backtest';
 
@@ -107,5 +107,40 @@ describe('runBacktest', () => {
       expectancy: null,
       sharpePerBar: null,
     });
+  });
+});
+
+describe('spot-v1 execution', () => {
+  const start = Date.UTC(2026, 11, 10, 23, 54);
+  const tape = (gapPrice: number) => [100, 100, gapPrice, 100, 100, 100, 100, 101].map((open, index) => ({
+    openTime: start + index * 60_000, open, high: open, low: open, close: open, volume: 1,
+  }));
+  const entries: Strategy = {
+    id: 'repeated-entry',
+    params: {},
+    onCandle: ({ symbol, position, now }) => ({
+      symbol, action: position && now !== start + 60_000 ? 'close_long' : 'open_long', reason: 'test',
+    }),
+  };
+  const config = (maxDrawdownPct: number) => ({
+    ...base,
+    fees: PAPER_SPOT_FEES,
+    execution: { version: SPOT_EXECUTION_VERSION, profile: getRiskProfileSpec('conservative', maxDrawdownPct) },
+  });
+
+  it('fills a gap stop, blocks entries on that UTC day and resumes after midnight', () => {
+    const result = runBacktest(entries, tape(87), config(5));
+    expect(result.fillCount).toBe(4);
+    expect(result.rejections).toMatchObject({ daily_loss_limit: 3, position_stopped: 1 });
+    expect(result.trades[0]).toMatchObject({ exitTime: start + 120_000, exitPrice: 86.9565, exitReason: 'stop_loss' });
+    expect(result.trades[1]).toMatchObject({ entryTime: start + 360_000, exitReason: 'signal' });
+  });
+
+  it('keeps blocking entries after the UTC day rolls over when drawdown alone exceeds the limit', () => {
+    const result = runBacktest(entries, tape(94), config(1));
+    expect(result.fillCount).toBe(2);
+    expect(result.rejections).toMatchObject({ drawdown_limit: 5 });
+    expect(result.rejections?.daily_loss_limit).toBeUndefined();
+    expect(result.finalEquity).toBeCloseTo(1000 + result.trades[0].pnl, 10);
   });
 });

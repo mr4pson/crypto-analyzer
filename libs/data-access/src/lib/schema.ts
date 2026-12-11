@@ -1,5 +1,5 @@
 import type { ColumnType, Generated } from 'kysely';
-import type { BacktestRunStatus, RiskProfileId, Side, SignalAction, Timeframe } from '@crypto-analyzer/core';
+import type { BacktestRunStatus, RiskProfileId, Side, SignalAction, SpotRejectionReason, Timeframe } from '@crypto-analyzer/core';
 
 export interface SymbolsTable {
   id: Generated<number>;
@@ -65,20 +65,7 @@ export interface PaperFillsTable {
   execution_reason: Generated<'signal' | 'stop_loss'>;
 }
 
-export type PaperRejectionReason =
-  | 'invalid_market_price'
-  | 'unsupported_market'
-  | 'unsupported_action'
-  | 'position_already_open'
-  | 'no_open_position'
-  | 'position_stopped'
-  | 'manual_pause'
-  | 'daily_loss_limit'
-  | 'drawdown_limit'
-  | 'position_limit'
-  | 'exposure_limit'
-  | 'insufficient_cash'
-  | 'position_too_small';
+export type PaperRejectionReason = SpotRejectionReason;
 
 export interface PaperRejectionsTable {
   candle_event_id: number;

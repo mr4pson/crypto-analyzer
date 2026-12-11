@@ -5,7 +5,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import type { BacktestRunStatus, Candle, FeeModel, Timeframe } from '@crypto-analyzer/core';
+import type { BacktestRunStatus, Candle, FeeModel, RiskProfileSpec, Timeframe } from '@crypto-analyzer/core';
 import { EMPTY, Subject, catchError, combineLatest, startWith, switchMap } from 'rxjs';
 import { BacktestChart } from './backtest-chart';
 import { backtestStatus } from './backtest-status';
@@ -25,6 +25,7 @@ interface BacktestDetailResponse {
     strategy: { fast: number; slow: number };
     initialCash: number;
     fees: FeeModel;
+    execution?: { version: string; profile: RiskProfileSpec };
   };
   returnPct?: number;
   maxDrawdownPct?: number;

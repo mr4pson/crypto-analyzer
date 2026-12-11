@@ -6,9 +6,9 @@ import {
   type OnApplicationBootstrap,
 } from '@nestjs/common';
 import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
+import { PAPER_REFERENCE_CAPITAL } from '@crypto-analyzer/core';
 import { PaperExecutionRepository } from '@crypto-analyzer/data-access';
 import { PaperSignalService } from './paper-signal.service';
-import { createPaperFillSimulator, PAPER_REFERENCE_CAPITAL } from './simulate-paper-fill';
 
 const INTERVAL_MS = 1_000;
 const MAX_EVENTS_PER_POLL = 50;
@@ -59,7 +59,6 @@ export class PaperExecutionWorker implements OnApplicationBootstrap, BeforeAppli
       // Store the decision before advancing so the next candle can use it after a restart.
       await this.signals.evaluate(String(next.id), next.event);
       await this.execution.settle(next.id, {
-        createSimulator: createPaperFillSimulator,
         initialCapital: PAPER_REFERENCE_CAPITAL,
         defaultProfile: this.env.TRADING_RISK_PROFILE,
         conservativeDrawdownPct: this.env.PAPER_MAX_DRAWDOWN_PCT,

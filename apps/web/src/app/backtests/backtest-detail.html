@@ -78,6 +78,10 @@
         <div><dt>Candle source</dt><dd>Aggregated from {{ source }}</dd></div>
       }
       <div><dt>Initial balance</dt><dd>{{ detail.parameters.initialCash | number:'1.2-2' }}</dd></div>
+      @if (detail.parameters.execution; as execution) {
+        <div><dt>Risk profile</dt><dd>{{ execution.profile.label }}</dd></div>
+        <div><dt>Execution rules</dt><dd>{{ execution.version }}</dd></div>
+      }
       <div><dt>Taker fee</dt><dd>{{ detail.parameters.fees.takerFee * 100 | number:'1.2-2' }}%</dd></div>
       <div><dt>Slippage</dt><dd>{{ detail.parameters.fees.slippage * 100 | number:'1.2-2' }}%</dd></div>
       @if (detail.metrics; as metrics) {

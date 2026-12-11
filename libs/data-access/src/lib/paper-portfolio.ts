@@ -1,10 +1,6 @@
 import { sql } from 'kysely';
 import type { Db } from './database';
 
-export function paperQuote(symbol: string): string | undefined {
-  return /^[^/:]+\/([A-Z0-9]{1,32})$/i.exec(symbol)?.[1].toUpperCase();
-}
-
 export function paperDrawdownPct(equity: number, peakEquity: number): number {
   return (peakEquity - equity) / peakEquity * 100;
 }

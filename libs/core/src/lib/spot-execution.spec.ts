@@ -1,7 +1,10 @@
-import type { PaperFillSimulation } from '@crypto-analyzer/data-access';
-import { createPaperFillSimulator, simulatePaperFill } from './simulate-paper-fill';
+import { getRiskProfileSpec, type RiskProfileId } from './risk-profile';
+import { createSpotFillSimulator, type SpotFillSimulation } from './spot-execution';
 
-type Input = Parameters<PaperFillSimulation>[0];
+const createPaperFillSimulator = (id: RiskProfileId) => createSpotFillSimulator(getRiskProfileSpec(id));
+const simulatePaperFill = createPaperFillSimulator('conservative');
+
+type Input = Parameters<SpotFillSimulation>[0];
 
 function candle(open: number, low = open) {
   return { openTime: 60_000, open, high: open, low, close: open, volume: 1 };
