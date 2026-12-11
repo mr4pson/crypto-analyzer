@@ -1,13 +1,14 @@
-import { timeframeToMs, type Candle, type CandleClosedEvent, type SignalAction } from '@crypto-analyzer/core';
+import { getRiskProfileSpec, timeframeToMs, type Candle, type CandleClosedEvent, type RiskProfileId, type RiskProfileSpec, type SignalAction } from '@crypto-analyzer/core';
 import { sql, type Selectable, type SqlBool } from 'kysely';
 import type { Db } from './database';
 import { paperEntryControl } from './paper-entry-control.repository';
-import { openPaperEntries, paperDrawdownPct, paperQuote, refreshPaperPortfolio } from './paper-portfolio';
+import { paperDrawdownPct, paperQuote, refreshPaperPortfolio } from './paper-portfolio';
 import type { PaperFillsTable, PaperRejectionReason } from './schema';
+import { resolveTradingRiskProfile, tradingRiskProfileRow } from './trading-risk-profile.repository';
 
 type Fill = Omit<Selectable<PaperFillsTable>, 'candle_event_id' | 'signal_event_id' | 'symbol_id' | 'timeframe' | 'filled_at'>;
 type OpenPosition = Pick<Fill, 'price' | 'quantity' | 'fee' | 'stop_price'>;
-type Exposure = { positions: number; cost: number };
+type Exposure = { positions: number; cost: number; availableCash: number };
 type EntryRiskRejection = Extract<PaperRejectionReason, 'manual_pause' | 'daily_loss_limit' | 'drawdown_limit'>;
 const DAY_MS = timeframeToMs('1d');
 
@@ -52,8 +53,11 @@ export class PaperExecutionRepository {
 
   async settle(
     eventId: number,
-    { simulate, dailyLossLimit, initialCapital, maxDrawdownPct }: {
-      simulate: PaperFillSimulation; dailyLossLimit: number; initialCapital: number; maxDrawdownPct: number;
+    { createSimulator, initialCapital, defaultProfile, conservativeDrawdownPct }: {
+      createSimulator: (spec: RiskProfileSpec) => PaperFillSimulation;
+      initialCapital: number;
+      defaultProfile: RiskProfileId;
+      conservativeDrawdownPct: number;
     },
   ): Promise<void> {
     await this.db.transaction().setIsolationLevel('read committed').execute(async (transaction) => {
@@ -89,6 +93,11 @@ export class PaperExecutionRepository {
           .where('event_id', '=', signalId).executeTakeFirstOrThrow();
         const action = signal?.action ?? null;
 
+        // A successful profile switch takes effect before the next settlement can read the profile.
+        const profile = await tradingRiskProfileRow(transaction).forShare().executeTakeFirstOrThrow();
+        const spec = getRiskProfileSpec(resolveTradingRiskProfile(profile, defaultProfile), conservativeDrawdownPct);
+        const dailyLossLimit = initialCapital * spec.dailyLossFraction;
+
         const latest = await transaction.selectFrom('paper_fills')
           .select(['side', 'price', 'quantity', 'fee', 'stop_price'])
           .where('symbol_id', '=', candle.symbol_id)
@@ -112,16 +121,26 @@ export class PaperExecutionRepository {
             if (await this.checkDailyLoss(transaction, quote, dayStart, dailyLossLimit, eventId)) {
               entryRiskRejection = 'daily_loss_limit';
             } else {
-              const blocked = await transaction.selectFrom('paper_portfolios').select('quote')
-                .where('quote', '=', quote).where(hasReachedDrawdownLimit(maxDrawdownPct)).executeTakeFirst();
-              if (blocked) entryRiskRejection = 'drawdown_limit';
-              else exposure = await this.readExposure(transaction, quote);
+              const portfolio = await transaction.selectFrom('paper_portfolios')
+                .select(['initial_capital', 'realized_pnl', 'open_positions', 'open_cost'])
+                .select(hasReachedDrawdownLimit(spec.maxDrawdownPct).as('drawdown_limit_reached'))
+                .where('quote', '=', quote).executeTakeFirst();
+              if (Number(portfolio?.drawdown_limit_reached) === 1) {
+                entryRiskRejection = 'drawdown_limit';
+              } else {
+                const cost = Number(portfolio?.open_cost ?? 0);
+                exposure = {
+                  positions: portfolio?.open_positions ?? 0,
+                  cost,
+                  availableCash: Number(portfolio?.initial_capital ?? initialCapital) + Number(portfolio?.realized_pnl ?? 0) - cost,
+                };
+              }
             }
           }
         }
 
         const { candle: snapshot } = JSON.parse(candle.payload) as CandleClosedEvent;
-        const { fills, rejection } = simulate({ action, candle: snapshot, position, exposure, entryRiskRejection });
+        const { fills, rejection } = createSimulator(spec)({ action, candle: snapshot, position, exposure, entryRiskRejection });
         const market = { candle_event_id: eventId, symbol_id: candle.symbol_id, timeframe: candle.timeframe };
         const realizedPnlChanged = fills.some((fill) => fill.realized_pnl !== null);
         if (fills.length) {
@@ -183,16 +202,6 @@ export class PaperExecutionRepository {
       quote, day_start: dayStart, candle_event_id: eventId, realized_pnl: loss.realized_pnl,
     }).execute();
     return true;
-  }
-
-  private async readExposure(db: Db, quote: string): Promise<Exposure> {
-    const result = await openPaperEntries(db, quote)
-      .select((eb) => [
-        eb.fn.countAll().as('positions'),
-        sql<string | null>`sum(${eb.ref('entry.price')} * ${eb.ref('entry.quantity')} + ${eb.ref('entry.fee')})`.as('cost'),
-      ])
-      .executeTakeFirstOrThrow();
-    return { positions: Number(result.positions), cost: Number(result.cost ?? 0) };
   }
 
   async listPortfolios(limit: number, maxDrawdownPct: number) {

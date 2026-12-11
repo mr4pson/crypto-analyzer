@@ -4,3 +4,4 @@ export * from './lib/candle-closed-event';
 export * from './lib/aggregate-candles';
 export * from './lib/trading';
 export * from './lib/backtest-run';
+export * from './lib/risk-profile';

@@ -1,0 +1,89 @@
+<section class="panel" aria-labelledby="risk-profile-heading">
+  <header class="heading">
+    <div>
+      <h2 id="risk-profile-heading">Paper bot risk profile</h2>
+      <p class="muted">
+        Switch the sizing and loss limits for new paper entries. Open positions keep their stops.
+      </p>
+    </div>
+    @if (state(); as current) {
+      <p-tag [value]="current.spec.label" [severity]="current.profile === 'aggressive' ? 'warn' : 'success'" />
+    }
+  </header>
+
+  @if (state(); as current) {
+    @let target = targetSpec() ?? current.spec;
+    <div class="options" role="group" aria-label="Risk profile">
+      @for (option of current.availableProfiles; track option.id) {
+        <button
+          type="button"
+          class="option"
+          [class.selected]="target.id === option.id"
+          [class.aggressive]="option.id === 'aggressive'"
+          [attr.aria-pressed]="target.id === option.id"
+          [disabled]="saving()"
+          (click)="pick(option.id)"
+        >
+          <span class="option-title">
+            <strong>{{ option.label }}</strong>
+            @if (current.profile === option.id) {
+              <span class="badge">Active</span>
+            }
+          </span>
+          <span class="option-desc">{{ option.description }}</span>
+        </button>
+      }
+    </div>
+
+    <dl class="specs">
+      <div><dt>Leverage</dt><dd>{{ target.maxLeverage }}×</dd></div>
+      <div><dt>Shorts</dt><dd>{{ target.allowShorts ? 'Allowed' : 'Disabled (spot)' }}</dd></div>
+      <div><dt>Risk / trade</dt><dd>{{ target.riskFraction * 100 | number:'1.1-2' }}%</dd></div>
+      <div><dt>Stop distance</dt><dd>{{ target.stopDistance * 100 | number:'1.1-2' }}%</dd></div>
+      <div><dt>Max exposure</dt><dd>{{ target.maxExposureFraction * 100 | number:'1.0-0' }}%</dd></div>
+      <div><dt>Max positions</dt><dd>{{ target.maxPositions }}</dd></div>
+      <div><dt>Daily loss limit</dt><dd>{{ target.dailyLossFraction * 100 | number:'1.0-1' }}%</dd></div>
+      <div><dt>Drawdown entry halt</dt><dd>{{ target.maxDrawdownPct | number:'1.0-2' }}%</dd></div>
+    </dl>
+
+    @if (isChanging() && target.id === 'aggressive') {
+      <p class="warning" role="note">
+        Aggressive mode allows larger entries and a higher daily loss before it blocks new entries.
+      </p>
+    }
+
+    @if (isChanging()) {
+      <form class="switch-form" (ngSubmit)="apply()">
+        <label>
+          Control token
+          <input name="token" type="password" [ngModel]="token()" (ngModelChange)="token.set($event)"
+            [disabled]="saving()" autocomplete="off" />
+        </label>
+        <label>
+          Reason (optional)
+          <input name="reason" type="text" [ngModel]="reason()" (ngModelChange)="reason.set($event)"
+            [disabled]="saving()" maxlength="255" placeholder="e.g. Compare paper profiles" />
+        </label>
+        <p-button
+          type="submit"
+          [label]="'Switch to ' + target.label"
+          [severity]="target.id === 'aggressive' ? 'warn' : 'primary'"
+          [loading]="saving()"
+          [disabled]="!canSubmit()"
+        />
+      </form>
+    }
+
+    @if (error(); as msg) {
+      <p class="error" role="alert">{{ msg }}</p>
+    }
+    @if (savedMessage(); as msg) {
+      <p class="success" role="status">{{ msg }}</p>
+    }
+    @if (current.changedAt !== null) {
+      <p class="muted updated">Last changed {{ current.changedAt | date:'yyyy-MM-dd HH:mm':'UTC' }} UTC</p>
+    }
+  } @else {
+    <p class="error" role="alert">Could not load trading risk profile.</p>
+  }
+</section>

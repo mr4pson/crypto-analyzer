@@ -14,6 +14,7 @@ import { PaperExecutionRepository } from './paper-execution.repository';
 import { PaperEntryControlRepository } from './paper-entry-control.repository';
 import { PaperSignalRepository } from './paper-signal.repository';
 import { SymbolRepository } from './symbol.repository';
+import { TradingRiskProfileRepository } from './trading-risk-profile.repository';
 
 export const DB = Symbol('KYSELY_DB');
 const DB_URL = Symbol('DATABASE_URL');
@@ -74,6 +75,11 @@ export class DatabaseModule {
           useFactory: (db: Db) => new PaperEntryControlRepository(db),
           inject: [DB],
         },
+        {
+          provide: TradingRiskProfileRepository,
+          useFactory: (db: Db) => new TradingRiskProfileRepository(db),
+          inject: [DB],
+        },
         DbLifecycle,
       ],
       exports: [
@@ -85,6 +91,7 @@ export class DatabaseModule {
         PaperSignalRepository,
         PaperExecutionRepository,
         PaperEntryControlRepository,
+        TradingRiskProfileRepository,
       ],
     };
   }

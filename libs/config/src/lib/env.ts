@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { TIMEFRAMES } from '@crypto-analyzer/core';
+import { RISK_PROFILES, TIMEFRAMES } from '@crypto-analyzer/core';
 
 const bool = z
   .enum(['true', 'false', '1', '0'])
@@ -30,6 +30,9 @@ const schema = z
       .enum(['development', 'test', 'production'])
       .default('development'),
     TRADING_MODE: z.enum(['paper', 'live']).default('paper'),
+    TRADING_RISK_PROFILE: z.enum(RISK_PROFILES).default('conservative'),
+    /** Extra lock: live + aggressive requires an explicit opt-in flag. */
+    ALLOW_AGGRESSIVE_TRADING: bool.default(false),
     PAPER_SIGNALS_ENABLED: bool.default(false),
     PAPER_EXECUTION_ENABLED: bool.default(false),
     PAPER_MAX_DRAWDOWN_PCT: z.coerce.number().min(0.01).max(100).default(5),
@@ -69,6 +72,13 @@ const schema = z
           path: ['EXCHANGE_API_KEY'],
           message:
             'live mode requires EXCHANGE_API_KEY and EXCHANGE_API_SECRET',
+        });
+      }
+      if (env.TRADING_RISK_PROFILE === 'aggressive' && !env.ALLOW_AGGRESSIVE_TRADING) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['ALLOW_AGGRESSIVE_TRADING'],
+          message: 'TRADING_MODE=live with TRADING_RISK_PROFILE=aggressive requires ALLOW_AGGRESSIVE_TRADING=true',
         });
       }
     }

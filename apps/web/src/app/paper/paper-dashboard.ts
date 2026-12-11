@@ -5,8 +5,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Side, SignalAction, Timeframe } from '@crypto-analyzer/core';
 import { Button } from 'primeng/button';
 import { Tag } from 'primeng/tag';
-import { catchError, finalize, forkJoin, map, of } from 'rxjs';
+import { catchError, finalize, forkJoin, map, of, type Subscription } from 'rxjs';
 import { PaperPortfolioHistory } from './paper-portfolio-history';
+import { PaperRiskProfile, type RiskProfileResponse } from './paper-risk-profile';
 
 interface Portfolio {
   quote: string;
@@ -56,17 +57,19 @@ interface PaperData {
   fills: Fill[] | null;
   rejections: Rejection[] | null;
   control: Control | null;
+  riskProfile: RiskProfileResponse | null;
 }
 
 @Component({
   selector: 'app-paper-dashboard',
-  imports: [DatePipe, DecimalPipe, UpperCasePipe, Button, Tag, PaperPortfolioHistory],
+  imports: [DatePipe, DecimalPipe, UpperCasePipe, Button, Tag, PaperPortfolioHistory, PaperRiskProfile],
   templateUrl: './paper-dashboard.html',
   styleUrl: './paper-dashboard.scss',
 })
 export class PaperDashboard {
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
+  private refreshRequest?: Subscription;
   protected readonly data = signal<PaperData | null>(null);
   protected readonly loading = signal(false);
   protected readonly actionLabels: Record<SignalAction, string> = {
@@ -77,6 +80,7 @@ export class PaperDashboard {
     daily_loss_limit: 'Daily loss limit',
     drawdown_limit: 'Drawdown limit',
     exposure_limit: 'Exposure limit',
+    insufficient_cash: 'Insufficient paper cash',
     position_limit: 'Position limit',
     position_already_open: 'Position already open',
     no_open_position: 'No open position',
@@ -93,12 +97,23 @@ export class PaperDashboard {
 
   protected load(): void {
     if (this.loading()) return;
+    this.refresh();
+  }
+
+  protected onProfileSwitch(profile: RiskProfileResponse): void {
+    this.data.update((data) => data && { ...data, riskProfile: profile });
+    this.refresh();
+  }
+
+  private refresh(): void {
+    this.refreshRequest?.unsubscribe();
     this.loading.set(true);
-    forkJoin({
+    this.refreshRequest = forkJoin({
       portfolios: this.read('/portfolios', ({ portfolios }: { portfolios: Portfolio[] }) => portfolios),
       fills: this.read('/fills', ({ fills }: { fills: Fill[] }) => fills),
       rejections: this.read('/rejections', ({ rejections }: { rejections: Rejection[] }) => rejections),
       control: this.read('/control', (control: Control) => control),
+      riskProfile: this.read('/control/profile', (profile: RiskProfileResponse) => profile),
     }).pipe(
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.loading.set(false)),

@@ -1,16 +1,24 @@
-import type { PaperEntryControlRepository } from '@crypto-analyzer/data-access';
+import type { PaperEntryControlRepository, TradingRiskProfileRepository } from '@crypto-analyzer/data-access';
 import { BadRequestException, ForbiddenException, ServiceUnavailableException } from '@nestjs/common';
 import { PaperControlController } from './paper-control.controller';
 
 const token = 'test-control-token';
 const request = { paused: true };
 
-function setup(configuredToken = token) {
+function setup(configuredToken = token, tradingMode: 'paper' | 'live' = 'paper') {
   const repository = { setPaused: vi.fn(), history: vi.fn(), status: vi.fn() };
-  const controller = new PaperControlController(repository as unknown as PaperEntryControlRepository, {
-    PAPER_CONTROL_TOKEN: configuredToken,
-  });
-  return { controller, repository };
+  const riskProfiles = {
+    status: vi.fn().mockResolvedValue({ profile: 'conservative', changedAt: null }),
+    setProfile: vi.fn((profile: string) => Promise.resolve({ profile, changedAt: 1 })),
+    history: vi.fn(),
+  };
+  const controller = new PaperControlController(
+    repository as unknown as PaperEntryControlRepository,
+    riskProfiles as unknown as TradingRiskProfileRepository,
+    { PAPER_CONTROL_TOKEN: configuredToken, TRADING_RISK_PROFILE: 'conservative',
+      PAPER_MAX_DRAWDOWN_PCT: 4.25, TRADING_MODE: tradingMode },
+  );
+  return { controller, repository, riskProfiles };
 }
 
 describe('PaperControlController', () => {
@@ -37,5 +45,31 @@ describe('PaperControlController', () => {
     await controller.setPaused(bearer, { paused: true, reason: '  Review positions  ' });
     await controller.setPaused(bearer, { paused: false });
     expect(repository.setPaused.mock.calls).toEqual([[true, 'Review positions'], [false, null]]);
+  });
+
+  it('reads and switches the trading risk profile with token protection', async () => {
+    const { controller, riskProfiles } = setup();
+    const status = await controller.profileStatus();
+    expect(status.profile).toBe('conservative');
+    expect(status.availableProfiles.map((p) => p.id)).toEqual(['conservative', 'aggressive']);
+    expect(status.spec.maxDrawdownPct).toBe(4.25);
+    expect(status.availableProfiles.map((p) => p.maxDrawdownPct)).toEqual([4.25, 15]);
+
+    await expect(controller.setProfile(undefined, { profile: 'aggressive' })).rejects.toBeInstanceOf(ForbiddenException);
+    await expect(controller.setProfile(`Bearer ${token}`, { profile: 'yolo' })).rejects.toBeInstanceOf(BadRequestException);
+
+    const aggressive = await controller.setProfile(`Bearer ${token}`, { profile: 'aggressive', reason: '  Compare profiles  ' });
+    const conservative = await controller.setProfile(`Bearer ${token}`, { profile: 'conservative' });
+    expect(aggressive.spec.maxDrawdownPct).toBe(15);
+    expect(conservative.spec.maxDrawdownPct).toBe(4.25);
+    expect(riskProfiles.setProfile.mock.calls).toEqual([
+      ['aggressive', 'Compare profiles', 'conservative'], ['conservative', null, 'conservative'],
+    ]);
+  });
+
+  it('does not allow the paper profile endpoint to change settings in live mode', async () => {
+    const { controller, riskProfiles } = setup(token, 'live');
+    await expect(controller.setProfile(`Bearer ${token}`, { profile: 'aggressive' })).rejects.toBeInstanceOf(ForbiddenException);
+    expect(riskProfiles.setProfile).not.toHaveBeenCalled();
   });
 });

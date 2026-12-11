@@ -1,5 +1,5 @@
 import type { PaperFillSimulation } from '@crypto-analyzer/data-access';
-import { simulatePaperFill } from './simulate-paper-fill';
+import { createPaperFillSimulator, simulatePaperFill } from './simulate-paper-fill';
 
 type Input = Parameters<PaperFillSimulation>[0];
 
@@ -8,7 +8,7 @@ function candle(open: number, low = open) {
 }
 
 const enter: Input = {
-  action: 'open_long', candle: candle(100), position: undefined, exposure: { positions: 0, cost: 0 },
+  action: 'open_long', candle: candle(100), position: undefined, exposure: { positions: 0, cost: 0, availableCash: 1000 },
 };
 
 describe('simulatePaperFill', () => {
@@ -23,13 +23,13 @@ describe('simulatePaperFill', () => {
   });
 
   it('caps entries by remaining exposure and records rejections at either limit', () => {
-    const { fills: [buy] } = simulatePaperFill({ ...enter, exposure: { positions: 2, cost: 550 } });
+    const { fills: [buy] } = simulatePaperFill({ ...enter, exposure: { positions: 2, cost: 550, availableCash: 450 } });
     const cost = Number(buy.price) * Number(buy.quantity) + Number(buy.fee);
     expect(cost).toBeLessThanOrEqual(50);
     expect(cost).toBeCloseTo(50, 9);
-    expect(simulatePaperFill({ ...enter, exposure: { positions: 2, cost: 600 } }))
+    expect(simulatePaperFill({ ...enter, exposure: { positions: 2, cost: 600, availableCash: 400 } }))
       .toEqual({ fills: [], rejection: 'exposure_limit' });
-    expect(simulatePaperFill({ ...enter, exposure: { positions: 3, cost: 550 } }))
+    expect(simulatePaperFill({ ...enter, exposure: { positions: 3, cost: 550, availableCash: 450 } }))
       .toEqual({ fills: [], rejection: 'position_limit' });
   });
 
@@ -77,5 +77,38 @@ describe('simulatePaperFill', () => {
       .toMatchObject({ side: 'sell', execution_reason: 'signal' });
     expect(simulatePaperFill({ ...halted, action: null, candle: candle(95) }).fills[0])
       .toMatchObject({ side: 'sell', execution_reason: 'stop_loss' });
+  });
+
+  it('scales position size, exposure cap, and max positions under the aggressive profile', () => {
+    const aggressive = createPaperFillSimulator('aggressive');
+    const conservativeFill = simulatePaperFill(enter).fills[0];
+    const aggressiveFill = aggressive(enter).fills[0];
+    expect(Number(aggressiveFill.quantity)).toBeGreaterThan(Number(conservativeFill.quantity));
+
+    const atConservativeCap = { ...enter, exposure: { positions: 3, cost: 600, availableCash: 400 } };
+    expect(simulatePaperFill(atConservativeCap).rejection).toBe('position_limit');
+    expect(aggressive(atConservativeCap).fills).toHaveLength(1);
+    expect(aggressive({ ...enter, exposure: { positions: 4, cost: 900, availableCash: 100 } }).rejection)
+      .toBe('exposure_limit');
+  });
+
+  it('never sizes a spot entry above available cash after realized losses', () => {
+    const aggressive = createPaperFillSimulator('aggressive');
+    const exposure = { positions: 2, cost: 630, availableCash: 35 };
+    const { fills: [buy] } = aggressive({ ...enter, exposure });
+    const cost = Number(buy.price) * Number(buy.quantity) + Number(buy.fee);
+    expect(cost).toBeLessThanOrEqual(35);
+    expect(cost).toBeCloseTo(35, 9);
+    expect(aggressive({ ...enter, exposure: { ...exposure, availableCash: 0 } }))
+      .toEqual({ fills: [], rejection: 'insufficient_cash' });
+  });
+
+  it('keeps both stored and legacy stops when switching to aggressive', () => {
+    const aggressive = createPaperFillSimulator('aggressive');
+    const { fills: [position] } = simulatePaperFill(enter);
+    const input = { ...enter, position, action: null, candle: candle(101, 98) };
+    expect(aggressive(input).fills[0]).toMatchObject({ execution_reason: 'stop_loss', stop_price: position.stop_price });
+    expect(aggressive({ ...input, position: { ...position, stop_price: null } }).fills[0])
+      .toMatchObject({ execution_reason: 'stop_loss', stop_price: position.stop_price });
   });
 });

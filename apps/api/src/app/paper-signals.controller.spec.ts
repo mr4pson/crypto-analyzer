@@ -1,7 +1,9 @@
 import { BadRequestException } from '@nestjs/common';
+import { getRiskProfileSpec } from '@crypto-analyzer/core';
 import type {
   PaperExecutionRepository,
   PaperSignalRepository,
+  TradingRiskProfileRepository,
 } from '@crypto-analyzer/data-access';
 import { PaperSignalsController } from './paper-signals.controller';
 
@@ -25,10 +27,18 @@ function setup() {
   const res = {
     setHeader: (name: string, value: string) => void (headers[name] = value),
   };
+  const riskProfiles = {
+    status: async () => ({
+      profile: 'conservative',
+      spec: getRiskProfileSpec('conservative'),
+      changedAt: null,
+    }),
+  } as unknown as TradingRiskProfileRepository;
   const controller = new PaperSignalsController(
     {} as PaperSignalRepository,
     execution,
-    { PAPER_MAX_DRAWDOWN_PCT: 5 },
+    riskProfiles,
+    { PAPER_MAX_DRAWDOWN_PCT: 5, TRADING_RISK_PROFILE: 'conservative' },
   );
   return { controller, calls, headers, res };
 }

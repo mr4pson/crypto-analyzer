@@ -1,5 +1,5 @@
 import type { ColumnType, Generated } from 'kysely';
-import type { BacktestRunStatus, Side, SignalAction, Timeframe } from '@crypto-analyzer/core';
+import type { BacktestRunStatus, RiskProfileId, Side, SignalAction, Timeframe } from '@crypto-analyzer/core';
 
 export interface SymbolsTable {
   id: Generated<number>;
@@ -77,6 +77,7 @@ export type PaperRejectionReason =
   | 'drawdown_limit'
   | 'position_limit'
   | 'exposure_limit'
+  | 'insufficient_cash'
   | 'position_too_small';
 
 export interface PaperRejectionsTable {
@@ -130,6 +131,19 @@ export interface PaperPortfolioHistoryTable {
   peak_equity: number | string;
 }
 
+export interface TradingRiskProfileTable {
+  id: number;
+  profile: RiskProfileId;
+  changed_at: number | null;
+}
+
+export interface TradingRiskProfileHistoryTable {
+  id: Generated<number>;
+  profile: RiskProfileId;
+  changed_at: number;
+  reason: string | null;
+}
+
 export interface Database {
   symbols: SymbolsTable;
   candles: CandlesTable;
@@ -144,4 +158,6 @@ export interface Database {
   paper_entry_control: PaperEntryControlTable;
   paper_entry_control_history: PaperEntryControlHistoryTable;
   paper_portfolio_history: PaperPortfolioHistoryTable;
+  trading_risk_profile: TradingRiskProfileTable;
+  trading_risk_profile_history: TradingRiskProfileHistoryTable;
 }

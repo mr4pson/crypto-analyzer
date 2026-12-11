@@ -21,6 +21,7 @@
 
 <div class="paper-sections" [attr.aria-busy]="loading()">
   @if (data(); as page) {
+    <app-paper-risk-profile [state]="page.riskProfile" (switched)="onProfileSwitch($event)" />
     <section aria-labelledby="portfolios-heading">
       <h2 id="portfolios-heading">Portfolios</h2>
       @if (page.portfolios; as portfolios) {

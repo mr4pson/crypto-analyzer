@@ -8,4 +8,5 @@ export * from './lib/backtest-run.repository';
 export * from './lib/paper-signal.repository';
 export * from './lib/paper-execution.repository';
 export * from './lib/paper-entry-control.repository';
+export * from './lib/trading-risk-profile.repository';
 export * from './lib/database.module';

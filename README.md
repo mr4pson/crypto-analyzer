@@ -62,7 +62,8 @@ docker compose exec redis redis-cli XREVRANGE crypto-analyzer:candle.closed + - 
 ## Record paper signals
 
 Open **Paper** at `/paper` in the web app to review portfolios, recent executions,
-rejections, and manual pause status. Use **Refresh** to load the latest data.
+rejections, manual pause status, and the current risk profile. Use **Refresh** to
+load the latest data.
 **Portfolio history** charts the latest 240 saved equity and drawdown values
 for the selected currency. The valuation slider shows the figures at a
 specific point in time. History starts with the first candle valuation saved
@@ -83,18 +84,15 @@ To also simulate fills, set `PAPER_EXECUTION_ENABLED=true` and restart the worke
 The worker processes retained outbox candles and then follows new ones. Each
 signal is eligible only on the immediately following candle of the same market
 and timeframe. The worker uses that candle's open once the candle has closed.
-The model keeps one virtual long per market and timeframe. For each quote
-currency, the risk calculation starts from a fixed virtual capital of 1,000.
-An entry targets at most 0.5% loss at a stop 2% below the fill price, including
-the 0.1% taker fee and 0.05% adverse slippage on each side. Entry costs across
-open positions are capped at 60% of that capital, with at most three open
-positions per quote currency across exchanges and timeframes.
+The model keeps one virtual long per market and timeframe. Risk limits apply
+across exchanges and timeframes and use 1,000 units of reference capital per
+quote currency. Position sizing includes a 0.1% taker fee and 0.05% adverse
+slippage on each side. Entry cost also stays within the available paper cash.
 
-When a quote currency's net realized PnL for the UTC day reaches −20 (2% of
-the reference capital), the worker rejects new entries with `daily_loss_limit`
-until the next UTC day. Later profits do not reopen entries on the same day.
-EMA exits and stops still execute. The worker assigns PnL to the UTC date of
-the execution candle's opening timestamp.
+When the net realized loss reaches the active profile's daily threshold for a
+quote currency, the worker rejects new entries with `daily_loss_limit` until
+the next UTC day. EMA exits and stops still execute. The worker assigns PnL to
+the UTC date of the execution candle's opening timestamp.
 
 A missing candle expires an EMA signal. A stop remains active on the next
 available candle. An open below the stop uses the candle's open and can exceed
@@ -115,7 +113,7 @@ starts at the greater of the reference capital and the first saved valuation.
 On upgrade the worker initializes missing portfolios from saved fills and
 candles. Subsequent valuations retain that peak across restarts.
 
-`PAPER_MAX_DRAWDOWN_PCT` sets the per-currency limit and defaults to 5%.
+`PAPER_MAX_DRAWDOWN_PCT` sets the conservative profile's per-currency limit and defaults to 5%.
 The worker rejects new entries with `drawdown_limit` when the last saved
 valuation reaches the limit. Exits and stops continue, and entries can resume
 when a later valuation falls below the limit. The portfolio endpoint reports
@@ -142,6 +140,33 @@ Invoke-RestMethod $control
 Invoke-RestMethod $control -Method Put -Headers $headers -ContentType 'application/json' -Body '{"paused":true,"reason":"Review positions"}'
 Invoke-RestMethod "$control/history?limit=20" -Headers $headers
 Invoke-RestMethod $control -Method Put -Headers $headers -ContentType 'application/json' -Body '{"paused":false}'
+```
+
+### Switch the paper bot's risk profile
+
+Use the profile switcher on `/paper` with `PAPER_CONTROL_TOKEN`. Both profiles
+simulate long-only spot trades at 1×. The limits apply to new entries. Open
+positions keep their stops, and any existing daily halt or manual pause remains
+in effect.
+
+| Limit | Conservative | Aggressive |
+| --- | ---: | ---: |
+| Modeled risk per trade | 0.5% | 1.5% |
+| Stop distance | 2% | 2.5% |
+| Open exposure per quote currency | 60% | 90% |
+| Open positions per quote currency | 3 | 5 |
+| Daily realized loss halt | 2% | 5% |
+| Drawdown entry halt | 5% by default | 15% |
+
+`TRADING_RISK_PROFILE` sets the startup choice until the first successful switch
+to a different profile. MySQL stores that choice and the audit history. Set the
+same startup profile and conservative drawdown limit for both API and worker.
+Profile status is public. Switching and reading audit notes require the token.
+
+```powershell
+Invoke-RestMethod "$control/profile"
+Invoke-RestMethod "$control/profile" -Method Put -Headers $headers -ContentType 'application/json' -Body '{"profile":"aggressive","reason":"Compare paper profiles"}'
+Invoke-RestMethod "$control/profile/history?limit=20" -Headers $headers
 ```
 
 ## Run a backtest

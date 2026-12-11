@@ -316,6 +316,27 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable('paper_portfolio_history').execute();
     },
   },
+  '014_trading_risk_profile': {
+    async up(db: Kysely<unknown>) {
+      await db.schema.createTable('trading_risk_profile').ifNotExists()
+        .addColumn('id', 'integer', (c) => c.primaryKey())
+        .addColumn('profile', 'varchar(32)', (c) => c.notNull())
+        .addColumn('changed_at', 'bigint')
+        .addCheckConstraint('chk_trading_risk_profile_singleton', sql`id = 1`)
+        .execute();
+      await db.schema.createTable('trading_risk_profile_history').ifNotExists()
+        .addColumn('id', 'bigint', (c) => c.primaryKey().autoIncrement())
+        .addColumn('profile', 'varchar(32)', (c) => c.notNull())
+        .addColumn('changed_at', 'bigint', (c) => c.notNull())
+        .addColumn('reason', 'varchar(255)')
+        .execute();
+      await sql`INSERT INTO trading_risk_profile (id, profile) VALUES (1, 'conservative') ON DUPLICATE KEY UPDATE id = 1`.execute(db);
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.dropTable('trading_risk_profile_history').execute();
+      await db.schema.dropTable('trading_risk_profile').execute();
+    },
+  },
 };
 
 const provider: MigrationProvider = {

@@ -20,6 +20,8 @@ describe('parseEnv', () => {
   it('applies safe defaults (paper mode)', () => {
     const env = parseEnv({});
     expect(env.TRADING_MODE).toBe('paper');
+    expect(env.TRADING_RISK_PROFILE).toBe('conservative');
+    expect(env.ALLOW_AGGRESSIVE_TRADING).toBe(false);
     expect(env.ALLOW_LIVE_TRADING).toBe(false);
     expect(env.DATABASE_URL).toContain('mysql://');
     expect(env.MARKET_DATA_SUBSCRIPTIONS).toEqual([]);
@@ -68,5 +70,27 @@ describe('parseEnv', () => {
     expect(() =>
       parseEnv({ MARKET_DATA_SUBSCRIPTIONS: 'BTC/USDT@2m' }),
     ).toThrow(/MARKET_DATA_SUBSCRIPTIONS/);
+  });
+
+  it('allows aggressive profile in paper mode, and requires ALLOW_AGGRESSIVE_TRADING in live mode', () => {
+    expect(parseEnv({ TRADING_RISK_PROFILE: 'aggressive' }).TRADING_RISK_PROFILE).toBe('aggressive');
+    expect(() =>
+      parseEnv({
+        TRADING_MODE: 'live',
+        ALLOW_LIVE_TRADING: 'true',
+        EXCHANGE_API_KEY: 'k',
+        EXCHANGE_API_SECRET: 's',
+        TRADING_RISK_PROFILE: 'aggressive',
+      }),
+    ).toThrow(/ALLOW_AGGRESSIVE_TRADING/);
+    const liveAggressive = parseEnv({
+      TRADING_MODE: 'live',
+      ALLOW_LIVE_TRADING: 'true',
+      ALLOW_AGGRESSIVE_TRADING: 'true',
+      EXCHANGE_API_KEY: 'k',
+      EXCHANGE_API_SECRET: 's',
+      TRADING_RISK_PROFILE: 'aggressive',
+    });
+    expect(liveAggressive.TRADING_RISK_PROFILE).toBe('aggressive');
   });
 });

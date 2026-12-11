@@ -1,7 +1,13 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { RISK_PROFILE_SPECS } from '@crypto-analyzer/core';
 import { PaperDashboard } from './paper-dashboard';
+
+const riskProfile = {
+  profile: 'conservative', spec: RISK_PROFILE_SPECS.conservative, changedAt: null,
+  availableProfiles: Object.values(RISK_PROFILE_SPECS),
+};
 
 describe('PaperDashboard', () => {
   let http: HttpTestingController;
@@ -34,6 +40,7 @@ describe('PaperDashboard', () => {
       { ...market, openTime: time, action: 'open_long', reason: 'manual_pause' },
     ] });
     http.expectOne('/api/paper/control').flush({ paused: true, changedAt: time });
+    http.expectOne('/api/paper/control/profile').flush(riskProfile);
     await fixture.whenStable();
     http.expectOne('/api/paper/portfolios/USDT/history').flush({ points: [
       { eventId: '41', observedAt: time - 60_000, equity: 1000, drawdownPct: 0 },
@@ -43,6 +50,7 @@ describe('PaperDashboard', () => {
 
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Manual pause active');
+    expect(element.querySelector('app-paper-risk-profile')?.textContent).toContain('Conservative');
     expect(element.textContent).toContain('Drawdown limit reached');
     expect(element.querySelectorAll('app-paper-history-chart')).toHaveLength(2);
     expect(element.textContent).toContain('2026-12-10 23:51');
@@ -61,14 +69,18 @@ describe('PaperDashboard', () => {
       http.expectOne('/api/paper/fills').flush({ fills: [] });
       http.expectOne('/api/paper/rejections').flush({ rejections: [] });
       const control = http.expectOne('/api/paper/control');
+      const profile = http.expectOne('/api/paper/control/profile');
       if (controlAvailable) control.flush({ paused: false, changedAt: null });
       else control.flush('Unavailable', { status: 503, statusText: 'Service Unavailable' });
+      if (controlAvailable) profile.flush(riskProfile);
+      else profile.flush('Unavailable', { status: 503, statusText: 'Service Unavailable' });
     }
     respond(false);
     await fixture.whenStable();
 
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Could not load manual pause status.');
+    expect(element.textContent).toContain('Could not load trading risk profile.');
     expect(element.textContent).toContain('No paper executions yet.');
     const refresh = element.querySelector<HTMLButtonElement>('p-button button');
     if (!refresh) throw new Error('Refresh button was not rendered');

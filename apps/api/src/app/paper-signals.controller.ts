@@ -1,6 +1,7 @@
 import { APP_ENV, type AppEnv } from '@crypto-analyzer/config';
+import { getRiskProfileSpec } from '@crypto-analyzer/core';
 import { BadRequestException, Controller, Get, Inject, Param, Query, Res } from '@nestjs/common';
-import { PaperExecutionRepository, PaperSignalRepository } from '@crypto-analyzer/data-access';
+import { PaperExecutionRepository, PaperSignalRepository, TradingRiskProfileRepository } from '@crypto-analyzer/data-access';
 import { z } from 'zod';
 import { EXPORT_ROW_LIMIT, parsePortfolioExportQuery, parsePortfolioHistoryQuery, portfolioHistoryCsv } from './paper-history-query';
 import { parsePaperLimit } from './paper-list-query';
@@ -12,7 +13,8 @@ export class PaperSignalsController {
   constructor(
     private readonly paperSignals: PaperSignalRepository,
     private readonly execution: PaperExecutionRepository,
-    @Inject(APP_ENV) private readonly env: Pick<AppEnv, 'PAPER_MAX_DRAWDOWN_PCT'>,
+    private readonly riskProfiles: TradingRiskProfileRepository,
+    @Inject(APP_ENV) private readonly env: Pick<AppEnv, 'PAPER_MAX_DRAWDOWN_PCT' | 'TRADING_RISK_PROFILE'>,
   ) {}
 
   @Get('signals')
@@ -32,7 +34,9 @@ export class PaperSignalsController {
 
   @Get('portfolios')
   async portfolios(@Query() query: unknown) {
-    return { portfolios: await this.execution.listPortfolios(parsePaperLimit(query), this.env.PAPER_MAX_DRAWDOWN_PCT) };
+    const active = await this.riskProfiles.status(this.env.TRADING_RISK_PROFILE);
+    const { maxDrawdownPct } = getRiskProfileSpec(active.profile, this.env.PAPER_MAX_DRAWDOWN_PCT);
+    return { portfolios: await this.execution.listPortfolios(parsePaperLimit(query), maxDrawdownPct) };
   }
 
   @Get('portfolios/:quote/history')

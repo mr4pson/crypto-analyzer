@@ -7,6 +7,7 @@ import { runMigrations } from './migrations';
 import { PaperExecutionRepository } from './paper-execution.repository';
 import { refreshPaperPortfolio } from './paper-portfolio';
 import { SymbolRepository } from './symbol.repository';
+import { TradingRiskProfileRepository } from './trading-risk-profile.repository';
 
 const databaseUrl = process.env['MYSQL_INTEGRATION_URL'];
 const minute = 60_000;
@@ -197,6 +198,38 @@ it.skipIf(!databaseUrl)('values open paper positions from processed closes and p
       expect(await times({ from: 6 * minute })).toEqual([]);
     } finally {
       await trx.rollback().execute();
+    }
+  } finally {
+    await db.destroy();
+  }
+});
+
+it.skipIf(!databaseUrl)('persists and audits trading risk profile switches in MySQL', async () => {
+  if (!databaseUrl) throw new Error('MYSQL_INTEGRATION_URL is required');
+  const db = createDb(databaseUrl);
+  try {
+    await runMigrations(db);
+    const transaction = await db.startTransaction().execute();
+    try {
+      await transaction.updateTable('trading_risk_profile').set({ profile: 'conservative', changed_at: null })
+        .where('id', '=', 1).execute();
+      const repo = new TradingRiskProfileRepository(transaction);
+      const initial = await repo.status('aggressive');
+      expect(initial).toEqual({ profile: 'aggressive', changedAt: null });
+      const originalHistory = await repo.history(2);
+      expect(await repo.setProfile('aggressive', 'same as env default', 'aggressive')).toEqual(initial);
+      expect(await repo.history(2)).toEqual(originalHistory);
+
+      const switched = await repo.setProfile('conservative', 'integration test', 'aggressive');
+      expect(switched.profile).toBe('conservative');
+      expect(switched.changedAt).not.toBeNull();
+      expect(await new TradingRiskProfileRepository(transaction).status('aggressive')).toEqual(switched);
+      expect(await repo.setProfile('conservative', 'duplicate', 'aggressive')).toEqual(switched);
+      const history = await repo.history(2);
+      expect(history[0]).toMatchObject({ ...switched, reason: 'integration test' });
+      expect(history.slice(1)).toEqual(originalHistory.slice(0, 1));
+    } finally {
+      await transaction.rollback().execute();
     }
   } finally {
     await db.destroy();
