@@ -199,7 +199,10 @@ entry when absolute price change is at most 3% and directional efficiency
 is at most 0.08 over the last 168 completed price changes on the run's
 timeframe, ending at the signal candle. Use 169 warm-up candles to make
 the filter available from the first trading candle. Existing exit rules apply.
-See the [comparison by market regime](docs/REGIME_COMPARISON.md).
+To override the defaults through the API, supply
+`sidewaysFilter: { lookbackBars: 168, maxDrift: 0.03, maxEfficiency: 0.08 }`.
+For comparisons, use at least one more warm-up candle than the longest
+lookback in the comparison. See the [comparison by market regime](docs/REGIME_COMPARISON.md).
 
 For paper, set `PAPER_MARKET_REGIME_FILTER=true` and/or `PAPER_ATR_STOP=true`
 in `.env`, then restart the worker. Both flags default to false. The worker

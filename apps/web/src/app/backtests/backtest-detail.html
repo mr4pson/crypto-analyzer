@@ -86,7 +86,11 @@
         <div><dt>Market regime</dt><dd>Close above SMA 50</dd></div>
       }
       @if (detail.parameters.strategy.id === 'mean-reversion' && detail.parameters.strategy.sidewaysFilter) {
-        <div><dt>Market regime</dt><dd>Sideways filter (168 bars)</dd></div>
+        @let filter = detail.parameters.strategy.sidewaysFilter;
+        @let settings = filter === true ? defaultSidewaysFilter : filter;
+        <div><dt>Sideways filter</dt>
+          <dd>{{ settings.lookbackBars }} bars · {{ settings.maxDrift * 100 | number:'1.0-4' }}% drift · {{ settings.maxEfficiency | number:'1.0-4' }} efficiency</dd>
+        </div>
       }
       @if (detail.parameters.strategy.id !== 'mean-reversion' && detail.parameters.strategy.atrStop) {
         <div><dt>Stop distance</dt><dd>2 × ATR(14)</dd></div>

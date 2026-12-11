@@ -21,6 +21,14 @@ const name = z.string().trim().min(1).max(32);
 const utcTimestamp = z.iso.datetime().transform((value) => Date.parse(value));
 const cost = z.number().min(0).lt(1);
 const period = z.number().int().positive().max(2_000);
+const sidewaysFilter = z.union([
+  z.boolean(),
+  z.strictObject({
+    lookbackBars: z.number().int().positive().max(MAX_CANDLES - 2),
+    maxDrift: z.number().nonnegative(),
+    maxEfficiency: z.number().min(0).max(1),
+  }),
+]);
 const emaStrategy = z
   .strictObject({
     id: z.literal('ema-cross'),
@@ -45,7 +53,7 @@ const body = z
     to: utcTimestamp,
     strategy: z.discriminatedUnion('id', [
       emaStrategy,
-      z.strictObject({ id: z.literal('mean-reversion'), sidewaysFilter: z.boolean().optional() }),
+      z.strictObject({ id: z.literal('mean-reversion'), sidewaysFilter: sidewaysFilter.optional() }),
     ])
       .default({ id: 'ema-cross', fast: 12, slow: 26 }),
     initialCash: z

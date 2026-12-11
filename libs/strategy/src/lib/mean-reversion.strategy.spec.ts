@@ -1,4 +1,5 @@
 import { MeanReversionStrategy } from './mean-reversion.strategy';
+import { DEFAULT_SIDEWAYS_FILTER } from '@crypto-analyzer/core';
 
 const strategy = new MeanReversionStrategy({ timeframe: '1h' });
 const symbol = 'BTC/USDT';
@@ -39,4 +40,17 @@ it('allows an entry only after a full, sideways trailing window', () => {
 it('evaluates the exit even when history for the entry filter is unavailable', () => {
   const filtered = new MeanReversionStrategy({ timeframe: '1h', sidewaysFilter: true });
   expect(filtered.evaluateCandles(tape([...opens, 96, 102]), symbol)?.action).toBe('close_long');
+});
+
+it('keeps legacy true equivalent to the reference settings and applies each custom limit', () => {
+  const prefix = Array.from({ length: 148 }, (_, index) => index % 2 === 0 ? 98 : 100);
+  const history = tape([...prefix, ...opens, 96]);
+  const legacy = new MeanReversionStrategy({ timeframe: '1h', sidewaysFilter: true });
+  const custom = (change: Partial<typeof DEFAULT_SIDEWAYS_FILTER>) =>
+    new MeanReversionStrategy({ timeframe: '1h', sidewaysFilter: { ...DEFAULT_SIDEWAYS_FILTER, ...change } });
+  expect(custom({}).evaluateCandles(history, symbol)).toEqual(legacy.evaluateCandles(history, symbol));
+  expect(custom({ maxDrift: 0.015 }).evaluateCandles(history, symbol)).toBeNull();
+  expect(custom({ maxEfficiency: 0.001 }).evaluateCandles(history, symbol)).toBeNull();
+  expect(custom({ lookbackBars: 336 }).historyLength).toBe(337);
+  expect(custom({ lookbackBars: 336 }).evaluateCandles(history, symbol)).toBeNull();
 });

@@ -1,25 +1,25 @@
-import type { Candle, Signal, Timeframe } from '@crypto-analyzer/core';
+import { DEFAULT_SIDEWAYS_FILTER, type Candle, type SidewaysFilterSettings, type Signal, type Timeframe } from '@crypto-analyzer/core';
 import type { MarketContext, Strategy } from './strategy';
 
 const PERIOD = 20;
 const LOWER_BAND_DEVIATIONS = 2;
-const SIDEWAYS_PERIOD = 168;
-const MAX_DRIFT = 0.03;
-const MAX_EFFICIENCY = 0.08;
 
 export interface MeanReversionParams {
   timeframe: Timeframe;
-  sidewaysFilter?: boolean;
+  sidewaysFilter?: boolean | SidewaysFilterSettings;
 }
 
 /** Long-only recovery from the lower band, with an exit at the moving mean. */
 export class MeanReversionStrategy implements Strategy {
   readonly id = 'mean-reversion';
+  private readonly filter: Readonly<SidewaysFilterSettings> | undefined;
 
-  constructor(readonly params: Readonly<MeanReversionParams>) {}
+  constructor(readonly params: Readonly<MeanReversionParams>) {
+    this.filter = params.sidewaysFilter === true ? DEFAULT_SIDEWAYS_FILTER : params.sidewaysFilter || undefined;
+  }
 
   get minimumEntryHistory(): number {
-    return (this.params.sidewaysFilter ? SIDEWAYS_PERIOD : PERIOD) + 1;
+    return Math.max(PERIOD, this.filter?.lookbackBars ?? 0) + 1;
   }
 
   get historyLength(): number {
@@ -44,7 +44,7 @@ export class MeanReversionStrategy implements Strategy {
       return { symbol, action: 'close_long', reason: 'Price reached the 20-candle mean' };
     }
     if (previous <= priorBand.lower && current > previous && current > currentBand.lower && current < currentBand.mean) {
-      if (this.params.sidewaysFilter && !isSideways(candles)) return null;
+      if (this.filter && !isSideways(candles, this.filter)) return null;
       return { symbol, action: 'open_long', reason: 'Price recovered above the lower Bollinger Band' };
     }
     return null;
@@ -52,9 +52,9 @@ export class MeanReversionStrategy implements Strategy {
 }
 
 /** Uses a trailing window ending at the closed signal candle. */
-function isSideways(candles: readonly Candle[]): boolean {
-  if (candles.length <= SIDEWAYS_PERIOD) return false;
-  const tail = candles.slice(-(SIDEWAYS_PERIOD + 1));
+function isSideways(candles: readonly Candle[], { lookbackBars, maxDrift, maxEfficiency }: SidewaysFilterSettings): boolean {
+  if (candles.length <= lookbackBars) return false;
+  const tail = candles.slice(-(lookbackBars + 1));
   const first = tail[0].close;
   let previous = first;
   let path = 0;
@@ -65,7 +65,7 @@ function isSideways(candles: readonly Candle[]): boolean {
   }
   const ratio = previous / first;
   const efficiency = path > 0 ? Math.abs(Math.log(ratio)) / path : 0;
-  return Math.abs(ratio - 1) <= MAX_DRIFT && efficiency <= MAX_EFFICIENCY;
+  return Math.abs(ratio - 1) <= maxDrift && efficiency <= maxEfficiency;
 }
 
 function bands(closes: readonly number[]) {

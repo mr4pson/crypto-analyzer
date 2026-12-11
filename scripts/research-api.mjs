@@ -1,4 +1,5 @@
 import { setTimeout as delay } from 'node:timers/promises';
+import { isDeepStrictEqual } from 'node:util';
 
 export async function requestJson(url, init) {
   const response = await fetch(url, { ...init, signal: AbortSignal.timeout(15_000) });
@@ -32,7 +33,7 @@ export async function runResearchBacktest(api, settings) {
         || result.parameters?.warmupCandles !== settings.warmupCandles
         || result.parameters?.fees?.takerFee !== settings.fees.takerFee
         || result.parameters?.fees?.slippage !== settings.fees.slippage
-        || !Object.entries(settings.strategy).every(([key, value]) => result.parameters?.strategy?.[key] === value)
+        || !isDeepStrictEqual(result.parameters?.strategy, settings.strategy)
         || result.trades.some((trade) => trade.entryTime < firstFill || trade.exitTime >= to)) {
         throw new Error(`Unexpected data or parameters in run ${runId}`);
       }

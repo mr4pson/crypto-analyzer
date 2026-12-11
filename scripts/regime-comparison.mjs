@@ -8,6 +8,21 @@ const STRATEGIES = {
   meanReversion: { id: 'mean-reversion' },
 };
 const SIDEWAYS_STRATEGIES = { ...STRATEGIES, meanReversionSideways: { id: 'mean-reversion', sidewaysFilter: true } };
+const REFERENCE_FILTER = { lookbackBars: 168, maxDrift: 0.03, maxEfficiency: 0.08 };
+const SENSITIVITY_STRATEGIES = {
+  ...STRATEGIES,
+  ...Object.fromEntries(Object.entries({
+    reference: {},
+    window84: { lookbackBars: 84 },
+    window336: { lookbackBars: 336 },
+    drift015: { maxDrift: 0.015 },
+    drift060: { maxDrift: 0.06 },
+    efficiency004: { maxEfficiency: 0.04 },
+    efficiency016: { maxEfficiency: 0.16 },
+  }).map(([id, change]) => [
+    id, { id: 'mean-reversion', sidewaysFilter: { ...REFERENCE_FILTER, ...change } },
+  ])),
+};
 const COSTS = {
   standard: { makerFee: 0, takerFee: 0.001, slippage: 0.0005 },
   stress: { makerFee: 0, takerFee: 0.002, slippage: 0.001 },
@@ -21,6 +36,10 @@ const SAMPLES = new Map([
   ['causal-sideways', {
     from: Date.UTC(2025, 0, 6), weeks: 26, regimes: ['up', 'down', 'sideways', 'mixed'],
     strategies: SIDEWAYS_STRATEGIES, warmup: 169,
+  }],
+  ['sideways-sensitivity', {
+    from: Date.UTC(2024, 6, 1), weeks: 26, regimes: ['up', 'down', 'sideways', 'mixed'],
+    strategies: SENSITIVITY_STRATEGIES, warmup: 337,
   }],
 ]);
 const iso = (ms) => new Date(ms).toISOString();

@@ -5,7 +5,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import type { BacktestRunStatus, Candle, FeeModel, RiskProfileSpec, Timeframe } from '@crypto-analyzer/core';
+import { DEFAULT_SIDEWAYS_FILTER, type BacktestRunStatus, type Candle, type FeeModel, type RiskProfileSpec, type SidewaysFilterSettings, type Timeframe } from '@crypto-analyzer/core';
 import { EMPTY, Subject, catchError, combineLatest, startWith, switchMap } from 'rxjs';
 import { BacktestChart } from './backtest-chart';
 import { backtestStatus } from './backtest-status';
@@ -22,7 +22,7 @@ interface BacktestDetailResponse {
     aggregateFrom?: '1m';
     from: number;
     to: number;
-    strategy: { id: 'mean-reversion'; sidewaysFilter?: boolean }
+    strategy: { id: 'mean-reversion'; sidewaysFilter?: boolean | SidewaysFilterSettings }
       | { id?: 'ema-cross'; fast: number; slow: number; marketRegimeFilter?: boolean; atrStop?: boolean };
     warmupCandles?: number;
     initialCash: number;
@@ -56,6 +56,7 @@ interface BacktestDetailResponse {
   styleUrl: './backtests.scss',
 })
 export class BacktestDetail {
+  protected readonly defaultSidewaysFilter = DEFAULT_SIDEWAYS_FILTER;
   private readonly http = inject(HttpClient);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
