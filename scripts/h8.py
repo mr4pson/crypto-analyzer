@@ -18,7 +18,7 @@ WINDOW = 14*DAY
 SETTINGS = [(90, 2), (60, 2), (120, 2), (90, 1.5), (90, 2.5)]
 
 
-def load(root):
+def load(root, first=FIRST, end=END):
     data, hashes, short = {}, {}, {}
     for asset in ASSETS:
         item = {}
@@ -31,7 +31,7 @@ def load(root):
                 short[asset] = series["shortened"]
             item[name] = series["rows"]
         for name in ("perp", "spot", "mark"):
-            item[name], rates = validate(item[name], item["rates"], FIRST, END)
+            item[name], rates = validate(item[name], item["rates"], first, end)
         item["rates"] = rates
         data[asset] = item
     return data, hashes, short
@@ -103,8 +103,8 @@ def metrics(path):
                 drawdown=float((1-path/np.maximum.accumulate(path)).max()))
 
 
-def replay(data, trades, scale):
-    path = np.zeros((END-START)//DAY+1)
+def replay(data, trades, scale, start=START, end=END):
+    path = np.zeros((end-start)//DAY+1)
     path[0] = 1000
     cash = reserve = 1000.
     funding = turnover = 0.
@@ -137,7 +137,7 @@ def replay(data, trades, scale):
             reserve = min(reserve, worst, current-sum(abs(q)*d["mark"][t][3]*.01 for d, q, _ in legs))
             if current <= 0:
                 raise ValueError("depleted collateral")
-            path[(t-START)//DAY+1] += delta
+            path[(t-start)//DAY+1] += delta
         closed.append(current-cash)
         cash = current
     top = sum(sorted(closed, reverse=True)[:ceil(.05*len(closed))])
@@ -146,21 +146,21 @@ def replay(data, trades, scale):
                 top=top, positive=sum(p for p in closed if p > 0), without=sum(closed)-top)
 
 
-def hold(data, scale):
+def hold(data, scale, start=START, end=END):
     cost = .0015*scale
     value = 1000/(1+cost)
     path = [1000.]
-    for t in range(START+DAY, END+1, DAY):
-        path.append(value*np.mean([d["spot"][t][0]/d["spot"][START][0] for d in data.values()]))
+    for t in range(start+DAY, end+1, DAY):
+        path.append(value*np.mean([d["spot"][t][0]/d["spot"][start][0] for d in data.values()]))
     turnover = value+path[-1]
     path[-1] *= 1-cost
     return dict(**metrics(np.array(path)), turnover=float(turnover), costs=float(turnover*cost))
 
 
-def interval(values):
+def interval(values, start=START):
     blocks = defaultdict(list)
     for i, value in enumerate(values):
-        week = datetime.fromtimestamp((START+i*DAY)/1000, timezone.utc).isocalendar()[:2]
+        week = datetime.fromtimestamp((start+i*DAY)/1000, timezone.utc).isocalendar()[:2]
         blocks[week].append(value)
     pieces = [(sum(v), len(v)) for v in blocks.values()]
     rng = Random(20261212)
@@ -172,17 +172,17 @@ def interval(values):
     return [sum(values)/len(values), results[499], results[9499]]
 
 
-def evaluate(data, schedules, scale):
-    variants = [dict(length=l, threshold=z, **replay(data, trades, scale))
+def evaluate(data, schedules, scale, start=START, end=END, randomize=shuffle):
+    variants = [dict(length=l, threshold=z, **replay(data, trades, scale, start, end))
                 for (l, z), trades in zip(SETTINGS, schedules)]
     base = variants[0]
-    spot = hold(data, scale)
-    random = sorted([dict(seed=i, **replay(data, shuffle(schedules[0], i), scale)) for i in range(1, 201)],
+    spot = hold(data, scale, start, end)
+    random = sorted([dict(seed=i, **replay(data, randomize(schedules[0], i), scale, start, end)) for i in range(1, 201)],
                     key=lambda row: row["total"])
     median = random[99]
-    intervals = {"cash": interval(base["daily"])}
+    intervals = {"cash": interval(base["daily"], start)}
     for name, ctrl in [("spot", spot), ("median", median)]:
-        intervals[name] = interval([a-b for a, b in zip(base["daily"], ctrl["daily"], strict=True)])
+        intervals[name] = interval([a-b for a, b in zip(base["daily"], ctrl["daily"], strict=True)], start)
     s, h = base["sharpe"], spot["sharpe"]
     checks = dict(positive=base["avg"] > 0 and base["total"] > 0,
                   beatsCash=intervals["cash"][1] > 0,

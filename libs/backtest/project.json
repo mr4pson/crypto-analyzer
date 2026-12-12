@@ -102,6 +102,22 @@
       "executor": "nx:run-commands",
       "options": { "command": "python -B -m unittest discover -s scripts -p test_h8_capacity.py" }
     },
+    "h8-transfer-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h8_transfer.py" }
+    },
+    "h8-transfer-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h8_transfer_data.py" }
+    },
+    "h8-transfer": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h8_transfer.py" }
+    },
+    "h8-transfer-minutes": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h8_transfer_minutes.py" }
+    },
     "h8-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python scripts/h8_data.py" }

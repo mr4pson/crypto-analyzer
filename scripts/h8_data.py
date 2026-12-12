@@ -17,14 +17,14 @@ ROUTES = dict(spot="https://api.binance.com/api/v3/klines", perp=BASE+"klines",
               mark=BASE+"markPriceKlines", rates=BASE+"fundingRate")
 
 
-def fetch(folder, asset, name):
+def fetch(folder, asset, name, first=FIRST, end=END):
     get = run_path(str(Path(__file__).with_name("h4-okx-data.py")))["get"]
     path = folder / f"{asset}-{name}.json"
     symbol = asset+"USDT"
-    cursor = FIRST
+    cursor = first
     rows, urls, shortened = {}, [], {}
-    while cursor <= END+60000:
-        params = dict(symbol=symbol, startTime=cursor, endTime=END+60000, limit=1000)
+    while cursor <= end+60000:
+        params = dict(symbol=symbol, startTime=cursor, endTime=end+60000, limit=1000)
         if name != "rates":
             params["interval"] = "4h"
         url = ROUTES[name]+"?"+urlencode(params)
@@ -45,7 +45,7 @@ def fetch(folder, asset, name):
                     if name != "spot" or not t <= int(row[6]) < t+STEP or int(row[8]) <= 0:
                         raise ValueError("unexpected candle interval")
                     shortened[t] = int(row[6])
-            if not cursor <= t <= END+60000:
+            if not cursor <= t <= end+60000:
                 raise ValueError((asset, name, t, cursor))
             rows[t] = value
             cursor = t+1
