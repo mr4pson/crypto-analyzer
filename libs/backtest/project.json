@@ -46,6 +46,18 @@
       "executor": "nx:run-commands",
       "options": { "command": "node scripts/h5-coinbase-data.mjs" }
     },
+    "audit-minutes": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/audit_minutes.py" }
+    },
+    "research-audit-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_research_audit.py" }
+    },
+    "research-audit": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/research_audit.py" }
+    },
     "h9-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h9_data.py" }
