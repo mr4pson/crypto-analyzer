@@ -1,0 +1,635 @@
+{
+  "overlap": 4032,
+  "exact": 778,
+  "mismatches": {
+    "open": 3190,
+    "high": 535,
+    "low": 575,
+    "close": 216,
+    "volume": 143
+  },
+  "accepted": false,
+  "diagnostics": {
+    "apiOpenEqualsPreviousClose": 3960,
+    "onlyOpenDiffers": 1963,
+    "hourlyOpenDiffers": 274,
+    "maxOpenDifference": "2.55",
+    "sumAbsVolumeDifference": "1782.88",
+    "hoursAfterWarmup": 168,
+    "commonSales": 7,
+    "tradesOnlySales": 0,
+    "apiOnlySales": 0
+  },
+  "days": {
+    "2021-01-01": {
+      "trades": 17102,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "270.8388",
+      "sha256": "b2d1ac23deded0b7974417960c0915c8faf6590ac23e14aef50eb563631b3e4d"
+    },
+    "2021-01-02": {
+      "trades": 32829,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "156.0909",
+      "sha256": "8c4c05f6e2028cad1d8a576a5fa94032fad5f4cce46901132c3d962429d28562"
+    },
+    "2021-01-03": {
+      "trades": 91316,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "137.0672",
+      "sha256": "09c89c9e39d219a2b678a6ab6415dc2362f7284d6e241d318766144e0ca0f2b9"
+    },
+    "2021-01-04": {
+      "trades": 153034,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "60.416",
+      "sha256": "9a709f8fa90eb3e572bc5a030503bb9208bb6b5fada3c86b8c56699e812a51bc"
+    },
+    "2021-01-05": {
+      "trades": 100902,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "47.9692",
+      "sha256": "288c84ffe3b4fbb678016d09d74ccb07d148891c2d255dc257c5930c4a610902"
+    },
+    "2021-01-06": {
+      "trades": 75487,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "48.8902",
+      "sha256": "0dbe1ec419328753d3332bf07cc500a12cbd07400320d7c2b22fd8f194685055"
+    },
+    "2021-01-07": {
+      "trades": 48432,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "56.6845",
+      "sha256": "01816793859619085a5f85cdc969d87be0a8adc09c21ea70c930b2cf84103a44"
+    },
+    "2021-01-08": {
+      "trades": 68232,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "51.1270",
+      "sha256": "7e2e892c7b742e95131e099fb60497e51dc97ca0b00aaab25e1c029bcb5fe600"
+    },
+    "2021-01-09": {
+      "trades": 48134,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "88.0467",
+      "sha256": "c417f4365078d16e926f6776dedcca146944c84e7c6d8c90fec1c38b8fe8f4a7"
+    },
+    "2021-01-10": {
+      "trades": 72345,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "78.0030",
+      "sha256": "0ce2cb6bb363d698fe4af76d102810a0b7a140ab10b119e785397f64719b4f98"
+    },
+    "2021-01-11": {
+      "trades": 119131,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "44.8397",
+      "sha256": "8c9dd9773adca8590e76a65e4c4c300db26730ed7a7f6a5bd7dd74ddab45449e"
+    },
+    "2021-01-12": {
+      "trades": 71950,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "44.1391",
+      "sha256": "9429691807fe0b3dae1b766618fd4510c7bfaecbe54b3c235a4aa8416a4ea74d"
+    },
+    "2021-01-13": {
+      "trades": 57531,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "49.8754",
+      "sha256": "cb32b202134b93b99c971b08e3b0dfe7c49e2b3a473917a0c623452d1c74cc9e"
+    },
+    "2021-01-14": {
+      "trades": 54121,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "62.5870",
+      "sha256": "1926628d608caaa531e98da29fe8614081b1e7c7fc957bbd52468d48732b9cf5"
+    },
+    "2021-01-15": {
+      "trades": 65935,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "60.2238",
+      "sha256": "11faac78dcd35e271ec4f20f35ddf2b999cf62dc1cc6615b42245e372e508e16"
+    },
+    "2021-01-16": {
+      "trades": 54500,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "78.7422",
+      "sha256": "02c90e31916e4656944b824fe163e2df4f35920b4bfeea986b61ffbf7cb35c9a"
+    },
+    "2021-01-17": {
+      "trades": 49471,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "82.6335",
+      "sha256": "a3acc415d8e536287342e845b3dddedd9a170ed3ad294f6b14c9045631a07093"
+    },
+    "2021-01-18": {
+      "trades": 38823,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "102.0671",
+      "sha256": "fd6964d028e0226a66a61ac8505e7b97acec0f6061cd9e155a6719dce7833d8b"
+    },
+    "2021-01-19": {
+      "trades": 90564,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "41.4594",
+      "sha256": "bcbd2d401355b4ddbd7c209892cbdaabe7e73acd61acf58a1863e1c3bc3ccd84"
+    },
+    "2021-01-20": {
+      "trades": 86642,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "63.7728",
+      "sha256": "9a537fe42772263ae3bc73ed4b83eb8e4665b79600df86a63b383b82e6793b1e"
+    },
+    "2021-01-21": {
+      "trades": 88561,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "47.4422",
+      "sha256": "97e71e65563b7e71fb833d96da9421b15137d2016f7d63cab6502deceec669bf"
+    },
+    "2021-01-22": {
+      "trades": 62964,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "50.5128",
+      "sha256": "91711d55e23a3bef95699e7fce72b0a5bb3211092debcb05a64ba1d0a7fee79f"
+    },
+    "2021-01-23": {
+      "trades": 48125,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "115.7276",
+      "sha256": "c8cb9ffac53d1908f7fbabdbebc444ca4fbf9c3f7b3fe74a7442f8ef20792880"
+    },
+    "2021-01-24": {
+      "trades": 67511,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "97.2725",
+      "sha256": "25f37e91b984b6cedfdfff21ef54a393c7889dd1ff63c45319365274a70d2fc5"
+    },
+    "2021-01-25": {
+      "trades": 84030,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "49.3569",
+      "sha256": "47b3c83bef532dc107601d4ecd99991073f445ede1a9daea1cf31d6a0a41e2f4"
+    },
+    "2021-01-26": {
+      "trades": 82538,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "57.9641",
+      "sha256": "4a0da26d0101d29874457cbb6eb7545b1a49c42608476fe6a71b8015a799fbb1"
+    },
+    "2021-01-27": {
+      "trades": 95205,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "58.4490",
+      "sha256": "d221c33eb4b30df41e67ae23da3b6df45b65ed3fb73eea90e057ef69a2fe93b2"
+    },
+    "2021-01-28": {
+      "trades": 68530,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "88.1140",
+      "sha256": "d47dbafc815b6c1b38ea9b4997187c0c5a00292403de8d1e2e7b41cb4b87a039"
+    },
+    "2021-01-29": {
+      "trades": 102555,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "63.7686",
+      "sha256": "ee454509f260bdc6f3bebe5ac795dfa2179b6339c62c390a59798287aa873850"
+    },
+    "2021-01-30": {
+      "trades": 50268,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "89.7513",
+      "sha256": "9f7d0fc3398fb7d0dd978781e57479cf4b89fa5794565cc79ff665f728ab15e5"
+    },
+    "2021-01-31": {
+      "trades": 39407,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "130.8305",
+      "sha256": "25eb799fdf009709716d930a7f25cb99495011e6644c25b4d27bfa495c5a8339"
+    },
+    "2021-02-01": {
+      "trades": 43738,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "106.0509",
+      "sha256": "72f710b0c8bf71a7e800eef88b0c98d9cbfc0e63998f1d9ea54dc008ee2a68e8"
+    },
+    "2021-02-02": {
+      "trades": 95693,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "69.5833",
+      "sha256": "3cae33a7aed63fcdff67b605fce81dd6993ff2eedaff97398700c5ec11b3718b"
+    },
+    "2021-02-03": {
+      "trades": 83643,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "60.0663",
+      "sha256": "a6be69f52a09a2191d6658ac1869646ef91480b328fca219f8b67a3f8a8e6816"
+    },
+    "2021-02-04": {
+      "trades": 92492,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "52.2803",
+      "sha256": "414bababa94d91eb60d9c5969b1f9c32c51510baa98d3828dd4481eefdd4f4ea"
+    },
+    "2021-02-05": {
+      "trades": 70229,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "62.8469",
+      "sha256": "48dd17654fbde6667848b907cf0aaf0a68ec1c80c545f10f6909815db3cc96d5"
+    },
+    "2021-02-06": {
+      "trades": 55847,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "69.9472",
+      "sha256": "3cb2800d3b70dc7aa06dfebe08e3a5dea5bd0c3360be603a1f308d36de91a020"
+    },
+    "2021-02-07": {
+      "trades": 74592,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "79.6576",
+      "sha256": "5e9cd28dac2f94d72df3322d0024df9bdc08f3cc5c3669d5f0aa191f7888a526"
+    },
+    "2021-02-08": {
+      "trades": 82355,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "54.5719",
+      "sha256": "9afafcd119a639f4ac6e688e8d67690ad6dd526089ae78b8f9dbeb6a6ff4f0cf"
+    },
+    "2021-02-09": {
+      "trades": 54784,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "80.3309",
+      "sha256": "db9aa24114835a98b164c318d2a3e900e730b88941c5a563beb0d9df8405fa7e"
+    },
+    "2021-02-10": {
+      "trades": 58056,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "61.2944",
+      "sha256": "c174f1bc9c8b5a1865b1d1eeb33ec7dca49ba5ccdadb2457fe5aa935839d23aa"
+    },
+    "2021-02-11": {
+      "trades": 41897,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "105.4067",
+      "sha256": "e1c571e3a50afad3790d085014ca57ef52a0683564d13110403285ae64c30f8a"
+    },
+    "2021-02-12": {
+      "trades": 43870,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "98.6724",
+      "sha256": "e2fd0cbc9d7ccdf77f2941e9502ad166424f786edbd8c26d15e14183d9bc9efb"
+    },
+    "2021-02-13": {
+      "trades": 41595,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "112.4152",
+      "sha256": "35f647eb9f8b086f7508c1b2d40b7e139c4fab44eb2b44c4365e7db752961c99"
+    },
+    "2021-02-14": {
+      "trades": 30341,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "104.9272",
+      "sha256": "cf3d266dacd475a3d28cf289ac1119cd559555d4741e8f0ad6546a7608a14149"
+    },
+    "2021-02-15": {
+      "trades": 51389,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "111.6748",
+      "sha256": "cb48ec19459feee3433f68af2b0ee4514ef8b7b068fda6f822a15ff233f2108b"
+    },
+    "2021-02-16": {
+      "trades": 42142,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "117.0085",
+      "sha256": "ad8191fcca4a41a8c4a73777e837f13aa8aa836351452fca5d2ceef9114bd893"
+    },
+    "2021-02-17": {
+      "trades": 41321,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "76.7962",
+      "sha256": "b4852af0a9b49eed3f810d713db6ad7ee4ea3a05403e7e289a1904c941969d4e"
+    },
+    "2021-02-18": {
+      "trades": 41751,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "85.1762",
+      "sha256": "e7f7bd3f9df09268be1584c96ff5c5d1ba64e6b838217b6104739da135d7153d"
+    },
+    "2021-02-19": {
+      "trades": 32759,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "99.5054",
+      "sha256": "6c52543a2880cd5bcc12b65890fdf180e945d4cdf7ce81cdac7e1bd19cb81363"
+    },
+    "2021-02-20": {
+      "trades": 59827,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "108.5067",
+      "sha256": "1e40121c7ae004ba8b62242522eda50d45d07bf942757fac8059c009c1913e06"
+    },
+    "2021-02-21": {
+      "trades": 35734,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "101.4674",
+      "sha256": "ce9ffe17d151ea4da708157838b7f36d22549cc25100e04e50fe14d013b8c8c0"
+    },
+    "2021-02-22": {
+      "trades": 89162,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "103.5480",
+      "sha256": "707275a62c2e2c3d92d936be26f5bcce5c304a5cefecd47a5fea8a75d72ae6be"
+    },
+    "2021-02-23": {
+      "trades": 100945,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "60.1480",
+      "sha256": "2fc27eb686ce8446507edc2ee6547c44a1d362d3276deaef2cdbd065c0db900f"
+    },
+    "2021-02-24": {
+      "trades": 53586,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "66.9018",
+      "sha256": "38d915497b9e73b9f563a1b4d2cbbdfbec1e691df1b68c291e3b6b1b989f7b30"
+    },
+    "2021-02-25": {
+      "trades": 43126,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "65.2435",
+      "sha256": "cef19b6bbcd4b72f0ff7181644f314fe00c1f685505dee435dbe41c4338caf1c"
+    },
+    "2021-02-26": {
+      "trades": 51877,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "71.1422",
+      "sha256": "c48466e8a4fc1fb7f50938563d1b1e5140c48d7eded6167032d92740a8c4849e"
+    },
+    "2021-02-27": {
+      "trades": 36849,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "80.9999",
+      "sha256": "f7f134ea110f9c7d1df797525975e18e6620646bea39e817da7dec51e6a2c9b4"
+    },
+    "2021-02-28": {
+      "trades": 56206,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "85.0485",
+      "sha256": "134b4cdc177f027e2a219ce11348314249c5310cd1c45f5fe32c7f19a690a1f4"
+    },
+    "2021-03-01": {
+      "trades": 39120,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "86.9667",
+      "sha256": "6af7ecc9253beb91bb08f0e1cfa7b6124cd7dd3c9c6f205174d675ecdae74b30"
+    },
+    "2021-03-02": {
+      "trades": 46621,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "95.4867",
+      "sha256": "3a2e2b84d0809651e305096d56466eb40d9b8ae87749227679131d0eb6e54e65"
+    },
+    "2021-03-03": {
+      "trades": 41192,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "110.4591",
+      "sha256": "613e5a5ce747d7d47b4fed45599c7b7eb9236272f3daa418b88600d0009355bb"
+    },
+    "2021-03-04": {
+      "trades": 42549,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "73.7087",
+      "sha256": "6c0d09aba4d864d36dd8dd54473aa7fabe8412e503c1748ed4107ee2b249a5a5"
+    },
+    "2021-03-05": {
+      "trades": 40086,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "95.5827",
+      "sha256": "4892663ecd8ddbccdc70ff1025df215000d7aa8bf7b567cd8c8e9e70d454261c"
+    },
+    "2021-03-06": {
+      "trades": 41380,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "132.9306",
+      "sha256": "cef8d74969ba3122940255ebe8134a0b94930c661184552c661b85ce16b14116"
+    },
+    "2021-03-07": {
+      "trades": 40130,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "99.8665",
+      "sha256": "825c2263d71580e237ab46940e3ade83a1409fa644a0014535b9d36fd655388a"
+    },
+    "2021-03-08": {
+      "trades": 47785,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "88.9403",
+      "sha256": "e337d7c17f4fcbba812d6cbe333462696078e8a4f429eae6b6e915f8578db787"
+    },
+    "2021-03-09": {
+      "trades": 41124,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "108.5149",
+      "sha256": "bf6a1ea412cc2d4fe668312de5c572ab6feefbe92a4d2ad969607e7e6b677456"
+    },
+    "2021-03-10": {
+      "trades": 53001,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "103.2494",
+      "sha256": "272b515178ab07d563f9a794ef21f274171bc488fc3e433203e542bba1e785c8"
+    },
+    "2021-03-11": {
+      "trades": 46085,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "100.7449",
+      "sha256": "444aa93c5f94185b1c93e0ea8ce00715c7eaa81e0a17393f90637669a8a9ae5c"
+    },
+    "2021-03-12": {
+      "trades": 40434,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "131.6438",
+      "sha256": "333e88131fa4b2d17891efac74524b1040501f5538ffff13b0ece5fc4a660436"
+    },
+    "2021-03-13": {
+      "trades": 45095,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "126.1240",
+      "sha256": "78dbac682e14572a9fa9bc3d73cf17589d759c6c1c7f11c0ef110773c05e90c7"
+    },
+    "2021-03-14": {
+      "trades": 40864,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "95.7834",
+      "sha256": "3d27d498b042cde9384c168ff8ff20c923b916b87bb64642032045031b46ea87"
+    },
+    "2021-03-15": {
+      "trades": 54534,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "126.2439",
+      "sha256": "2b0954b13d2cb254a5cf9d9f1c5e6e154bc5c386e3c883251a215e8d9d7ca76b"
+    },
+    "2021-03-16": {
+      "trades": 36035,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "132.7939",
+      "sha256": "2e63ce3279689767f5f497702f1fd5d2f597819cf01f55d6964196e5804defc7"
+    },
+    "2021-03-17": {
+      "trades": 29152,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "124.6282",
+      "sha256": "b65e888287b6ab3d997dc8f0051a859d49022ac4fe1f6b26744f2c594d02a07c"
+    },
+    "2021-03-18": {
+      "trades": 29327,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "144.1121",
+      "sha256": "8673d7457a094fbb7fa04482e99d5f5365af31bf9f3eb2ae9b247e83699752c4"
+    },
+    "2021-03-19": {
+      "trades": 26430,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "194.7885",
+      "sha256": "1afb1ea77728c0eb66a9f0927dc8d13d07cd605bedc017c43a31ff30677f1d93"
+    },
+    "2021-03-20": {
+      "trades": 21734,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "153.2183",
+      "sha256": "c1535afdad9739a7ba38220225ab28a0133e0cad9859b5cf6c466b86a10e683b"
+    },
+    "2021-03-21": {
+      "trades": 22625,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "161.6788",
+      "sha256": "e60d972b3c77c7b59c898af3ed3c6ff1fdb4efe5703153f09df52f881fa07ac7"
+    },
+    "2021-03-22": {
+      "trades": 32391,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "214.3203",
+      "sha256": "dc43247ccab5958ef4ccdf576483d6ee8ae60d195de09e298797f957a9f380fa"
+    },
+    "2021-03-23": {
+      "trades": 26719,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "167.1064",
+      "sha256": "451077a158b70f4999df056f49e99b3832cc5ce595aeda8c11d1e43f633af859"
+    },
+    "2021-03-24": {
+      "trades": 38750,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "210.7372",
+      "sha256": "45dc977bfaf3eb27d1fed5c5c3269af3b81058031188ac79d938768331b6a402"
+    },
+    "2021-03-25": {
+      "trades": 29837,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "163.3512",
+      "sha256": "f117f34ddcd4e00466de48863006c3179252a071f292a792a9d746e4587aee6b"
+    },
+    "2021-03-26": {
+      "trades": 23177,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "151.5814",
+      "sha256": "becd66c94633f322c4e3642f8fb12d010fb74463cd487295b653d399638947ea"
+    },
+    "2021-03-27": {
+      "trades": 17850,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "242.1569",
+      "sha256": "14c0c0d103368d645926c5c55d2279316ad21263f3efb4cde1ba15f27b11462b"
+    },
+    "2021-03-28": {
+      "trades": 14885,
+      "reverse": true,
+      "empty": 0,
+      "maxGapSeconds": "230.1404",
+      "sha256": "0f78367e705c6e99f2f9021432da9ae11f96c30d4adeb49d883c2c78751a9495"
+    }
+  },
+  "candidateSha256": "1f5bca088dfcbc1e417ef5cbdb0718e7eca7862e67cbc2bee5b59a344f4999f5"
+}

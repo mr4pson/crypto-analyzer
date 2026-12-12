@@ -68,18 +68,23 @@ def summarize(rows):
     return counts(rows, BASE, 2022)
 
 
-def analyze(root):
+def load_series(root, symbol):
+    digest = sha256()
+    oi = [v[0] if v else None for v in series(root, symbol, KINDS[0], digest)]
+    bars = series(root, symbol, KINDS[1], digest)
+    return oi, bars, digest.hexdigest()
+
+
+def analyze(root, tapes=None):
     combined = {"event": [], "control": []}
     report = {}
     for symbol in SYMBOLS:
-        digest = sha256()
-        oi = [v[0] if v else None for v in series(root, symbol, KINDS[0], digest)]
-        bars = series(root, symbol, KINDS[1], digest)
+        oi, bars, digest = load_series(root, symbol) if tapes is None else tapes[symbol]
         checks = {d: compare_trades(root/trade_name(symbol, d), symbol, d, bars) for d in DATES}
         stats, events = coverage(hourly(bars), oi, symbol)
         first = next((i for i, row in enumerate(bars) if row), None)
         first_bar = datetime.fromtimestamp((START+first*STEP)/1000, timezone.utc).isoformat() if first is not None else None
-        report[symbol] = dict(stats, sha256=digest.hexdigest(), checks=checks,
+        report[symbol] = dict(stats, sha256=digest, checks=checks,
                               firstBar=first_bar, invalidBars=bars.count(None))
         for label, rows in events.items():
             report[symbol][label] = summarize(rows)
