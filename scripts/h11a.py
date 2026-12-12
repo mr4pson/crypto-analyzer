@@ -94,12 +94,12 @@ def coverage(hours, oi, symbol):
                 invalidHours=hours.count(None), eligible=eligible), events
 
 
-def counts(records):
-    years = {str(d.year): dict(raw=0, kept=0) for d in DAYS}
+def counts(records, base_time=BASE_TIME, final_year=DAYS[-1].year):
+    years = {str(y): dict(raw=0, kept=0) for y in range(base_time.year, final_year+1)}
     last = -24
     by_symbol = dict.fromkeys(SYMBOLS, 0)
     for hour, symbol in sorted(records):
-        year = years[str((BASE_TIME+timedelta(hours=hour)).year)]
+        year = years[str((base_time+timedelta(hours=hour)).year)]
         year["raw"] += 1
         if hour-last >= 24:
             last = hour

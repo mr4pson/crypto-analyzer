@@ -1,0 +1,195 @@
+{
+  "BTCUSDT": {
+    "selloff": {
+      "hours": 648,
+      "missing": 0
+    },
+    "ordinary": {
+      "hours": 16534,
+      "missing": 1
+    },
+    "possible": 17351,
+    "usable": 17182,
+    "invalidOI": 4,
+    "invalidHours": 1,
+    "eligible": true,
+    "sha256": "a5f6c316aa057746f9df266971888930076a9869746e54c63220814b53d5d50f",
+    "checks": {
+      "2021-01-15": {
+        "verified": true,
+        "volumeMatches": 288,
+        "trades": 288,
+        "bars": 288,
+        "tradesOnly": 0,
+        "barsOnly": 0,
+        "sha256": "44cffda9fd500cb8224a77ce9a15094509cc8458d8d5076845331796519176c3"
+      },
+      "2022-12-15": {
+        "verified": true,
+        "volumeMatches": 288,
+        "trades": 288,
+        "bars": 288,
+        "tradesOnly": 0,
+        "barsOnly": 0,
+        "sha256": "1cebef4dcb62b7f74db59eb18b9c967431ffbf4f19d842899d0ba3765d03b8b1"
+      }
+    },
+    "firstBar": "2021-01-01T00:00:00+00:00",
+    "invalidBars": 7,
+    "event": {
+      "raw": 172,
+      "kept": 129,
+      "bySymbol": {
+        "BTCUSDT": 129,
+        "ETHUSDT": 0
+      },
+      "years": {
+        "2021": {
+          "raw": 70,
+          "kept": 51
+        },
+        "2022": {
+          "raw": 102,
+          "kept": 78
+        }
+      },
+      "eligible": true
+    },
+    "control": {
+      "raw": 292,
+      "kept": 180,
+      "bySymbol": {
+        "BTCUSDT": 180,
+        "ETHUSDT": 0
+      },
+      "years": {
+        "2021": {
+          "raw": 181,
+          "kept": 106
+        },
+        "2022": {
+          "raw": 111,
+          "kept": 74
+        }
+      },
+      "eligible": true
+    }
+  },
+  "ETHUSDT": {
+    "selloff": {
+      "hours": 738,
+      "missing": 0
+    },
+    "ordinary": {
+      "hours": 14692,
+      "missing": 0
+    },
+    "possible": 17351,
+    "usable": 15430,
+    "invalidOI": 4,
+    "invalidHours": 1753,
+    "eligible": false,
+    "sha256": "8bfb312f43314d6e76ecf87c7a50948204ad3779753161a004e3cfb4262ab3a8",
+    "checks": {
+      "2021-01-15": {
+        "verified": false,
+        "volumeMatches": 0,
+        "trades": 288,
+        "bars": 0,
+        "tradesOnly": 288,
+        "barsOnly": 0,
+        "sha256": "11faac78dcd35e271ec4f20f35ddf2b999cf62dc1cc6615b42245e372e508e16"
+      },
+      "2022-12-15": {
+        "verified": true,
+        "volumeMatches": 288,
+        "trades": 288,
+        "bars": 288,
+        "tradesOnly": 0,
+        "barsOnly": 0,
+        "sha256": "93f534eae61c92461fa2e2cae555735d2e9621cfece60ee724206deaa648e0ef"
+      }
+    },
+    "firstBar": "2021-03-15T00:00:00+00:00",
+    "invalidBars": 21031,
+    "event": {
+      "raw": 171,
+      "kept": 125,
+      "bySymbol": {
+        "BTCUSDT": 0,
+        "ETHUSDT": 125
+      },
+      "years": {
+        "2021": {
+          "raw": 83,
+          "kept": 60
+        },
+        "2022": {
+          "raw": 88,
+          "kept": 65
+        }
+      },
+      "eligible": true
+    },
+    "control": {
+      "raw": 346,
+      "kept": 194,
+      "bySymbol": {
+        "BTCUSDT": 0,
+        "ETHUSDT": 194
+      },
+      "years": {
+        "2021": {
+          "raw": 133,
+          "kept": 80
+        },
+        "2022": {
+          "raw": 213,
+          "kept": 114
+        }
+      },
+      "eligible": true
+    }
+  },
+  "combined": {
+    "event": {
+      "raw": 343,
+      "kept": 186,
+      "bySymbol": {
+        "BTCUSDT": 108,
+        "ETHUSDT": 78
+      },
+      "years": {
+        "2021": {
+          "raw": 153,
+          "kept": 88
+        },
+        "2022": {
+          "raw": 190,
+          "kept": 98
+        }
+      },
+      "eligible": true
+    },
+    "control": {
+      "raw": 638,
+      "kept": 270,
+      "bySymbol": {
+        "BTCUSDT": 138,
+        "ETHUSDT": 132
+      },
+      "years": {
+        "2021": {
+          "raw": 314,
+          "kept": 135
+        },
+        "2022": {
+          "raw": 324,
+          "kept": 135
+        }
+      },
+      "eligible": true
+    }
+  },
+  "eligible": false
+}

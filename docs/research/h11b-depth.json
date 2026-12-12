@@ -1,0 +1,444 @@
+{
+  "primary": {
+    "BTCUSDT": {
+      "2021-01": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "567acccfa7ca108a0bf7d213538342ec071c71a5ce787516ab7d3fd9535d16fa",
+          "616036da5965b8dcba92f0ed0c8f2eb9bc025dee12660b3841a68ad8950dc726"
+        ]
+      },
+      "2021-02": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "71a03c475baaf51cfaa8c481ddbe522f9300735dc74c90a54d7746a4aac646c7",
+          "54756495663cb0f07c68d859eaa6ac538e965dec4308ecc9b4125359ec68d0d2"
+        ]
+      },
+      "2021-03": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "2f81c5d3969d7fa3dd17c0611fb36dbb00bf34090173317f7e9177cc02839a83",
+          "8b3d6a4a5926cb2008f97b864333894a8b9dc4ba0dd4c056968a8cb973032a6b"
+        ]
+      },
+      "2021-04": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "1ffc85334703c26f163d47801d1fd0454b264157492e9898e085e02ed757908e",
+          "2fe0671b3094f0ef2a974243d9b6d8a394bea4e2378e8c2a5377c302fd7228af"
+        ]
+      },
+      "2021-05": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "4dbea5eda19bb4f91c30a5c21fde05cae8b5dd36461e2b4ca84efeef2b2b0f88",
+          "06437f72ec75be4b59bc07f17dffe2d296f9ace044178f44fb94a7fdfbfb33e4"
+        ]
+      },
+      "2021-06": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "75bd1a0fefd4a765edd94e7a28adb006745b6bd108dd91706ad0153e12c0d5b5",
+          "14ff4d42a6cfa22b7c67b6ea9f0408b7ca7f0622da893c63f67914eb8b0fc961"
+        ]
+      },
+      "2021-07": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "c3cebf596c73e87b260b337c2be519ebe4d74f5b8c822eba79f9898a71025fbf",
+          "d015a911482274c877a9c28906328d6e8d86f788e49eafa2d2d55484a01fcb96"
+        ]
+      },
+      "2021-08": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "f383f3b1cff4ba47a129977e405ffe57860d0c1d11c57044db448602c73e1929",
+          "60817e9ae36ac24d0792b3d5eca27359d446359fb50805f1f3c8a3fe4107f5e0"
+        ]
+      },
+      "2021-09": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "5afbc00301b4768629a33dd1f09d77cbe54e26e8c3325b65eae25c14aef224d7",
+          "0b9998a2df124de3bab6df71eb12c5b37a1812a1da81eb365ba32c01cd7203d2"
+        ]
+      },
+      "2021-10": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "f9d0f78fd33ae5a300d951599905a9a850d68d8dc5459ea52d2bc1b0ed163113",
+          "28d09de8c92d8e0334dd7b9d49b6d9b0daa81f5a1315ce4909988bc579aaec03"
+        ]
+      },
+      "2021-11": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "eef87081376414ee3c2150356e391757235c69e37564ea5402d95ad713c1c4b8",
+          "87a602bff641f972baccbee53159b5babbe6c5751c93aaa6b6af635cbe1a26df"
+        ]
+      },
+      "2021-12": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "483c82f17277a4684d021aa902780dd7097452511cc4c3c80039bd5fd59978b9",
+          "5a9e505b504122cd64e4f95728b158cc6188ff047b81dfaf7a06198c6a76f5d2"
+        ]
+      },
+      "2022-01": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "e79904c9044e10f5eab3793833f6608e744ea448e04e47a9019ff3982a7584c3",
+          "d6c2c88e19e036e01f69c0eff50434a1b7de267a789cc6ec1caf6bc603d4cc25"
+        ]
+      },
+      "2022-02": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "ffcd1098e51c3dd0d21b518402535095c3197180d4407abeaa7a68b3ee8b064e",
+          "8139e8f69faa17faee36294bad3fa49f9392b3c08b283b81e1ea79d0bdab92f0"
+        ]
+      },
+      "2022-03": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "319010cd212d751662ba0937a515587bdcb72c6d7e989e497dde6477538400b6",
+          "fde7789309e11a4945162999ed6e3b081d6b8b6a8e16c0c5707db074562b8790"
+        ]
+      },
+      "2022-04": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "c29b7749be941a6377d44a18223eac4d9965d5a96086179894c52c8cf2ca10d6",
+          "776236940a72e42a9983cac515ed06b8ecc32e75bf61f728d7db04ba2693cd7e"
+        ]
+      },
+      "2022-05": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "df0ac80e7a2e1160b59d30e32c7aff69d300567581fbd7d836c9f30f4000cfc5",
+          "9e1da81b1888e2970920c4acd020f6af3ac80b454fb75a3e86e6b02615ae7ecd"
+        ]
+      },
+      "2022-06": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "46e25a79624bba75fde4cca8ef957d7ddde80189eeb513ffe40d068d2b68cafd",
+          "770b50aa699c48a2b47983829303aad7d52bed7e9708de5ab70682b61829ec35"
+        ]
+      },
+      "2022-07": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "ab15cd3ee26301bb3fd583028338f4983bbf7d11c3b2fa5d5ff9c54fe16cde12",
+          "44994391976574b1b9b090f866719cf054fc8ccf09fc0e2e457931083ce015fd"
+        ]
+      },
+      "2022-08": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "253f2225f1feebf81a6a61e4ed67e4e1f48e88e768930a3e3199cc97733860e7",
+          "597cb6a24abdd699aa6212d1541655218be9cda8c5c835652705af4875c0081e"
+        ]
+      },
+      "2022-09": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "bba17d73889ac0a94da7b7558e014d0f0159dfc48fcd6a6b40ab029aba7ad5b8",
+          "9dcff54d81411a4268a6deb499d4805e97d765e0d0527c91df523d06cf4904bc"
+        ]
+      },
+      "2022-10": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "ab899217efecf0dbd71bd1438f005ee2874a853e17298fa3a26d2d52f9ffa0d9",
+          "7d635fc7bcf3d16400b216e28014dc0b262fb97fd64cf175b4079a5628c1452c"
+        ]
+      },
+      "2022-11": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "d0f35f345d523d19d7cdcaaf2a090128b87f5704b12fc0930793b691fd51dff3",
+          "faefe927f522c893b9cec59a37ee541611296380adad4d9ecd07c3cf80f427f3"
+        ]
+      },
+      "2022-12": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "d34f7fbdea1fb2f43d9cef1d3f2ae6835134de22ffc2d2d42867bb4389c34998",
+          "e09178e1c2e99a7d7b0f78b0a1ed8a80838895d4a6fbd8903fe3f957a818aad2"
+        ]
+      }
+    },
+    "ETHUSDT": {
+      "2021-01": {
+        "oi": 12,
+        "bars": 0,
+        "joint": 0,
+        "hashes": [
+          "459fd194905cb995e15b1db3f02ceeab8bb9ddc15d90a9bf053ac27079a7592d",
+          "0b027ba42c26a5b191629fb9a0f8b2604325c0c2b92521656843816339b28a8d"
+        ]
+      },
+      "2021-02": {
+        "oi": 12,
+        "bars": 0,
+        "joint": 0,
+        "hashes": [
+          "4976672b0ed190341cc71889fdb9202b3679a14ab7b438ebfca04ddab1484f30",
+          "e327208692830db84a7f00bab274e33b5535608cee7e00330e43fdb85067625e"
+        ]
+      },
+      "2021-03": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "e8a1a3c72cd297a2a5902ca2b521e54946295fe8414d04124dade392186ae6c0",
+          "0e276b0c68f313483453c28d39245e5dace7591069a8c751eca95164afd8de12"
+        ]
+      },
+      "2021-04": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "c489a94c414f55ba857279d4e983ab0a2cedefc9f84c465e8924eb8d9316b030",
+          "0069ba478505cfa9054f398753c6791c337b23883a84dee39770850805b9b317"
+        ]
+      },
+      "2021-05": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "06b3bf93502085e6dcb07ec3382e37a14647dc8f2477de11d90194cbcf9cf44c",
+          "1ef7063d625d4103f40a7a0f202955220827a6e22de28f7e2b9a2684deec001b"
+        ]
+      },
+      "2021-06": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "337c4cbaa7c84fe22f1c706c615d18efbe0be9b71bc38f3a5a8d4864c0837967",
+          "7afc23da22e8773ec81a73b9aed6b92f84efef6ef309893bc52c744597bd3b5d"
+        ]
+      },
+      "2021-07": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "1684d354cae31ba80afb09255323f906e815d67bb259869a482c760ef1969c13",
+          "2b761c3d35d8da69638cc97ca8ccce97d9f7aa2360979a53c23a93e3d7c81f62"
+        ]
+      },
+      "2021-08": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "9da0ade8b119e33bc4102bb60425b3de45097c66170c0d785138fdb2dd3be333",
+          "24010a73ec1f5b0b275cc0d921bf4ac010b04f4b5db3021978424727a75b8c80"
+        ]
+      },
+      "2021-09": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "056bf62fbe0fd767a1a209929c6fc46e4b9a96a77d62d6176098f3135f475df8",
+          "1d0e16561839abc6a1548c56572f645419a886f6366020f677e088c1102b22f1"
+        ]
+      },
+      "2021-10": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "0b22e640d2c1bf0451571429ae8af34f2f5f42ec7d27e5d65faeafa2bd8723f1",
+          "5dd4c68f1bee9eef537918e07792a5d42f5b6603a2b7503936be8a89b09444a7"
+        ]
+      },
+      "2021-11": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "6a5b047a5112c5ae2fb4c4ab7f0299667bc8b16efdf96eb064af88aac8f6764c",
+          "5f949cd660f44395f7be90d2ebbd0ee23d4259170d04e99441cc2d9b8761f391"
+        ]
+      },
+      "2021-12": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "78c21d04866e5bf13332e6e5d4011557e5d39263ce1ff7d6bcfc0bf99756c636",
+          "47a5568b11929cc3105cc2c34708b715c4c00427c1500ecbc931751976636c36"
+        ]
+      },
+      "2022-01": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "562dc236b032a57c9f6807e9d0604b0306bf857afb5ae5e79c9a5589b3da5a37",
+          "675fff5474fd495dab52203b0a7c05d991e7b72076d06577fc2a06fa475bf495"
+        ]
+      },
+      "2022-02": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "321aa777428abf8e5a4ec83fd34ed3f2c97f632d924a97eac5fe2a1e5467c354",
+          "d4149522667bde99cd26623b72e63b441895c1f99b0e4d0660f37382ef4f9658"
+        ]
+      },
+      "2022-03": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "b1c46c4c5b494136d37234d1462b5bbbdb9d9a7270f33f1d45e6c46f63884461",
+          "d579757a4da851d6b19279fa8ec723d3a806142ab71193126d01b60322ee7a9c"
+        ]
+      },
+      "2022-04": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "8ccc25a098bfa5478b35ec94cd2e91e823909ff8f8726bf9908aee0334be4e73",
+          "fe013e8e3fc001e284f6c30c999403458829a6ae427c10b0d2b914a627911216"
+        ]
+      },
+      "2022-05": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "c7ad83c35917a637be204a931a25cd1c3ff348d9589baf1dbb3c4175782056af",
+          "0784e516fbe4a740ee62eb7e68d3d56d14864328e0f2cc6048e70356a6b81b1a"
+        ]
+      },
+      "2022-06": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "de33e729085e4c3d77a4c7ddd351fde76ef7617e53d97b1f3f0ebeb3194283f0",
+          "aaf872f299de24e34c9279ca5ea311900a54926756b60299210aeee6c7d3903f"
+        ]
+      },
+      "2022-07": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "fb94d70334fa7214db3e0cb3ce119c947124fc305ab9519f13a5433f83651631",
+          "d373141af59139102233168021b5f8c7571989dc5a783aa4f5f5b61d8daf840e"
+        ]
+      },
+      "2022-08": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "843e46e29373bf3fa083469e30739170651ba785ecbc273fd4f2ce3f2ef9b607",
+          "aec672aeadff6460f3f553d17cbf9fd722b1967836980fe57f6ad94b7fc22fbe"
+        ]
+      },
+      "2022-09": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "11fbf222c147e3454f3371eb79e128b4d6f1c6d086bd08698eed52d8ef707c91",
+          "1f03b9e4c0f3d15ce748d5357fcb9bf3bc21a3123895471bb5fa77a5b629470c"
+        ]
+      },
+      "2022-10": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "fbda556d53fddbbad4e376279569826763eb41147649c98cfd4a63fc077cdb56",
+          "7842fb4657c6bbbb7bcf9347663708fd33ed125d5c94200f9e57e216a6683809"
+        ]
+      },
+      "2022-11": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "b66d60a62d6ac38c7c245b950fd297d86a29bbe38b079883e9fd72043e51feaa",
+          "b4300da3ee5cc0ec15dc93a268445c0710bea93d8f4c220a85a88955085a02ab"
+        ]
+      },
+      "2022-12": {
+        "oi": 12,
+        "bars": 12,
+        "joint": 12,
+        "hashes": [
+          "84fc66d069448f5bfe7159676b3014d662aed5b89c0b54c2fb0c25167ba91325",
+          "76eaf373b13b4de4e74719a3febf03282f7959a88f22daca1f05d9f029c4dce5"
+        ]
+      }
+    }
+  },
+  "failedQuarters": {
+    "BTCUSDT": [],
+    "ETHUSDT": []
+  }
+}
