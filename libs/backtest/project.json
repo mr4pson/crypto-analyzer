@@ -41,6 +41,14 @@
     "h4-test": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B -m unittest discover -s scripts -p test_h4_okx.py" }
+    },
+    "h5-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "node scripts/h5-coinbase-data.mjs" }
+    },
+    "h5": {
+      "executor": "nx:run-commands",
+      "options": { "command": "yarn tsx --tsconfig tsconfig.base.json scripts/h5-coinbase.ts" }
     }
   }
 }
