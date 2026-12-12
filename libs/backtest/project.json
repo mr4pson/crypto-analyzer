@@ -46,6 +46,18 @@
       "executor": "nx:run-commands",
       "options": { "command": "node scripts/h5-coinbase-data.mjs" }
     },
+    "h9-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h9_data.py" }
+    },
+    "h9": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h9.py" }
+    },
+    "h9-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h9.py" }
+    },
     "h8-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python scripts/h8_data.py" }
