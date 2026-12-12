@@ -6,6 +6,18 @@
   "tags": ["scope:shared", "type:logic"],
   "// targets": "to see all targets run: nx show project backtest --web",
   "targets": {
+    "h11f-verify": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h11f_verify.py" }
+    },
+    "h11f": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h11f.py" }
+    },
+    "h11f-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h11f.py" }
+    },
     "h11e-verify": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h11e_verify.py" }
