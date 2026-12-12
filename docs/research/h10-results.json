@@ -1,0 +1,442 @@
+{
+  "BTC": {
+    "spec": {
+      "example": {
+        "instId": "BTC-USD_UM-261225",
+        "ctVal": "0.01",
+        "ctValCcy": "BTC",
+        "ctMult": "1",
+        "ctType": "linear",
+        "lotSz": "0.01",
+        "minSz": "0.01",
+        "tickSz": "0.1",
+        "settleCcy": "USD",
+        "lever": "20"
+      },
+      "deliveries": {
+        "BTC-USD_UM-261127": 1795766400000,
+        "BTC-USD_UM-261030": 1793347200000,
+        "BTC-USD_UM-260925": 1790323200000
+      }
+    },
+    "commonDays": 168,
+    "rows": [
+      {
+        "instrument": "BTC-USD_UM-260925",
+        "quantity": 0.01,
+        "contracts": 1,
+        "entry": "2026-09-04",
+        "exit": "2026-09-24",
+        "prices": [
+          81277.2,
+          81394.09300000001,
+          84385.9,
+          84406.4
+        ],
+        "levels": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "offsetsMs": [
+          1,
+          3,
+          7,
+          6
+        ],
+        "entryPremium": 0.0014382016112761686,
+        "exitBasis": 0.00024293157980181945,
+        "normal": {
+          "capital": 2442.198945051,
+          "costs": 3.1485606510000004,
+          "pnlBeforeCapital": -0.0008945342702022457,
+          "net": -0.0025383698866406016,
+          "minBufferFraction": 0.9571550182081399,
+          "zeroExitBasisGross": 0.0004786383199324897
+        },
+        "stress": {
+          "capital": 2443.744030102,
+          "costs": 6.297121302000001,
+          "pnlBeforeCapital": -0.0021823854038335133,
+          "net": -0.0038262210202718696,
+          "minBufferFraction": 0.9568050182081398,
+          "zeroExitBasisGross": 0.0004783356953924995
+        },
+        "sources": {
+          "openSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260904/BTC-USDC-L2orderbook-400lv-2026-09-04.tar.gz",
+            "sha256": "8d740e5d5b9e268bafcc28edc11f2405b9ee95e26d0fb8c72275c5a2ae16d597"
+          },
+          "openFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260904/BTC-USD_UM-futureschain-L2orderbook-400lv-2026-09-04.tar.gz",
+            "sha256": "7065b8b5f51ba788e8d5bf39d273ae8004d529cddd3998fb833db354a3c7bc5a"
+          },
+          "closeSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260924/BTC-USDC-L2orderbook-400lv-2026-09-24.tar.gz",
+            "sha256": "039f8a382909f1b0e45138bc75db4fc960bda4c4325a9af906a007c306cfda96"
+          },
+          "closeFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260924/BTC-USD_UM-futureschain-L2orderbook-400lv-2026-09-24.tar.gz",
+            "sha256": "1b024f5534c2d76ef587979f8a780640aca4a058d4b6718731da212edd967ac0"
+          }
+        },
+        "markHigh": 87437.4,
+        "markSha256": "3a78453e5a6012f255402a980c900f96929ab0b86e90bae6002aa7531a61cf90"
+      },
+      {
+        "instrument": "BTC-USD_UM-261030",
+        "quantity": 0.01,
+        "contracts": 1,
+        "entry": "2026-10-09",
+        "exit": "2026-10-29",
+        "prices": [
+          81704.92235559999,
+          82030.9,
+          81274.58999999998,
+          81345.2
+        ],
+        "levels": [
+          5,
+          1,
+          2,
+          1
+        ],
+        "offsetsMs": [
+          5,
+          1,
+          8,
+          8
+        ],
+        "entryPremium": 0.003989694072301653,
+        "exitBasis": 0.000868783219946323,
+        "normal": {
+          "capital": 2459.2218989242674,
+          "costs": 3.0993868482671996,
+          "pnlBeforeCapital": -0.00022190368608300168,
+          "net": -0.0018657393025213577,
+          "minBufferFraction": 0.9765433353163258,
+          "zeroExitBasisGross": 0.00132553164292573
+        },
+        "stress": {
+          "capital": 2460.7765742925344,
+          "costs": 6.198773696534399,
+          "pnlBeforeCapital": -0.001481279239494747,
+          "net": -0.003125114855933103,
+          "minBufferFraction": 0.9761933353163258,
+          "zeroExitBasisGross": 0.0013246941953424574
+        },
+        "sources": {
+          "openSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261009/BTC-USDC-L2orderbook-400lv-2026-10-09.tar.gz",
+            "sha256": "211d9c7d5ab10ad35f6da527a5912e86bd1b23dd19256622542abf4b82388255"
+          },
+          "openFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261009/BTC-USD_UM-futureschain-L2orderbook-400lv-2026-10-09.tar.gz",
+            "sha256": "1ee5ec03eb7049e404c0ab7cef5b908011b641c5b048a83f343c906b233518b1"
+          },
+          "closeSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261029/BTC-USDC-L2orderbook-400lv-2026-10-29.tar.gz",
+            "sha256": "b34e25f209c32544de8985933dab5fa9ebc38f220dd30bb2c51848360eef8919"
+          },
+          "closeFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261029/BTC-USD_UM-futureschain-L2orderbook-400lv-2026-10-29.tar.gz",
+            "sha256": "5d1a30fb309c18d32543a28b36cc34bee48eca25e82b0e3b3ef12954f5840795"
+          }
+        },
+        "markHigh": 84972.1,
+        "markSha256": "e6e2dd080327bffbad1246253a9ec2dc2d85e7532d5d6dc3a58fb5cacb4ba15c"
+      },
+      {
+        "instrument": "BTC-USD_UM-261127",
+        "quantity": 0.01,
+        "contracts": 1,
+        "entry": "2026-11-06",
+        "exit": "2026-11-26",
+        "prices": [
+          76000.69339279999,
+          76315.5,
+          60389.69999999999,
+          60482.916
+        ],
+        "levels": [
+          2,
+          1,
+          1,
+          4
+        ],
+        "offsetsMs": [
+          6,
+          8,
+          9,
+          8
+        ],
+        "entryPremium": 0.004142154408683707,
+        "exitBasis": 0.0015435744837282162,
+        "normal": {
+          "capital": 2287.7631507487135,
+          "costs": 2.5942736327136,
+          "pnlBeforeCapital": -0.00016538755796891559,
+          "net": -0.0018092231744072716,
+          "minBufferFraction": 0.9924464502623976,
+          "zeroExitBasisGross": 0.0013760454490097938
+        },
+        "stress": {
+          "capital": 2289.2093675694273,
+          "costs": 5.1885472654272,
+          "pnlBeforeCapital": -0.00129854491928076,
+          "net": -0.0029423805357191163,
+          "minBufferFraction": 0.9920964502623977,
+          "zeroExitBasisGross": 0.0013751761270060414
+        },
+        "sources": {
+          "openSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261106/BTC-USDC-L2orderbook-400lv-2026-11-06.tar.gz",
+            "sha256": "47238c63da1489fbae56b99936d5d94b1ce07d4a1a9eab73255562d54266926c"
+          },
+          "openFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261106/BTC-USD_UM-futureschain-L2orderbook-400lv-2026-11-06.tar.gz",
+            "sha256": "f83c934251d12e5813298b15b02c0807cc9cce2701373826a53b68cb7384d214"
+          },
+          "closeSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261126/BTC-USDC-L2orderbook-400lv-2026-11-26.tar.gz",
+            "sha256": "4b281b646b28f85e33b3be5a1e772041ac1f911f6693f48652b503f1a8cdc7f2"
+          },
+          "closeFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261126/BTC-USD_UM-futureschain-L2orderbook-400lv-2026-11-26.tar.gz",
+            "sha256": "5f50f1f5dcc02d843a5a544ad621964a056b4f16d559dec5c4322ebc2c960786"
+          }
+        },
+        "markHigh": 76648.5,
+        "markSha256": "e0e6af5696cfd153037f5bb69200d8b202309e46a10977d9dc7c2e13cfa1d9ba"
+      }
+    ],
+    "meanEntry": 0.0031900166974205093,
+    "zeroExitBasisGross": 0.0010594020059136661,
+    "normal": -0.0020711107878564105,
+    "stress": -0.003297905470641363,
+    "wins": 0,
+    "minBuffer": 0.9568050182081398,
+    "simulate": false
+  },
+  "ETH": {
+    "spec": {
+      "example": {
+        "instId": "ETH-USD_UM-261225",
+        "ctVal": "0.001",
+        "ctValCcy": "ETH",
+        "ctMult": "1",
+        "ctType": "linear",
+        "lotSz": "1",
+        "minSz": "1",
+        "tickSz": "0.01",
+        "settleCcy": "USD",
+        "lever": "20"
+      },
+      "deliveries": {
+        "ETH-USD_UM-261127": 1795766400000,
+        "ETH-USD_UM-261030": 1793347200000,
+        "ETH-USD_UM-260925": 1790323200000
+      }
+    },
+    "commonDays": 168,
+    "rows": [
+      {
+        "instrument": "ETH-USD_UM-260925",
+        "quantity": 0.3,
+        "contracts": 300,
+        "entry": "2026-09-04",
+        "exit": "2026-09-24",
+        "prices": [
+          2507.77,
+          2507.1413000000002,
+          2683.79,
+          2687.8615999999997
+        ],
+        "levels": [
+          1,
+          5,
+          1,
+          3
+        ],
+        "offsetsMs": [
+          7,
+          3,
+          0,
+          6
+        ],
+        "entryPremium": -0.0002507008218456397,
+        "exitBasis": 0.001517108268530576,
+        "normal": {
+          "capital": 2258.045076873,
+          "costs": 2.959912209,
+          "pnlBeforeCapital": -0.001935303353222491,
+          "net": -0.003579138969660847,
+          "minBufferFraction": 0.9338985802455569,
+          "zeroExitBasisGross": -8.352800479125866e-05
+        },
+        "stress": {
+          "capital": 2259.4743737460003,
+          "costs": 5.919824418,
+          "pnlBeforeCapital": -0.0032440794651932845,
+          "net": -0.00488791508163164,
+          "minBufferFraction": 0.933548580245557,
+          "zeroExitBasisGross": -8.347516669871676e-05
+        },
+        "sources": {
+          "openSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260904/ETH-USDC-L2orderbook-400lv-2026-09-04.tar.gz",
+            "sha256": "468cea5fc6e995208608ea40a1c8a2a1d0479b5e522e8b28a7a600aa761ffbda"
+          },
+          "openFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260904/ETH-USD_UM-futureschain-L2orderbook-400lv-2026-09-04.tar.gz",
+            "sha256": "7882a9fde0972f46df7fa2e0eb48f805cad648733f2210410ac116e719ccb023"
+          },
+          "closeSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260924/ETH-USDC-L2orderbook-400lv-2026-09-24.tar.gz",
+            "sha256": "0889ad140495512583f60cd0fcfe3dbc730ec9bd6d3275f6a153d177d629c378"
+          },
+          "closeFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260924/ETH-USD_UM-futureschain-L2orderbook-400lv-2026-09-24.tar.gz",
+            "sha256": "18ba4f16eca810bdba22defe30d657095068f2b970177fa85d72ec8d1c26839d"
+          }
+        },
+        "markHigh": 2808.75,
+        "markSha256": "e76122c7c18d88b18936d12b42026db5070ab5cbeab480a2ddad8db479da7284"
+      },
+      {
+        "instrument": "ETH-USD_UM-261030",
+        "quantity": 0.3,
+        "contracts": 300,
+        "entry": "2026-10-09",
+        "exit": "2026-10-29",
+        "prices": [
+          2473.59,
+          2477.45,
+          2357.5336,
+          2360.82
+        ],
+        "levels": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "offsetsMs": [
+          2,
+          1,
+          2,
+          8
+        ],
+        "entryPremium": 0.0015604849631505324,
+        "exitBasis": 0.0013939992202018914,
+        "normal": {
+          "capital": 2229.9577569,
+          "costs": 2.7552411960000005,
+          "pnlBeforeCapital": -0.0011583901928219015,
+          "net": -0.0028022258092602575,
+          "minBufferFraction": 0.9731654089890814,
+          "zeroExitBasisGross": 0.0005192923482145725
+        },
+        "stress": {
+          "capital": 2231.3685137999996,
+          "costs": 5.510482392000001,
+          "pnlBeforeCapital": -0.0023924342209655173,
+          "net": -0.004036269837403873,
+          "minBufferFraction": 0.9728154089890815,
+          "zeroExitBasisGross": 0.0005189640316416576
+        },
+        "sources": {
+          "openSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261009/ETH-USDC-L2orderbook-400lv-2026-10-09.tar.gz",
+            "sha256": "bf093b4c309f7f26526ec97bec2e33f23a9ecd938ae7efad5bc46195692bd781"
+          },
+          "openFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261009/ETH-USD_UM-futureschain-L2orderbook-400lv-2026-10-09.tar.gz",
+            "sha256": "c8ae06730c787cb9cf9ce4e3f3b00cc5ba6417ff13efe2d680dca881c0acf289"
+          },
+          "closeSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261029/ETH-USDC-L2orderbook-400lv-2026-10-29.tar.gz",
+            "sha256": "079d1315c8c2d4eb89fcb6fc8db3f55f25836abfc336438c26793f0ed7b17779"
+          },
+          "closeFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261029/ETH-USD_UM-futureschain-L2orderbook-400lv-2026-10-29.tar.gz",
+            "sha256": "cec53f9e224fc2ff624a027f98573eaa45783fc1fef54aaaf5c453649f469930"
+          }
+        },
+        "markHigh": 2582.85,
+        "markSha256": "17daf474b4a36bc167b83dfb3a702a59be4295d640e56aa66082a84373c818e4"
+      },
+      {
+        "instrument": "ETH-USD_UM-261127",
+        "quantity": 0.3,
+        "contracts": 300,
+        "entry": "2026-11-06",
+        "exit": "2026-11-26",
+        "prices": [
+          2235.7414355333335,
+          2238.27,
+          1690.4729666666667,
+          1694.6828333333333
+        ],
+        "levels": [
+          3,
+          1,
+          2,
+          3
+        ],
+        "offsetsMs": [
+          9,
+          8,
+          0,
+          8
+        ],
+        "entryPremium": 0.0011309735671931609,
+        "exitBasis": 0.0024903484111713503,
+        "normal": {
+          "capital": 2014.959334276792,
+          "costs": 2.2393572797920003,
+          "pnlBeforeCapital": -0.0013616889895084756,
+          "net": -0.0030055246059468316,
+          "minBufferFraction": 0.9907219439567164,
+          "zeroExitBasisGross": 0.00037646880862347783
+        },
+        "stress": {
+          "capital": 2016.2342378935841,
+          "costs": 4.4787145595840006,
+          "pnlBeforeCapital": -0.002471491221570577,
+          "net": -0.004115326838008933,
+          "minBufferFraction": 0.9903719439567166,
+          "zeroExitBasisGross": 0.00037623076016824234
+        },
+        "sources": {
+          "openSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261106/ETH-USDC-L2orderbook-400lv-2026-11-06.tar.gz",
+            "sha256": "959238d54b092567960a0d945957716d907b568891f99f5351e44970f946a957"
+          },
+          "openFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261106/ETH-USD_UM-futureschain-L2orderbook-400lv-2026-11-06.tar.gz",
+            "sha256": "87f0598bceefe8b55be88a96af48d3e1ea52a7a87874670959bd6bdda105a6fd"
+          },
+          "closeSpot": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261126/ETH-USDC-L2orderbook-400lv-2026-11-26.tar.gz",
+            "sha256": "6f1e7837b83e73d63a1e6ca14706d6453c3fd716aa0504ec8f8ae59e58dc17da"
+          },
+          "closeFuture": {
+            "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261126/ETH-USD_UM-futureschain-L2orderbook-400lv-2026-11-26.tar.gz",
+            "sha256": "41e9e89d30b1a1a4f3ff30cfaa652b09ccafec9fe485749a3b795f6e2600d413"
+          }
+        },
+        "markHigh": 2255.68,
+        "markSha256": "a2c00d7b67f2f3a8f6dd8aa4e1e0dba00ba2c9e24b9533dfda5ae5a580524b54"
+      }
+    ],
+    "meanEntry": 0.0008135859028326845,
+    "zeroExitBasisGross": 0.0002705732083703944,
+    "normal": -0.003128963128289312,
+    "stress": -0.0043465039190148155,
+    "wins": 0,
+    "minBuffer": 0.933548580245557,
+    "simulate": false
+  }
+}

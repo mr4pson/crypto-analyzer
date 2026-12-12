@@ -1,0 +1,40 @@
+{
+  "BTC": {
+    "example": {
+      "instId": "BTC-USD_UM-261225",
+      "ctVal": "0.01",
+      "ctValCcy": "BTC",
+      "ctMult": "1",
+      "ctType": "linear",
+      "lotSz": "0.01",
+      "minSz": "0.01",
+      "tickSz": "0.1",
+      "settleCcy": "USD",
+      "lever": "20"
+    },
+    "deliveries": {
+      "BTC-USD_UM-261127": 1795766400000,
+      "BTC-USD_UM-261030": 1793347200000,
+      "BTC-USD_UM-260925": 1790323200000
+    }
+  },
+  "ETH": {
+    "example": {
+      "instId": "ETH-USD_UM-261225",
+      "ctVal": "0.001",
+      "ctValCcy": "ETH",
+      "ctMult": "1",
+      "ctType": "linear",
+      "lotSz": "1",
+      "minSz": "1",
+      "tickSz": "0.01",
+      "settleCcy": "USD",
+      "lever": "20"
+    },
+    "deliveries": {
+      "ETH-USD_UM-261127": 1795766400000,
+      "ETH-USD_UM-261030": 1793347200000,
+      "ETH-USD_UM-260925": 1790323200000
+    }
+  }
+}

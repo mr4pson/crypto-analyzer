@@ -58,6 +58,22 @@
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/research_audit.py" }
     },
+    "h10-catalog": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h10_catalog.py" }
+    },
+    "h10-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h10_data.py" }
+    },
+    "h10": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h10.py" }
+    },
+    "h10-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h10.py" }
+    },
     "h9-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h9_data.py" }
