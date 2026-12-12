@@ -6,6 +6,26 @@
   "tags": ["scope:shared", "type:logic"],
   "// targets": "to see all targets run: nx show project backtest --web",
   "targets": {
+    "h12-verify": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h12_verify.py" }
+    },
+    "h12-gaps": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h12_gaps.py" }
+    },
+    "h12-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h12_data.py" }
+    },
+    "h12": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h12.py" }
+    },
+    "h12-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h12.py" }
+    },
     "h11f-verify": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h11f_verify.py" }
