@@ -1,0 +1,1432 @@
+{
+  "BTCUSDT": {
+    "days": 1430,
+    "complete": 1430,
+    "matched": 13450,
+    "expected": 13489,
+    "eligible": true,
+    "missing": {},
+    "sample": {
+      "2023-01-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "30735e1dad0d4b61a54a48ede8c4da9421ffe380f5d012fec5e2dfa852e52482"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "32302d2fc295c053c6bbfa9fdda2a57a89aeeb56d68c2d6fbb2ff99a39dbbebf"
+        },
+        "aligned": 287
+      },
+      "2023-02-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "7206bed3290eb1b7cb34074d6ff829d269da6cef5757c246486f5d148669a76d"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b0ca28102874c8ba90fb3007bd7fbbc10fef9572ae40f895f0764bcc7ba2338a"
+        },
+        "aligned": 287
+      },
+      "2023-03-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d0ceb9515e1761dc936644d1d27c72257dee3e9091ab747eac8489d7eb78b0b4"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d8375d678aacb915a14d8eeeff9353c21b8d79446d9d642a69cf752202f5c6b9"
+        },
+        "aligned": 287
+      },
+      "2023-04-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b2ec919ade3614c200e6612b0ba9ba4f7af03cfc27a9c19e453f80f35eb6c682"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5f4742db70552b3876d9c2e0962ee77fe3799fc813055f25dda4d82ce4df4361"
+        },
+        "aligned": 287
+      },
+      "2023-05-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "4293e05e5e4225a8195502a574cf1042101a4581a92bf49ab819e642fa35f73d"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d3852829748ccc8d501a4c0afa92391d50cdccbad8a62d376ab200b0c0ddf04b"
+        },
+        "aligned": 287
+      },
+      "2023-06-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "4adf6bdfb09726fbf0a144478b079b02cb2cf8a01a5765b3928f77e4fc53e975"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d1e5969254f6b5eafe5651ca1af0e9e88c9ff04152f9aa7880feb34ed59a2d51"
+        },
+        "aligned": 287
+      },
+      "2023-07-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "441b304b0762a2ef61bff01963e4fd911dfca0aade2654a3bcb37a140dd34cbf"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "776db634b9c64bc7d5815898d3f91df29b0cf5a3b50a5877e7e3967be7f088eb"
+        },
+        "aligned": 287
+      },
+      "2023-08-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "f38008dcd21f0b12b6b19eb9fa0754014f85b294ab72efc864c0ac0c5d9da081"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "9c06e7198f5787fc6acfbf4197d59fbe01b7f4da42e31cc9a9ea99ade40ae818"
+        },
+        "aligned": 287
+      },
+      "2023-09-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "a83acf3ef87afa184e1661c337e54612351068408ed0a5f9e83ae569f625292d"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "7a741fb320a6525f12e61596825afae4e7643d337b3acaf1f156484bd6818119"
+        },
+        "aligned": 287
+      },
+      "2023-10-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "49eda546a92575bb6491a04bb8f0bb6eee183e2571c18ebf10a9d56cd5bab778"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "ffcc2460119e3768b2936382d38d4d423da2b08e50a6ccbde86b91d8d409b8bb"
+        },
+        "aligned": 287
+      },
+      "2023-11-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "a7c71a1431346e7bcd039ca586146b44699ac830642de09770c23a9c7142c94e"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "fa04d182be9869e1c0cdde4c0e0113acc0a20040a2ae15ce55dad6086fd50267"
+        },
+        "aligned": 287
+      },
+      "2023-12-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "33c2730e162d0a91622187ccbdbdc23e58b97d0f2c8814ed1e28d4ce48a08eb7"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c8a6374d88f2790e92026fecec324df0942b272465ff5b9f65763a1d10792e50"
+        },
+        "aligned": 287
+      },
+      "2024-01-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "879e2ff00b2a843c3b01b976ddb7c438a4e4982587fcbc3c58a4570354e0114c"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "a49ad744310b9f4fef9f776b94989dd49ad5d9b2cfff689a9091f0a8d549f3de"
+        },
+        "aligned": 287
+      },
+      "2024-02-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "98f36560a9368b26a491f24251fcdf75d8e4e18d6c702c92d54be47b97cfb297"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b5f79a85ec559150dc4e1f21342d3aee6e96de7994bf1b9a6ff977d1938691d2"
+        },
+        "aligned": 287
+      },
+      "2024-03-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c4f46591f7a97ced00896b58ec49925c8fb3de8a5a45c18e9459bbf910f91054"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "569770df25ac93752351bd37466df57a311b5a45adc7f8e410cafe0d119a8678"
+        },
+        "aligned": 287
+      },
+      "2024-04-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "0e0159731b4e40c648046465657b364591f4c5c072638c62daf222e8d1567ce3"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "6df48a9cad53c20958557d7c3b66bf0c9899ed469bd8bdfa8798d3c0bb33e14b"
+        },
+        "aligned": 287
+      },
+      "2024-05-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b2a0c0a2aa71b56d3165994ed8d8bc30a5242a5266585b253cbb4d3f8590fb2d"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "86fc75d57beeb00d007d123793122af66b07e777ad52cfd25dfe36ece0d4e1ad"
+        },
+        "aligned": 287
+      },
+      "2024-06-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d5d848efa5ca7484574df7ae39c467fbabde567ca8ad45da36c4215c40e5d025"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "8b4b6153a2efcb22c3b4b85463bb57a1b1a63684b0be19bc86eed38302676677"
+        },
+        "aligned": 287
+      },
+      "2024-07-15": {
+        "metrics": {
+          "invalid": 26,
+          "duplicates": 0,
+          "valid": 262,
+          "sha256": "44e0f5aef1321143a9d6da1bcf580fd3f747069175fffb452c91d974bd4bb651"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "0b1af896d673bba1165f5658aa059bde07488bd799391d7f1b056f67b5a9ee2a"
+        },
+        "aligned": 261
+      },
+      "2024-08-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "0064d3f50dadb08a158188648fb9f8ce2540b042dbcf896364855a56f48dcb74"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "a147e8195155ff3eaf163dac04899ef7956aa3f9f76289c733561d33268866ff"
+        },
+        "aligned": 287
+      },
+      "2024-09-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c3f68db9d6236de189abe9f1a44d3a84b92cfbb3c4c1103805a51fbca594b40e"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "3c2a39e32de7478871926020a0191c3862cac517a2ddc4d523ca925220b9f3e0"
+        },
+        "aligned": 287
+      },
+      "2024-10-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "600520fa04b6aadf94469c1b95751807bd4091fcd5d39b0a499cc18d11abdf63"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b87388b531816d0897a25a87574dfd3d9c402929186d518c2fdb46f01c63a4ea"
+        },
+        "aligned": 287
+      },
+      "2024-11-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "e1d86ce80d3f1623bf20be29a331bc19f6f7a1b1d3f6b6d184367e57892af1c5"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "22b6daaf04bf22cfd184cfd77d49c1fb8dcdc5f94beccd0b55cf97115389807e"
+        },
+        "aligned": 287
+      },
+      "2024-12-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "49f75533a416f4e00f572f24f61220ee368b7a3355a984387dce81c10959cd43"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "88ee3c6a3162563551edc98550552b4cc62f0e99f2c03c55f6c09240ed0c425a"
+        },
+        "aligned": 287
+      },
+      "2025-01-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d5f09d13c71b866188d6658093acec681130ecca55ed22a8754208a6a5120a16"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "e7d7bf13ab8da7e12da7cb211961bd0bbd06bb9dc737366359cef7a16d484d5d"
+        },
+        "aligned": 287
+      },
+      "2025-02-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "09569f56f5428a1ccc0cee1ad3d760c9a90555ff74086849c2e29d061b1f2156"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "4b46b21421a332cf652588e9222dc3a4553e68db81f942a0e01392cea4f87f9d"
+        },
+        "aligned": 287
+      },
+      "2025-03-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "3b2d7be3df13b4322caae342589da46da85116f5ec646c421a1e80fe4aa62674"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "7375528257daa111b276b19d5e63478c4f31159ca584106101ed277b68030516"
+        },
+        "aligned": 287
+      },
+      "2025-04-15": {
+        "metrics": {
+          "invalid": 5,
+          "duplicates": 0,
+          "valid": 283,
+          "sha256": "676cf3e23b5161691dbbee18eeed6a6705e3cb8714e9200455ac2b62f0f74d1c"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "125a4f378aefa47ff1a176c47351d1e5f13e8d00309293a3e30e83e43b502501"
+        },
+        "aligned": 282
+      },
+      "2025-05-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "4750b9d355e10f4807097fedd509261e8060ca10160bd4460fee480367fde00d"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "be35f0549d8c83334f185b71b65b5ada1339e67f9af2fdd039dfb04acb938c92"
+        },
+        "aligned": 287
+      },
+      "2025-06-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "7e90707a1531bfd5346e68be17ff842153e020908b43ba7dc91fa56162e10fad"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "8e75276bf0268b1ffe2ec843d8a20ea28d8f83cebab59a95d34922a8508c4a2e"
+        },
+        "aligned": 287
+      },
+      "2025-07-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "6bda8539456e05c9a33da8ecd0f8560c8f25b0ca87c952bd304f5e51dde04496"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b498b8a8f70e4bc47cb9fd384d48b8d51153ea3a2bf25130126cf7587de27683"
+        },
+        "aligned": 287
+      },
+      "2025-08-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "905fa6a673721489ee0415a59c0e56d2fc70dbe2c5b5fcc1054f044995e90d91"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "f79891b7d11b24f0a580a98ab00b85708a13868b781000d5d728bafb3f9e9c35"
+        },
+        "aligned": 287
+      },
+      "2025-09-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "3886d6d9f3102572b91bc1680b08a897b85dc5835b02a74fe0f743e814e00fb6"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "24dc4c7c09e9db4a41413b167d10729e96be5fa252b6b766fe7049732575eeec"
+        },
+        "aligned": 287
+      },
+      "2025-10-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "ce45761a96f1c53fb159c82b6df12eb31843667a4bd403b98dc1ef18bf046892"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "9024026af80a18a1a32d1f754756cb14375a8081a15e2f912a053f45fa3a4981"
+        },
+        "aligned": 287
+      },
+      "2025-11-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "e6a7a7141d36e8be707ed76e2ee8807cd919e20018fa3dbc6a4fa61449f465e8"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "79e89522df447c5214c93fe780dfd50a0e363e3b2070c7c2168bfd84de6e4059"
+        },
+        "aligned": 287
+      },
+      "2025-12-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "663500f6f8a716d467da8d1174607911c07fef72a9235614440f9cf53fdbc6fc"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "fd9c103a2e432239c51ac7ade1524fe1b7c8addecc4c88788e6e1c690c73dff3"
+        },
+        "aligned": 287
+      },
+      "2026-01-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "7cf21f127772667314b0945cfb2d50fb460f1f77b7b220fd6978000ca99a5960"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "40f029d63c8ea4fc2cb2f6c587aa1f763a08a07fecbffee38877faff1eb2c33a"
+        },
+        "aligned": 287
+      },
+      "2026-02-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "cf7212565fd617b0040e070785f3c9caa02628f544f0cb77dde442492419141b"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "7d32992866574274d351fc90bba9fbf9e563487969d2cb79366843725c471f3a"
+        },
+        "aligned": 287
+      },
+      "2026-03-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5c317452dbb26c6354a0ae95285f6f608b393e5471c46a41c4f68fdd99a57eac"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "9bb1aa5a4cfa587cf83818632611b58a3272517e310d64971a28c287e560570e"
+        },
+        "aligned": 287
+      },
+      "2026-04-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "1fb53658dbd727bc761a7c81affe7426707cc118f84e2d03ecdba99accc1de02"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "233bb263e2d3d9cd8195117c21948090f528f196575e9b4b81784403d3f3e9c4"
+        },
+        "aligned": 287
+      },
+      "2026-05-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "9dec39b3c15081c7e77b4dd43f8a00d5128e9f889e3496cb523ee581044323f0"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "ccbf1e3b4bb57cfc85400044a624a8417c1967402e104bf1fed6f41fbd2ac887"
+        },
+        "aligned": 287
+      },
+      "2026-06-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "be510b43710c50d2f0a1762bc9a809fa79857ecd6c970a222bf2df5ded8b1a08"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "217a55a848156296af0bb01cede0b8c10def5a7693fb2e2252e035a4ae8df7a1"
+        },
+        "aligned": 287
+      },
+      "2026-07-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "a1c5525260429fe75bb26eac635f279c8f70db9a38dd5bf0c572cfc47d9685e4"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "fae0f2c65324006b2bdf30df50c9fb50dc49f05fd548c6d7d43f9339845143cf"
+        },
+        "aligned": 287
+      },
+      "2026-08-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "0e05db1672b17259d238b18858630b4fb1b6285afbffc442ca782784254f6502"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "04613f05d81f97c9b1c9c156f3f8a592d4015c330baae062b8c784701877f3bc"
+        },
+        "aligned": 287
+      },
+      "2026-09-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c2c5ea97fa8a744e7903218081a9b3b0cc58db995a724964f62e5e97ebf5945c"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "3cfe0ca88c38ec154dd9086b6b53a40a2d7e064e5acdd5819e6488bfe372c8b7"
+        },
+        "aligned": 287
+      },
+      "2026-10-15": {
+        "metrics": {
+          "invalid": 8,
+          "duplicates": 0,
+          "valid": 280,
+          "sha256": "5f1c31bdf645489221d120079529bd311168258ef524a669e88908db22139d90"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "def03b137860740b184bb113fce1149e3a1e77f70fcd2153a3715bef787b2b65"
+        },
+        "aligned": 279
+      },
+      "2026-11-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "de27b7c40a64886e894d3857415f7a6f98bd9681abac9a9f60c625e770a721ab"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "2e3f75b188f56b56c6d3e6822bdbd3b19b631c9d24a49cacb5e905a1e992866d"
+        },
+        "aligned": 287
+      }
+    }
+  },
+  "ETHUSDT": {
+    "days": 1430,
+    "complete": 1430,
+    "matched": 13470,
+    "expected": 13489,
+    "eligible": true,
+    "missing": {},
+    "sample": {
+      "2023-01-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "87a77d71ca59883b81a2b38dfaa264005f8165762f584b03e3933ce390a71ca0"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "52d7a4baaec97d229a664bf23e3dab0ecf63063e0901083217e2a8292f73d57c"
+        },
+        "aligned": 287
+      },
+      "2023-02-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "aa3e776542b425acf16ff6135be6549b57380dfd3e06d728090db2cb797bf6b1"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "105234f1dd6019a0706fe57427cda40c58c4bd17b823481c4b258addb36e5d23"
+        },
+        "aligned": 287
+      },
+      "2023-03-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "98b4be6ae948d3e07a6620ede292d58dc506bb9124725abd55452bc07154f913"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "8073c86568e2af02e5f3c433913c6adef4d1173661745bcb93e1bde2896f45cd"
+        },
+        "aligned": 287
+      },
+      "2023-04-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "ce1acd3c9b084cf82fc93e54dda03dcee48e3f1c285614cb1eda09347a8fa777"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "24ed3dba2fc1470c924b0581383a349c08deb2410edb008090760944fe84961e"
+        },
+        "aligned": 287
+      },
+      "2023-05-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "3e4f49cb4ee3ae345856b38716c96902b6d951fcd7ae33cbcd8ad489e32d3330"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "9b9a1af5bfdaff3db52460438b19098812dbcccc3693edcdc55893538b47e00d"
+        },
+        "aligned": 287
+      },
+      "2023-06-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b425c2352ea79e31f37bcbda9a82b385e8bc92bae3472eb3309845f2583f45cd"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "79877c56c17add6f889df068386543e4936e4adfbfb97f8bc751d94a435731aa"
+        },
+        "aligned": 287
+      },
+      "2023-07-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "44f720526c21dd9609a6d23801935ab110db8d514c77fa1d12eb3f44ebcd3f89"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c49a4f066a2f7e0309f431caae1a9346bfaa2175b962c8fdb999ae0d903fffb9"
+        },
+        "aligned": 287
+      },
+      "2023-08-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "e4eea3c9f51c1096c8d19690765561c6713f5e5b61b4a5d62b08d824e0a81ee7"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c77eb406384e37d885b5879934b7935cf842594d187d059c8e57a533fd1bb272"
+        },
+        "aligned": 287
+      },
+      "2023-09-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "0c9dd61f73be97f072e61c789ca8c03e3f9e45a6937230e39329a95bb48d1e1d"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "db44e67237651d346a86f1527eaf40b8e528ab9b97492e73e5f3f7c8c27a7977"
+        },
+        "aligned": 287
+      },
+      "2023-10-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "84398ed2bdf4aa7e6f3ecb87bdaf007d22cfefd11dabb1dc098f7f3370467ce2"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "8c410937033b5a4a3acf53480b2c4f7bc84fb4e4716401a4d9c6ca6478e5cf0b"
+        },
+        "aligned": 287
+      },
+      "2023-11-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "ed1735fce459c3aab2cbb858586cc9e521f1d1e22629b66d47a793189acc82eb"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "fb0a990ba24d83454eac2ab6637c7704e10992a5a6c1cc4dcbc504bb68ca808e"
+        },
+        "aligned": 287
+      },
+      "2023-12-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "68ac7fc81fe732a1145c0b93991f9d12c338ae658871196f4bc3475e16b50199"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "7f65029472679f17fb5764a65ac8982cf22254f40178a3a603c3775b96aabfae"
+        },
+        "aligned": 287
+      },
+      "2024-01-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "a411c8774d3173c5a12392983a8d989e4818ad55679bd38db92ff3738f95be23"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "581e74b2800f880820bb6a3c6c5984c5f33922e5bac84745eafabdb76d6d91bf"
+        },
+        "aligned": 287
+      },
+      "2024-02-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "4448da80f533340e106163a4ea15712200beeba31ec7ed9a17ed645f944897b9"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "757a77b16ae788fb922f1cf03f0ef66ce7f65bbf93f68a711cdfeb3ab15cde8c"
+        },
+        "aligned": 287
+      },
+      "2024-03-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5ae8a30457ef97766d609fde8e0562ba8131b0fe19df3088c4b211226f273831"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c7084dc58e9c6902b4d8fc106459cf7f12688e6de36f1202bc57a08c07ce3226"
+        },
+        "aligned": 287
+      },
+      "2024-04-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "f8820a9298fcc32b3cddc3c284a4b14d23c272af19ebd125184e87d9adf83a9f"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c5d3da48394fb617f565b7aafcc633b4cdd37e9ae260c974171ade35127fa44c"
+        },
+        "aligned": 287
+      },
+      "2024-05-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b4cdf491c4af0955c662fff5ed7e10315dfa26b2f00193e0a4631b59d348c6da"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "4e04fb3ca99ada64bebaa4ef5b9f7476f1a67c855d8805c888cb9d520dac83eb"
+        },
+        "aligned": 287
+      },
+      "2024-06-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "8cb814c79ee2f650bcb4fccc1d1397145a729bceb1030eae0004c4d0fd090f76"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "3abc7020b5c5f586d594a2a59a907f88518ee4128f61600c4502822264ba9347"
+        },
+        "aligned": 287
+      },
+      "2024-07-15": {
+        "metrics": {
+          "invalid": 7,
+          "duplicates": 0,
+          "valid": 281,
+          "sha256": "f1c839ca7601d88d0af01962b26734d4d2d29f749aebaaa7aabd0b830cbdb77b"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "dd00c41822492792d13e695cec764b7d66d9284067cd17fb7a7fe76d7d5c6eca"
+        },
+        "aligned": 280
+      },
+      "2024-08-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5d9ffd7b306a6a5a4d00483e6d16f2dd2f3fc6c588bfc7af0f0f7e4731d258ee"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "93aabbcb124a4cae9819ae946f80efa4464a183f4dd22869f3bce1a1cd4f3947"
+        },
+        "aligned": 287
+      },
+      "2024-09-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "16bc492618c9fb23695d3ce00fd614b81f78dfa2a236029faa1d0c126dde1674"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "9781bcf8d5dd5776f364113df0a529c31f8ec39429757dfff9be702791e96109"
+        },
+        "aligned": 287
+      },
+      "2024-10-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "1ef0aa16a0d0ffe15beeb0446200ad786a398456c76a5b0ad9c83923ecfb0c36"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "942e2ce9f45126e8916c34b10dd59d5f2c9f05103e6505dff84be73f2e378e4d"
+        },
+        "aligned": 287
+      },
+      "2024-11-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5bff621669be5d8b9862cd63116450367c5c4f74a3fd4fd9e1d5ed63e7f55de9"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d61370e8272bdf86bff9d8aeb8d7df4487da0ae487f47fc463e2f45e3d59e998"
+        },
+        "aligned": 287
+      },
+      "2024-12-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c3947c161afe2f342d2912722d6ea6a6d022f4b5973889090b9a19358496d1f4"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "31a210e4bd4e51f4aa809853d6c439ab57b345f7cfabb07ed58a83454410e0f8"
+        },
+        "aligned": 287
+      },
+      "2025-01-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "dee2b27e6115694e179e2b4a041d3fcbb5d10db70e540e23041852842e3ecce2"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "299a23bc445aab81ab88c0e800ef2d2cfff01db5025d2b79ab317bf7e638be45"
+        },
+        "aligned": 287
+      },
+      "2025-02-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "4d796a0e2495561d5351bc429cc72e1b77943ee28255b3b718bc75ae8a610028"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "47b7a4b393ba92565b3add4d0a118c6d746943dda34db59d8c69451df951a53c"
+        },
+        "aligned": 287
+      },
+      "2025-03-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "6853ad6b29d1ba3cb658cfee65125a60bc7578b73453e3202dd6cc17d5687e00"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "ca043b9eab789e6892f55e9bf7d1f6082e71e0b107e8a64f4536e3450e764d12"
+        },
+        "aligned": 287
+      },
+      "2025-04-15": {
+        "metrics": {
+          "invalid": 5,
+          "duplicates": 0,
+          "valid": 283,
+          "sha256": "601f9b6efa4bf20ae14b7f6621d97e5161fcc813806136a215d01a62b9f5ce56"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "b079007c64636dc4873df92a56dbc21f65776591411bbbaa4c6e0cfd771d093c"
+        },
+        "aligned": 282
+      },
+      "2025-05-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "02ab00742681bbabb905e823a027d72b4b581b8bb06bd2c0fd3aa4bec08854e3"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "75089c09f7672d379f15569099ff95e06a690c7d12559b41ca9d214c01416f4e"
+        },
+        "aligned": 287
+      },
+      "2025-06-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "fc73a898743fd3a071265fa85ff1e9548e0701960522298c0e51deee6f1d98e6"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5ba2cd54bd9d74da6cd4acdf569e72e8ba1094a24218fb7a591c79d7d3adb969"
+        },
+        "aligned": 287
+      },
+      "2025-07-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5ca016a863bf7aa61f83e49a2eeac53970a37385ef1f239da1967b797c06f6e4"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "6d861cba13ac0704de40da051f67c573a85ce3ee0f01ded02a141be43bcc0b3d"
+        },
+        "aligned": 287
+      },
+      "2025-08-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "56d50e9a5fe396b4215d5826922832d8066d023c5ceb8e8af5502b7f51312974"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "3dbe2d9264cd08bf08168d01be7ceb2f53799a5fcabdfbeb2c654c0d45c8f855"
+        },
+        "aligned": 287
+      },
+      "2025-09-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "05d35877057f59ce6fd1a0f96b8636a30c8c0bf432a3bf9d704eecc60cfcb21f"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "23afc8ef5a54b60f7098a7f09e8ea206b7ced49f5af67492b9c398369cf6ec18"
+        },
+        "aligned": 287
+      },
+      "2025-10-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "2e7eefa8c5fe82e6d834d5301bfcc05730410517004cf4f8406d1492c86a59b9"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5ab67b5700d1b1e18b957aae3fb2ef3769ff76ed9eb3dd49892197f4d4b8d684"
+        },
+        "aligned": 287
+      },
+      "2025-11-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "f91da635164e0e2345dbcbdc422a7c4bde59c3e46a261679626feae06940fe6e"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "38848dae50ed3f2d7934489b38dc89ee23f43cc03697604b2d46fef7862633fe"
+        },
+        "aligned": 287
+      },
+      "2025-12-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "2ecba41fb3de5943720b6996f2b1a2c0ee6a7fc08287fdb97c35cbf6468d8699"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "c39ad41fa67678084280e79092725eaa07fd7829fbab2c821cb62e8b6e4184cf"
+        },
+        "aligned": 287
+      },
+      "2026-01-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "f4ae779907eaff4ddd1a2812eaf29aeef5234c2474a1f2ac0e212b10aa673825"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "8f7b9f43bc4c755725bc6e1d25d5342db51bb2e4b4ef91e06035a35bb5ba91c0"
+        },
+        "aligned": 287
+      },
+      "2026-02-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "978c041850815486eac8dce523ac8dcfe0e0dd906bbc637c455a119938d86f0c"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "e4df9a673aaf7d192e866645a51cb54e478d41d683e01c91a92b390f57249b03"
+        },
+        "aligned": 287
+      },
+      "2026-03-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d4997585972afffbccf8548bbadf23103fabcd8e75058afcaff84d395195734c"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "254f17e470e901e71337b37129341f7f8a97aa9013e787a73fd11dfd9211441a"
+        },
+        "aligned": 287
+      },
+      "2026-04-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "483b1757dad8a7e9ab5fd9d9da32341c430d9ba808a24ac82a56bfdcf927dd73"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "7cd52a423c3096850825c18c4e2ad48dfac68e6dde3e8e30ab2db15f8e4ac104"
+        },
+        "aligned": 287
+      },
+      "2026-05-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "e78c5edbf68adc6862d86dc9968593cfe56471f038bb1cef0af115c3ac98ae48"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "40ddf68dc90c40c30b39dc183aa0eedbaa4aa922da3278f545af8fc8b0f4f6b5"
+        },
+        "aligned": 287
+      },
+      "2026-06-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "6e9e5afca72f65b235fb7b102c4c1cc878c5f1807f40f3b51946e4f1c9f1d13a"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "2cae7eda7897e7536b209e6bbe166dfad8234c8e85c87aeaceeb521ac888ff1e"
+        },
+        "aligned": 287
+      },
+      "2026-07-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "8eafe3e4c8f2116d646d282c183103b2316987123d5fb2ade6c1dac6f0a245fe"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "cf4c02f96bb58e9bea1d241bc8e8d281df44dff7764b5f3de656a7adbab1668e"
+        },
+        "aligned": 287
+      },
+      "2026-08-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "5f61b9bb7cee429f949d4a252349b4b6277f4b778310c316ba96523319db26ba"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "d82af7853974a3b00b6f03ca41ac5969b33b47a4993e7d7ef8785a86facfb888"
+        },
+        "aligned": 287
+      },
+      "2026-09-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "91e356274e0952486b867c1347da8bb8bedf71102a6f16764b8edb0790eca720"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "15e7c884e055844e9c599b53fb94e27d56c8d3dbc3653180cfba546a6fc335c9"
+        },
+        "aligned": 287
+      },
+      "2026-10-15": {
+        "metrics": {
+          "invalid": 7,
+          "duplicates": 0,
+          "valid": 281,
+          "sha256": "3fb91f063977dba203435bc61aaae92ba3333152daf9b496a0b023001e7a899a"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "baf8e9bca810bd46399ed3162bd8f472646dec8ee1bc944853b87cd05eafd6cc"
+        },
+        "aligned": 280
+      },
+      "2026-11-15": {
+        "metrics": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "a542bd43ecf6b4ba667d513884a09a4be2caf959a3c1cb96b693cb3b7f315637"
+        },
+        "klines": {
+          "invalid": 0,
+          "duplicates": 0,
+          "valid": 288,
+          "sha256": "89366f5cf67b8db5702e75b205c1ce4be0d79252bc0b7965e3a6e9a5dab8a49c"
+        },
+        "aligned": 287
+      }
+    }
+  }
+}
