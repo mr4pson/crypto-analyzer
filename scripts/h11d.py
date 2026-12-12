@@ -27,7 +27,7 @@ def catalog(raw, symbol):
                                                      earliest=str(min(dates)), missingOrDuplicate=issues)
 
 
-def interest(root, symbol):
+def interest(root, symbol, *, values=False):
     digest = sha256()
     valid = []
     for start, n in chunks():
@@ -35,10 +35,12 @@ def interest(root, symbol):
         raw = (root/(sha256(path.encode()).hexdigest()+".json")).read_bytes()
         digest.update(f"{path} {sha256(raw).hexdigest()}\n".encode())
         grid = normalize(decode(raw, symbol), "open-interest", start, n)
-        valid.extend(start+i*STEP in grid for i in range(n))
+        for i in range(n):
+            row = grid.get(start+i*STEP)
+            valid.append(row[0] if row else None)
     if len(valid) != LENGTH*288:
         raise ValueError("Incorrect OI window")
-    return valid, digest.hexdigest()
+    return (valid if values else [v is not None for v in valid]), digest.hexdigest()
 
 
 def full_hours(valid):

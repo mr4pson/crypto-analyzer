@@ -17,7 +17,7 @@ SLOTS = 288
 FIELDS = ("open", "high", "low", "close", "volume")
 
 
-def build(rows, start, symbol=ETH):
+def build(rows, start, symbol=ETH, *, boundaries=False):
     header = next(rows)
     ti, si, qi, pi, uid = [header.index(k) for k in ("timestamp", "symbol", "size", "price", "trdMatchID")]
     ids = set()
@@ -35,6 +35,7 @@ def build(rows, start, symbol=ETH):
             raise ValueError("Invalid timestamp, price or size")
         if last is None:
             first = t
+            first_id = row[uid]
         elif t != last:
             sign = 1 if t > last else -1
             if direction and direction != sign:
@@ -42,6 +43,7 @@ def build(rows, start, symbol=ETH):
             direction = sign
             gap = max(gap, abs(t-last))
         last = t
+        last_id = row[uid]
         i = int(t)//300
         bar = bars[i]
         if bar is None:
@@ -55,13 +57,17 @@ def build(rows, start, symbol=ETH):
         raise ValueError("Empty archive")
     if direction < 0:
         first, last = last, first
+        first_id, last_id = last_id, first_id
         # Reverse the file order including ties. Only the endpoints change.
         for bar in bars:
             if bar:
                 bar[0], bar[3] = bar[3], bar[0]
-    return [tuple(b) if b else None for b in bars], dict(
+    stats = dict(
         trades=len(ids), reverse=direction < 0, empty=bars.count(None),
         maxGapSeconds=str(max(gap, first, 86400-last)))
+    if boundaries:
+        stats.update(first=str(start+first), last=str(start+last), firstId=first_id, lastId=last_id)
+    return [tuple(b) if b else None for b in bars], stats
 
 
 def daily(args, symbol=ETH):
