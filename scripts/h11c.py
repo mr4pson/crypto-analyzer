@@ -17,7 +17,7 @@ SLOTS = 288
 FIELDS = ("open", "high", "low", "close", "volume")
 
 
-def build(rows, start):
+def build(rows, start, symbol=ETH):
     header = next(rows)
     ti, si, qi, pi, uid = [header.index(k) for k in ("timestamp", "symbol", "size", "price", "trdMatchID")]
     ids = set()
@@ -26,7 +26,7 @@ def build(rows, start):
     first = last = None
     gap = Decimal(0)
     for row in rows:
-        if row[si] != ETH or not row[uid].strip() or row[uid] in ids:
+        if row[si] != symbol or not row[uid].strip() or row[uid] in ids:
             raise ValueError("Wrong contract or missing/duplicate trade ID")
         ids.add(row[uid])
         t, size, price = Decimal(row[ti])-start, Decimal(row[qi]), Decimal(row[pi])
@@ -64,13 +64,13 @@ def build(rows, start):
         maxGapSeconds=str(max(gap, first, 86400-last)))
 
 
-def daily(args):
+def daily(args, symbol=ETH):
     root, day = args
-    file = root/trade_name(ETH, day)
+    file = root/trade_name(symbol, day)
     digest = sha256(file.read_bytes()).hexdigest()
     try:
         with gzip.open(file, "rt", encoding="utf-8-sig", newline="") as stream:
-            bars, stats = build(csv.reader(stream), timestamp(day.year, day.month, day.day)//1000)
+            bars, stats = build(csv.reader(stream), timestamp(day.year, day.month, day.day)//1000, symbol)
     except (ValueError, ArithmeticError, IndexError, OSError, EOFError, csv.Error, StopIteration) as exc:
         return [None]*SLOTS, dict(sha256=digest, error=str(exc) or type(exc).__name__, empty=SLOTS)
     return bars, dict(stats, sha256=digest)

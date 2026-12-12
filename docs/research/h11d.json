@@ -1,0 +1,218 @@
+{
+  "BTCUSDT": {
+    "catalog": {
+      "sha256": "2ed02264783c393ea12989e1371e17901ba207eb796116426e9608d47392f98c",
+      "earliest": "2020-03-25",
+      "missingOrDuplicate": []
+    },
+    "oi": {
+      "slots": 210528,
+      "missing": 0,
+      "hours": 17543,
+      "complete": 17543,
+      "passed": true,
+      "sha256": "3f90b01242ebdc7f1fa3b5ce8d0bfb2cc097c97e07e869a857823095658e1741"
+    },
+    "cost": {
+      "weightedBytes": 43140401165,
+      "weightedTrades": 1138028600,
+      "heavyBytes": 75358664268,
+      "sampleBytes": 472008901
+    },
+    "samples": {
+      "2023-02-15": {
+        "trades": 1660439,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "17.9466",
+        "sha256": "2ab9015e2b59fb4c331352b5aa67f73c38091a95e2498c01ca2fb8133ca94467",
+        "bytes": 60449908,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2023-05-15": {
+        "trades": 917270,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "14.3669",
+        "sha256": "53ca16efafb1eee5c49de782d95428b6536ae72911b0d9cb7699bd95ca50f0b5",
+        "bytes": 33802014,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2023-08-15": {
+        "trades": 354239,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "30.2209",
+        "sha256": "81847e053163ff45adaf8d95bffb6852822e40cf0316295e669b09fe691b391a",
+        "bytes": 13202725,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2023-11-15": {
+        "trades": 1427030,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "9.8360",
+        "sha256": "50cca6333b61f301f1de0fc160f824227017eb021e7607957d48cf9d9273e4e0",
+        "bytes": 55778772,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2024-02-15": {
+        "trades": 1638835,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "6.8629",
+        "sha256": "d186bec760d0cd3a2d92bf9d18de82965c35f9b4d1ef69e87f448253c75c6170",
+        "bytes": 63114198,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2024-05-15": {
+        "trades": 1731869,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "16.7454",
+        "sha256": "70513f2e3d9f3a8383809a902fed6e74ba9636dabde6280249d54849dbdeb4da",
+        "bytes": 66601699,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2024-08-15": {
+        "trades": 1939950,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "9.8259",
+        "sha256": "44bfa1502d7ec050e903a16d5b0a294977b133698391a7036383e28e9b28635c",
+        "bytes": 75969757,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2024-11-15": {
+        "trades": 2782949,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "8.7589",
+        "sha256": "12f22abe8ffe2cb38c7f53b4e64d09162e1b801072c62fe28e3ef31eedb12e05",
+        "bytes": 103089828,
+        "aligned": 287,
+        "jointHours": 24
+      }
+    },
+    "passed": true
+  },
+  "ETHUSDT": {
+    "catalog": {
+      "sha256": "e152638f43bc98910c43322e1b30914298f500b19841b2818870a05eeca342fc",
+      "earliest": "2020-10-21",
+      "missingOrDuplicate": []
+    },
+    "oi": {
+      "slots": 210528,
+      "missing": 0,
+      "hours": 17543,
+      "complete": 17543,
+      "passed": true,
+      "sha256": "f822e51202e034a5e93673a3532a2c4c963322d2e9fb09dfd52f10ea54e370bd"
+    },
+    "cost": {
+      "weightedBytes": 22125074068,
+      "weightedTrades": 575823033,
+      "heavyBytes": 40599617923,
+      "sampleBytes": 242053911
+    },
+    "samples": {
+      "2023-02-15": {
+        "trades": 830042,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "38.2539",
+        "sha256": "6caec2bd52ae4cd15a44d6e1cfe473ee51fe837f973076b20894912df2e7cdb9",
+        "bytes": 30510314,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2023-05-15": {
+        "trades": 461509,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "33.2641",
+        "sha256": "b014940e17cf61e9e2cbf80f05fab6abeb499f76d56f7df75585f17b458d16b9",
+        "bytes": 17202942,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2023-08-15": {
+        "trades": 225036,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "83.6210",
+        "sha256": "4feea6fb899b2546a465955e38b5f7dbb0e36eb61198aebd8cabfe7a1b23a348",
+        "bytes": 7878629,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2023-11-15": {
+        "trades": 577541,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "23.1006",
+        "sha256": "e1a10888a791205080379dde6649937ece04ac739982f98e2c47357f68318ff9",
+        "bytes": 22851165,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2024-02-15": {
+        "trades": 1033904,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "15.7477",
+        "sha256": "bede51cf54c2007058c135d24f54d0ecbcb263faa843f5d9e5de8e552c125f0d",
+        "bytes": 39348041,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2024-05-15": {
+        "trades": 667102,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "22.7651",
+        "sha256": "95a12d4f8debfdfc8eb5a1a78cd1ff2885a22583c06e225696d7178f3947bd84",
+        "bytes": 26314133,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2024-08-15": {
+        "trades": 1068918,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "16.2376",
+        "sha256": "3b459ec14c68cef7aa616f715ed0e92e143d2af7aef60de0aa5c4560618500f0",
+        "bytes": 42408854,
+        "aligned": 287,
+        "jointHours": 24
+      },
+      "2024-11-15": {
+        "trades": 1436444,
+        "reverse": false,
+        "empty": 0,
+        "maxGapSeconds": "8.7873",
+        "sha256": "5cfdf2db2f9f3dfcf1b9b26a6c720be6708070409ae5ce8de185c04cea6b6a37",
+        "bytes": 55539833,
+        "aligned": 287,
+        "jointHours": 24
+      }
+    },
+    "passed": true
+  },
+  "otherDates": {
+    "before2021": 72,
+    "first": "2020-10-21",
+    "later": 699,
+    "laterExpected": 699
+  },
+  "freeBytesAfterSamples": 174936416256,
+  "passed": true
+}

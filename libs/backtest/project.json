@@ -6,6 +6,18 @@
   "tags": ["scope:shared", "type:logic"],
   "// targets": "to see all targets run: nx show project backtest --web",
   "targets": {
+    "h11d-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h11d_fetch.py" }
+    },
+    "h11d": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h11d.py" }
+    },
+    "h11d-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h11d.py" }
+    },
     "h11c-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h11c_fetch.py" }
