@@ -47,10 +47,10 @@ def listing(symbol, kind):
         marker = batch[-1]
 
 
-def slots(rows, symbol, kind, day):
+def slots(rows, symbol, kind, day, *, include_rows=False):
     start = int(datetime.combine(day, datetime.min.time(), timezone.utc).timestamp())*1000
     counts = Counter()
-    good = set()
+    good = {}
     invalid = 0
     for row in rows:
         if row[0] == ("create_time" if kind == "metrics" else "open_time"):
@@ -58,7 +58,7 @@ def slots(rows, symbol, kind, day):
         if kind == "metrics":
             stamp = int(datetime.strptime(row[0], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).timestamp())*1000
             ok = row[1] == symbol
-            values = [float(row[2])]
+            values = [float(row[2] or "nan")]
         else:
             stamp = int(row[0])
             ok = int(row[6]) == stamp+STEP-1
@@ -66,10 +66,11 @@ def slots(rows, symbol, kind, day):
         counts[stamp] += 1
         if (ok and start <= stamp < start+288*STEP and stamp % STEP == 0
                 and all(isfinite(x) and x > 0 for x in values)):
-            good.add(stamp)
+            good[stamp] = row
         else:
             invalid += 1
-    valid = {(t-start)//STEP for t in good if counts[t] == 1}
+    unique = {(t-start)//STEP: row for t, row in good.items() if counts[t] == 1}
+    valid = unique if include_rows else set(unique)
     return valid, dict(invalid=invalid, duplicates=sum(n-1 for n in counts.values()), valid=len(valid))
 
 

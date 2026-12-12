@@ -6,6 +6,22 @@
   "tags": ["scope:shared", "type:logic"],
   "// targets": "to see all targets run: nx show project backtest --web",
   "targets": {
+    "h11a-gaps": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h11a_gaps.py" }
+    },
+    "h11a-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h11a_fetch.py" }
+    },
+    "h11a": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h11a.py" }
+    },
+    "h11a-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h11a.py" }
+    },
     "h11-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h11_data.py" }

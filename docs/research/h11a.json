@@ -1,0 +1,199 @@
+{
+  "BTCUSDT": {
+    "selloff": {
+      "hours": 707,
+      "missing": 2
+    },
+    "ordinary": {
+      "hours": 32763,
+      "missing": 152
+    },
+    "possible": 34151,
+    "usable": 33470,
+    "invalidOI": 487,
+    "invalidHours": 6,
+    "eligible": false,
+    "sha256": "2d1bbea182152d0f48dc1ad71b2611739174ca6a5833c50d75438fd20ed77dde",
+    "event": {
+      "raw": 117,
+      "kept": 99,
+      "bySymbol": {
+        "BTCUSDT": 99,
+        "ETHUSDT": 0
+      },
+      "years": {
+        "2023": {
+          "raw": 49,
+          "kept": 42
+        },
+        "2024": {
+          "raw": 44,
+          "kept": 35
+        },
+        "2025": {
+          "raw": 13,
+          "kept": 11
+        },
+        "2026": {
+          "raw": 11,
+          "kept": 11
+        }
+      },
+      "eligible": false
+    },
+    "control": {
+      "raw": 238,
+      "kept": 175,
+      "bySymbol": {
+        "BTCUSDT": 175,
+        "ETHUSDT": 0
+      },
+      "years": {
+        "2023": {
+          "raw": 19,
+          "kept": 18
+        },
+        "2024": {
+          "raw": 83,
+          "kept": 60
+        },
+        "2025": {
+          "raw": 69,
+          "kept": 47
+        },
+        "2026": {
+          "raw": 67,
+          "kept": 50
+        }
+      },
+      "eligible": true
+    }
+  },
+  "ETHUSDT": {
+    "selloff": {
+      "hours": 1125,
+      "missing": 3
+    },
+    "ordinary": {
+      "hours": 32345,
+      "missing": 72
+    },
+    "possible": 34151,
+    "usable": 33470,
+    "invalidOI": 231,
+    "invalidHours": 6,
+    "eligible": false,
+    "sha256": "34aaefd54c00641481be8c4f5bd36935f8de7d82009ed900fc79047a6c31c520",
+    "event": {
+      "raw": 167,
+      "kept": 134,
+      "bySymbol": {
+        "BTCUSDT": 0,
+        "ETHUSDT": 134
+      },
+      "years": {
+        "2023": {
+          "raw": 56,
+          "kept": 43
+        },
+        "2024": {
+          "raw": 42,
+          "kept": 31
+        },
+        "2025": {
+          "raw": 40,
+          "kept": 31
+        },
+        "2026": {
+          "raw": 29,
+          "kept": 29
+        }
+      },
+      "eligible": true
+    },
+    "control": {
+      "raw": 372,
+      "kept": 241,
+      "bySymbol": {
+        "BTCUSDT": 0,
+        "ETHUSDT": 241
+      },
+      "years": {
+        "2023": {
+          "raw": 35,
+          "kept": 30
+        },
+        "2024": {
+          "raw": 119,
+          "kept": 78
+        },
+        "2025": {
+          "raw": 122,
+          "kept": 71
+        },
+        "2026": {
+          "raw": 96,
+          "kept": 62
+        }
+      },
+      "eligible": true
+    }
+  },
+  "combined": {
+    "event": {
+      "raw": 284,
+      "kept": 184,
+      "bySymbol": {
+        "BTCUSDT": 84,
+        "ETHUSDT": 100
+      },
+      "years": {
+        "2023": {
+          "raw": 105,
+          "kept": 63
+        },
+        "2024": {
+          "raw": 86,
+          "kept": 49
+        },
+        "2025": {
+          "raw": 53,
+          "kept": 39
+        },
+        "2026": {
+          "raw": 40,
+          "kept": 33
+        }
+      },
+      "eligible": true
+    },
+    "control": {
+      "raw": 610,
+      "kept": 304,
+      "bySymbol": {
+        "BTCUSDT": 139,
+        "ETHUSDT": 165
+      },
+      "years": {
+        "2023": {
+          "raw": 54,
+          "kept": 42
+        },
+        "2024": {
+          "raw": 202,
+          "kept": 100
+        },
+        "2025": {
+          "raw": 191,
+          "kept": 84
+        },
+        "2026": {
+          "raw": 163,
+          "kept": 78
+        }
+      },
+      "eligible": true
+    }
+  },
+  "eligible": false
+}

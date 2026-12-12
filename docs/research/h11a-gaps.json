@@ -1,0 +1,378 @@
+{
+  "BTCUSDT-2023-09-12": {
+    "sha256": "0dae300fe554f6a8e6996e8faa9f2bf07e929d76656c1753f076e2ab60642e0e",
+    "gaps": {
+      "1694507700000": {
+        "inside": false,
+        "previousTime": 1694507628281,
+        "nextTime": 1694508819137,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1694508000000": {
+        "inside": false,
+        "previousTime": 1694507628281,
+        "nextTime": 1694508819137,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1694508300000": {
+        "inside": false,
+        "previousTime": 1694507628281,
+        "nextTime": 1694508819137,
+        "idGap": 0,
+        "aggregateGap": 0
+      }
+    }
+  },
+  "BTCUSDT-2024-10-28": {
+    "sha256": "2911e8337d4203f706ae5fddb8ed9064c129cc7c6c11360cde22a6e6b23b6f6a",
+    "gaps": {
+      "1730132700000": {
+        "inside": false,
+        "previousTime": 1730132443107,
+        "nextTime": 1730133313575,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730133000000": {
+        "inside": false,
+        "previousTime": 1730132443107,
+        "nextTime": 1730133313575,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730145600000": {
+        "inside": true,
+        "previousTime": 1730145599978,
+        "nextTime": 1730145600018,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730145900000": {
+        "inside": true,
+        "previousTime": 1730145899845,
+        "nextTime": 1730145900019,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730146200000": {
+        "inside": true,
+        "previousTime": 1730146199957,
+        "nextTime": 1730146200317,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730146500000": {
+        "inside": true,
+        "previousTime": 1730146499739,
+        "nextTime": 1730146500075,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730146800000": {
+        "inside": true,
+        "previousTime": 1730146799924,
+        "nextTime": 1730146800016,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730147100000": {
+        "inside": true,
+        "previousTime": 1730147099977,
+        "nextTime": 1730147100015,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730147400000": {
+        "inside": true,
+        "previousTime": 1730147399939,
+        "nextTime": 1730147400015,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730147700000": {
+        "inside": true,
+        "previousTime": 1730147699988,
+        "nextTime": 1730147700016,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730148000000": {
+        "inside": true,
+        "previousTime": 1730147999911,
+        "nextTime": 1730148000016,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730148300000": {
+        "inside": true,
+        "previousTime": 1730148299948,
+        "nextTime": 1730148300083,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730148600000": {
+        "inside": true,
+        "previousTime": 1730148598841,
+        "nextTime": 1730148600195,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730148900000": {
+        "inside": true,
+        "previousTime": 1730148899647,
+        "nextTime": 1730148900395,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730149200000": {
+        "inside": true,
+        "previousTime": 1730149199778,
+        "nextTime": 1730149200150,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730149500000": {
+        "inside": true,
+        "previousTime": 1730149499740,
+        "nextTime": 1730149500018,
+        "idGap": 0,
+        "aggregateGap": 0
+      }
+    }
+  },
+  "BTCUSDT-2025-01-29": {
+    "sha256": "b73cf1c45ee38bca4ed2b227ce9d829e2c586f0d1f8368738624e1390e0828ac",
+    "gaps": {
+      "1738113900000": {
+        "inside": true,
+        "previousTime": 1738113899566,
+        "nextTime": 1738113900038,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1738114200000": {
+        "inside": true,
+        "previousTime": 1738114199907,
+        "nextTime": 1738114200044,
+        "idGap": 0,
+        "aggregateGap": 0
+      }
+    }
+  },
+  "BTCUSDT-2025-08-29": {
+    "sha256": "b3022cd70c90e8d026c8adaf3a62accdc5c7d9b2ae00daa9e1eebad15e3be248",
+    "gaps": {
+      "1756448400000": {
+        "inside": false,
+        "previousTime": 1756448254786,
+        "nextTime": 1756449424429,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1756448700000": {
+        "inside": false,
+        "previousTime": 1756448254786,
+        "nextTime": 1756449424429,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1756449000000": {
+        "inside": false,
+        "previousTime": 1756448254786,
+        "nextTime": 1756449424429,
+        "idGap": 0,
+        "aggregateGap": 0
+      }
+    }
+  },
+  "ETHUSDT-2023-09-12": {
+    "sha256": "0ff1ebcdb77c7b43d98f5864b3659e41c6725a1fbe2f3de401af99dc9b9717f1",
+    "gaps": {
+      "1694507700000": {
+        "inside": false,
+        "previousTime": 1694507628429,
+        "nextTime": 1694508819356,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1694508000000": {
+        "inside": false,
+        "previousTime": 1694507628429,
+        "nextTime": 1694508819356,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1694508300000": {
+        "inside": false,
+        "previousTime": 1694507628429,
+        "nextTime": 1694508819356,
+        "idGap": 0,
+        "aggregateGap": 0
+      }
+    }
+  },
+  "ETHUSDT-2024-10-28": {
+    "sha256": "9f95f244817952a0f97358f6d62876ad07567a37e73f78d8e8c4341aec8485ce",
+    "gaps": {
+      "1730132700000": {
+        "inside": false,
+        "previousTime": 1730132443188,
+        "nextTime": 1730133314034,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730133000000": {
+        "inside": false,
+        "previousTime": 1730132443188,
+        "nextTime": 1730133314034,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730145600000": {
+        "inside": true,
+        "previousTime": 1730145599811,
+        "nextTime": 1730145601339,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730145900000": {
+        "inside": true,
+        "previousTime": 1730145899929,
+        "nextTime": 1730145900341,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730146200000": {
+        "inside": true,
+        "previousTime": 1730146199557,
+        "nextTime": 1730146200016,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730146500000": {
+        "inside": true,
+        "previousTime": 1730146499762,
+        "nextTime": 1730146500015,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730146800000": {
+        "inside": true,
+        "previousTime": 1730146799638,
+        "nextTime": 1730146800273,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730147100000": {
+        "inside": true,
+        "previousTime": 1730147099966,
+        "nextTime": 1730147101091,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730147400000": {
+        "inside": true,
+        "previousTime": 1730147399266,
+        "nextTime": 1730147400128,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730147700000": {
+        "inside": true,
+        "previousTime": 1730147699888,
+        "nextTime": 1730147700402,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730148000000": {
+        "inside": true,
+        "previousTime": 1730147999677,
+        "nextTime": 1730148000719,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730148300000": {
+        "inside": true,
+        "previousTime": 1730148299914,
+        "nextTime": 1730148300016,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730148600000": {
+        "inside": true,
+        "previousTime": 1730148599510,
+        "nextTime": 1730148600939,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730148900000": {
+        "inside": true,
+        "previousTime": 1730148899602,
+        "nextTime": 1730148900045,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730149200000": {
+        "inside": true,
+        "previousTime": 1730149199756,
+        "nextTime": 1730149200016,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1730149500000": {
+        "inside": true,
+        "previousTime": 1730149499924,
+        "nextTime": 1730149500439,
+        "idGap": 0,
+        "aggregateGap": 0
+      }
+    }
+  },
+  "ETHUSDT-2025-01-29": {
+    "sha256": "e28dffc30afbde298bb7585c55f41ee19317372905da2ad0b128dafa45d142c0",
+    "gaps": {
+      "1738113900000": {
+        "inside": true,
+        "previousTime": 1738113899240,
+        "nextTime": 1738113900022,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1738114200000": {
+        "inside": true,
+        "previousTime": 1738114199929,
+        "nextTime": 1738114200047,
+        "idGap": 0,
+        "aggregateGap": 0
+      }
+    }
+  },
+  "ETHUSDT-2025-08-29": {
+    "sha256": "ed8f4ee8e19ca8f9d20742e78fe687f8090d803e24a3faa5d07afc9951be993e",
+    "gaps": {
+      "1756448400000": {
+        "inside": false,
+        "previousTime": 1756448254755,
+        "nextTime": 1756449424472,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1756448700000": {
+        "inside": false,
+        "previousTime": 1756448254755,
+        "nextTime": 1756449424472,
+        "idGap": 0,
+        "aggregateGap": 0
+      },
+      "1756449000000": {
+        "inside": false,
+        "previousTime": 1756448254755,
+        "nextTime": 1756449424472,
+        "idGap": 0,
+        "aggregateGap": 0
+      }
+    }
+  }
+}
