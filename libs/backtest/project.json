@@ -70,6 +70,22 @@
       "executor": "nx:run-commands",
       "options": { "command": "python -B -m unittest discover -s scripts -p test_h9.py" }
     },
+    "h8-archives": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h8_archives.py" }
+    },
+    "h8-coverage": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h8_coverage.py" }
+    },
+    "h8-capacity": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h8_capacity.py" }
+    },
+    "h8-capacity-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h8_capacity.py" }
+    },
     "h8-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python scripts/h8_data.py" }

@@ -1,0 +1,703 @@
+{
+  "delivery": {
+    "data/spot/daily/": [
+      "aggTrades",
+      "klines",
+      "trades"
+    ],
+    "data/spot/monthly/": [
+      "aggTrades",
+      "klines",
+      "trades"
+    ],
+    "data/futures/um/monthly/klines/BTCUSDT_": [
+      "BTCUSDT_210326",
+      "BTCUSDT_210625",
+      "BTCUSDT_210924",
+      "BTCUSDT_211231",
+      "BTCUSDT_220325",
+      "BTCUSDT_220624",
+      "BTCUSDT_220930",
+      "BTCUSDT_221230",
+      "BTCUSDT_230331",
+      "BTCUSDT_230630",
+      "BTCUSDT_230929",
+      "BTCUSDT_231229",
+      "BTCUSDT_240329",
+      "BTCUSDT_240628",
+      "BTCUSDT_240927",
+      "BTCUSDT_241227",
+      "BTCUSDT_250328",
+      "BTCUSDT_250627",
+      "BTCUSDT_250926",
+      "BTCUSDT_251226",
+      "BTCUSDT_260327",
+      "BTCUSDT_260626",
+      "BTCUSDT_260925",
+      "BTCUSDT_261225",
+      "BTCUSDT_270326"
+    ],
+    "data/futures/um/daily/bookTicker/BTCUSDT_": [
+      "BTCUSDT_230630",
+      "BTCUSDT_230929",
+      "BTCUSDT_231229",
+      "BTCUSDT_240329",
+      "BTCUSDT_240628",
+      "BTCUSDT_240927"
+    ],
+    "data/futures/um/monthly/bookTicker/BTCUSDT_": [
+      "BTCUSDT_230630",
+      "BTCUSDT_230929",
+      "BTCUSDT_231229",
+      "BTCUSDT_240329",
+      "BTCUSDT_240628",
+      "BTCUSDT_240927"
+    ],
+    "data/futures/um/daily/bookDepth/BTCUSDT_": [
+      "BTCUSDT_230331",
+      "BTCUSDT_230630",
+      "BTCUSDT_230929",
+      "BTCUSDT_231229",
+      "BTCUSDT_240329",
+      "BTCUSDT_240628",
+      "BTCUSDT_240927",
+      "BTCUSDT_241227",
+      "BTCUSDT_250328",
+      "BTCUSDT_250627",
+      "BTCUSDT_250926",
+      "BTCUSDT_251226",
+      "BTCUSDT_260327",
+      "BTCUSDT_260626",
+      "BTCUSDT_260925",
+      "BTCUSDT_261225",
+      "BTCUSDT_270326"
+    ],
+    "data/futures/um/monthly/klines/ETHUSDT_": [
+      "ETHUSDT_210326",
+      "ETHUSDT_210625",
+      "ETHUSDT_210924",
+      "ETHUSDT_211231",
+      "ETHUSDT_220325",
+      "ETHUSDT_220624",
+      "ETHUSDT_220930",
+      "ETHUSDT_221230",
+      "ETHUSDT_230331",
+      "ETHUSDT_230630",
+      "ETHUSDT_230929",
+      "ETHUSDT_231229",
+      "ETHUSDT_240329",
+      "ETHUSDT_240628",
+      "ETHUSDT_240927",
+      "ETHUSDT_241227",
+      "ETHUSDT_250328",
+      "ETHUSDT_250627",
+      "ETHUSDT_250926",
+      "ETHUSDT_251226",
+      "ETHUSDT_260327",
+      "ETHUSDT_260626",
+      "ETHUSDT_260925",
+      "ETHUSDT_261225",
+      "ETHUSDT_270326"
+    ],
+    "data/futures/um/daily/bookTicker/ETHUSDT_": [
+      "ETHUSDT_230630",
+      "ETHUSDT_230929",
+      "ETHUSDT_231229",
+      "ETHUSDT_240329",
+      "ETHUSDT_240628",
+      "ETHUSDT_240927"
+    ],
+    "data/futures/um/monthly/bookTicker/ETHUSDT_": [
+      "ETHUSDT_230630",
+      "ETHUSDT_230929",
+      "ETHUSDT_231229",
+      "ETHUSDT_240329",
+      "ETHUSDT_240628",
+      "ETHUSDT_240927"
+    ],
+    "data/futures/um/daily/bookDepth/ETHUSDT_": [
+      "ETHUSDT_230331",
+      "ETHUSDT_230630",
+      "ETHUSDT_230929",
+      "ETHUSDT_231229",
+      "ETHUSDT_240329",
+      "ETHUSDT_240628",
+      "ETHUSDT_240927",
+      "ETHUSDT_241227",
+      "ETHUSDT_250328",
+      "ETHUSDT_250627",
+      "ETHUSDT_250926",
+      "ETHUSDT_251226",
+      "ETHUSDT_260327",
+      "ETHUSDT_260626",
+      "ETHUSDT_260925",
+      "ETHUSDT_261225",
+      "ETHUSDT_270326"
+    ]
+  },
+  "first": "2023-01-01",
+  "endExclusive": "2026-12-01",
+  "markets": {
+    "ADA": {
+      "series": {
+        "spot": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "perp": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "mark": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "rates": {
+          "count": 4651,
+          "jitterMs": 29,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        }
+      },
+      "minutes": 2059200,
+      "missingMinutes": [],
+      "depth": {
+        "first": "2023-01-01",
+        "last": "2026-11-30",
+        "count": 1426,
+        "missing": [
+          "2023-02-08",
+          "2023-02-09",
+          "2024-04-18",
+          "2026-10-08"
+        ]
+      },
+      "tickerDays": 320,
+      "tickerMonths": [
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04"
+      ],
+      "depthSample": "https://data.binance.vision/data/futures/um/daily/bookDepth/ADAUSDT/ADAUSDT-bookDepth-2026-11-30.zip",
+      "depthPercentage": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        -0.2,
+        0.2,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "rows": 34560,
+      "sha256": "ae72b066613da23bd0116eb6afef9c25eb1d2ce611c39608c045a120993db443"
+    },
+    "BCH": {
+      "series": {
+        "spot": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "perp": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "mark": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "rates": {
+          "count": 4651,
+          "jitterMs": 29,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        }
+      },
+      "minutes": 2059200,
+      "missingMinutes": [],
+      "depth": {
+        "first": "2023-01-01",
+        "last": "2026-11-30",
+        "count": 1427,
+        "missing": [
+          "2023-02-08",
+          "2023-02-09",
+          "2026-10-08"
+        ]
+      },
+      "tickerDays": 320,
+      "tickerMonths": [
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04"
+      ],
+      "depthSample": "https://data.binance.vision/data/futures/um/daily/bookDepth/BCHUSDT/BCHUSDT-bookDepth-2026-11-30.zip",
+      "depthPercentage": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        -0.2,
+        0.2,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "rows": 34560,
+      "sha256": "c6d5091f8504e66f4229430ae87c4de6cd0aff2bd2fffded398d25d4809edfc0"
+    },
+    "BNB": {
+      "series": {
+        "spot": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "perp": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "mark": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "rates": {
+          "count": 4651,
+          "jitterMs": 29,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        }
+      },
+      "minutes": 2059200,
+      "missingMinutes": [],
+      "depth": {
+        "first": "2023-01-01",
+        "last": "2026-11-30",
+        "count": 1426,
+        "missing": [
+          "2023-02-08",
+          "2023-02-09",
+          "2023-11-16",
+          "2026-10-08"
+        ]
+      },
+      "tickerDays": 320,
+      "tickerMonths": [
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04"
+      ],
+      "depthSample": "https://data.binance.vision/data/futures/um/daily/bookDepth/BNBUSDT/BNBUSDT-bookDepth-2026-11-30.zip",
+      "depthPercentage": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        -0.2,
+        0.2,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "rows": 34560,
+      "sha256": "4695cd00ddb2e911f60a57009f4bfef693791fb8965b8ddb6c64e8e07cb60d1c"
+    },
+    "DOT": {
+      "series": {
+        "spot": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "perp": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "mark": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "rates": {
+          "count": 4651,
+          "jitterMs": 29,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        }
+      },
+      "minutes": 2059200,
+      "missingMinutes": [],
+      "depth": {
+        "first": "2023-01-01",
+        "last": "2026-11-30",
+        "count": 1426,
+        "missing": [
+          "2023-02-08",
+          "2023-02-09",
+          "2024-04-18",
+          "2026-10-08"
+        ]
+      },
+      "tickerDays": 320,
+      "tickerMonths": [
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04"
+      ],
+      "depthSample": "https://data.binance.vision/data/futures/um/daily/bookDepth/DOTUSDT/DOTUSDT-bookDepth-2026-11-30.zip",
+      "depthPercentage": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        -0.2,
+        0.2,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "rows": 34560,
+      "sha256": "5a07a74c72fed3382f3f9e35f93308f9ba297cea5d50f420bdecb8b68d80f06a"
+    },
+    "LTC": {
+      "series": {
+        "spot": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "perp": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "mark": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "rates": {
+          "count": 4651,
+          "jitterMs": 29,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        }
+      },
+      "minutes": 2059200,
+      "missingMinutes": [],
+      "depth": {
+        "first": "2023-01-01",
+        "last": "2026-11-30",
+        "count": 1426,
+        "missing": [
+          "2023-02-08",
+          "2023-02-09",
+          "2023-11-16",
+          "2026-10-08"
+        ]
+      },
+      "tickerDays": 320,
+      "tickerMonths": [
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04"
+      ],
+      "depthSample": "https://data.binance.vision/data/futures/um/daily/bookDepth/LTCUSDT/LTCUSDT-bookDepth-2026-11-30.zip",
+      "depthPercentage": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        -0.2,
+        0.2,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "rows": 34560,
+      "sha256": "9ae1edd1cbc04f0ccbe9a6b1700f82379461009d0bdc2c39f62d2ae76f3d06fc"
+    },
+    "XRP": {
+      "series": {
+        "spot": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "perp": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "mark": {
+          "count": 9301,
+          "jitterMs": 0,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        },
+        "rates": {
+          "count": 4651,
+          "jitterMs": 29,
+          "extra": [],
+          "missing": [],
+          "shortened": [],
+          "inactive": []
+        }
+      },
+      "minutes": 2059200,
+      "missingMinutes": [],
+      "depth": {
+        "first": "2023-01-01",
+        "last": "2026-11-30",
+        "count": 1425,
+        "missing": [
+          "2023-02-08",
+          "2023-02-09",
+          "2023-11-01",
+          "2026-01-14",
+          "2026-10-08"
+        ]
+      },
+      "tickerDays": 320,
+      "tickerMonths": [
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04"
+      ],
+      "depthSample": "https://data.binance.vision/data/futures/um/daily/bookDepth/XRPUSDT/XRPUSDT-bookDepth-2026-11-30.zip",
+      "depthPercentage": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        -0.2,
+        0.2,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "rows": 34560,
+      "sha256": "9e8900c65e4a18ee8d66c3434782a71676452ac48190bda5109c1a7c534c1eae"
+    }
+  },
+  "depthCommonDays": 1423,
+  "tickerCommonDays": 320,
+  "tickerFirst": "2023-05-16",
+  "tickerLast": "2024-03-30",
+  "tickerMonths": [
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04"
+  ],
+  "full": {
+    "days": 1430,
+    "windows": 102,
+    "unusedDays": 2,
+    "expectedTrades": 49.69230769230769,
+    "expectedActive": 44.46153846153846,
+    "activeRateWilson95": [
+      0.2930475387568963,
+      0.5902430835133051
+    ],
+    "expectedActiveAtLower": 29.890848953203424,
+    "iidChance36": 0.9642636473915526,
+    "minSharpe80": 1.2570900854649356,
+    "powerAtOldSharpe": 0.14933839149976885,
+    "blockActivity": {
+      "active": [
+        36,
+        44,
+        51
+      ],
+      "trades": [
+        40,
+        49,
+        57
+      ],
+      "fractionMeetingActivity": 0.9542
+    }
+  },
+  "postH9": {
+    "days": 334,
+    "windows": 23,
+    "unusedDays": 12,
+    "expectedTrades": 11.205128205128204,
+    "expectedActive": 10.025641025641026,
+    "activeRateWilson95": [
+      0.2930475387568963,
+      0.5902430835133051
+    ],
+    "expectedActiveAtLower": 6.740093391408616,
+    "iidChance36": 0,
+    "minSharpe80": 2.6472963998846595,
+    "powerAtOldSharpe": 0.08734457353717373,
+    "blockActivity": {
+      "active": [
+        6,
+        10,
+        13
+      ],
+      "trades": [
+        6,
+        11,
+        15
+      ],
+      "fractionMeetingActivity": 0.0
+    }
+  },
+  "coverageDigest": "40d20839140321403ddf3357ecb95cd9f96b2cdc36ecda5b11e280c097374f01"
+}
