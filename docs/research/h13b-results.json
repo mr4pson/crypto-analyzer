@@ -1,0 +1,1400 @@
+{
+  "experiment": "H13b",
+  "part1_unseen_2014_2019": {
+    "window": {
+      "warmupStart": "2013-06-03",
+      "evalStart": "2014-01-06",
+      "evalEnd": "2019-12-30",
+      "evalDays": 1511,
+      "months": 72,
+      "series": [
+        "BR",
+        "GOLD",
+        "SILV",
+        "Si",
+        "MIX"
+      ]
+    },
+    "dataAudit": {
+      "evalDays": 1511,
+      "spotCheckMissing": [
+        {
+          "date": "2019-04-15",
+          "assetCode": "Si",
+          "secid": "SiH1"
+        }
+      ],
+      "allSeriesPass": false,
+      "series": {
+        "BR": {
+          "contracts": 89,
+          "lsttradeFallbacks": 13,
+          "evalValidDays": 1511,
+          "evalTotalDays": 1511,
+          "coveragePct": 100.0,
+          "evalRollovers": 70,
+          "validRollovers": 70,
+          "rolloverPct": 100.0,
+          "multiplierCoveragePct": 100.0,
+          "multiplierAgreementPct": 100.0,
+          "medianDailyValueMlnRub": 40266.2,
+          "p10DailyValueMlnRub": 710.1,
+          "gaps6PlusDays": [
+            {
+              "from": "2014-12-30",
+              "to": "2015-01-05",
+              "calendarDays": 6
+            }
+          ],
+          "passQuality": true
+        },
+        "GOLD": {
+          "contracts": 31,
+          "lsttradeFallbacks": 5,
+          "evalValidDays": 1511,
+          "evalTotalDays": 1511,
+          "coveragePct": 100.0,
+          "evalRollovers": 24,
+          "validRollovers": 24,
+          "rolloverPct": 100.0,
+          "multiplierCoveragePct": 100.0,
+          "multiplierAgreementPct": 100.0,
+          "medianDailyValueMlnRub": 3958.7,
+          "p10DailyValueMlnRub": 1621.5,
+          "gaps6PlusDays": [
+            {
+              "from": "2014-12-30",
+              "to": "2015-01-05",
+              "calendarDays": 6
+            }
+          ],
+          "passQuality": true
+        },
+        "SILV": {
+          "contracts": 31,
+          "lsttradeFallbacks": 1,
+          "evalValidDays": 1507,
+          "evalTotalDays": 1511,
+          "coveragePct": 99.74,
+          "evalRollovers": 24,
+          "validRollovers": 23,
+          "rolloverPct": 95.83,
+          "multiplierCoveragePct": 100.0,
+          "multiplierAgreementPct": 100.0,
+          "medianDailyValueMlnRub": 337.6,
+          "p10DailyValueMlnRub": 155.9,
+          "gaps6PlusDays": [
+            {
+              "from": "2014-12-30",
+              "to": "2015-01-05",
+              "calendarDays": 6
+            },
+            {
+              "from": "2016-09-12",
+              "to": "2016-09-19",
+              "calendarDays": 7
+            }
+          ],
+          "passQuality": false
+        },
+        "Si": {
+          "contracts": 31,
+          "lsttradeFallbacks": 5,
+          "evalValidDays": 1511,
+          "evalTotalDays": 1511,
+          "coveragePct": 100.0,
+          "evalRollovers": 24,
+          "validRollovers": 24,
+          "rolloverPct": 100.0,
+          "multiplierCoveragePct": 100.0,
+          "multiplierAgreementPct": 100.0,
+          "medianDailyValueMlnRub": 123148.9,
+          "p10DailyValueMlnRub": 64379.1,
+          "gaps6PlusDays": [
+            {
+              "from": "2014-12-30",
+              "to": "2015-01-05",
+              "calendarDays": 6
+            }
+          ],
+          "passQuality": true
+        },
+        "MIX": {
+          "contracts": 31,
+          "lsttradeFallbacks": 5,
+          "evalValidDays": 1511,
+          "evalTotalDays": 1511,
+          "coveragePct": 100.0,
+          "evalRollovers": 24,
+          "validRollovers": 24,
+          "rolloverPct": 100.0,
+          "multiplierCoveragePct": 100.0,
+          "multiplierAgreementPct": 100.0,
+          "medianDailyValueMlnRub": 3525.8,
+          "p10DailyValueMlnRub": 752.2,
+          "gaps6PlusDays": [
+            {
+              "from": "2014-12-30",
+              "to": "2015-01-05",
+              "calendarDays": 6
+            }
+          ],
+          "passQuality": true
+        }
+      }
+    },
+    "moexrepoAudit": {
+      "firstDate": "2013-12-20",
+      "lastDate": "2019-12-30",
+      "totalPublishedDays": 1511,
+      "evalExactMatchDays": 1510,
+      "evalTotalDays": 1511,
+      "evalCoveragePct": 99.93
+    },
+    "moexrepoVsRusfar2018_2019": {
+      "overlapDays": 489,
+      "firstOverlap": "2018-01-09",
+      "lastOverlap": "2019-12-30",
+      "meanDiffBps": -8.51,
+      "medianAbsDiffBps": 10.0,
+      "p95AbsDiffBps": 23.0
+    },
+    "primaryConfig": {
+      "lookbacks": [
+        20,
+        40,
+        60,
+        120
+      ],
+      "targetVol": 0.2
+    },
+    "candidateBase3bps": {
+      "finalEquityRub": 20958374.56,
+      "totalReturnPct": 109.5837,
+      "rfTotalReturnPct": 72.5432,
+      "excessReturnPct": 37.0405,
+      "cagrPct": 13.1636,
+      "annVolPct": 9.5747,
+      "maxDrawdownPct": 8.9253,
+      "excessSharpe": 0.387,
+      "meanDailyExcessBps": 1.4689,
+      "weeksCount": 313,
+      "top5PctWeeksCount": 16,
+      "returnWithoutTop5PctWeeks": 27.8008,
+      "excessWithoutTop5PctWeeks": -44.7424,
+      "rebalanceCount": 313,
+      "directionChanges": 394,
+      "convictionChanges": 674,
+      "rolloverTrades": 141,
+      "totalTurnoverRub": 2920035158.02,
+      "totalCostsRub": 876010.55,
+      "totalRfIncomeRub": 6984881.82,
+      "avgGrossLeverage": 0.8946,
+      "maxGrossLeverage": 1.9701,
+      "minFreeMarginPct": 60.5972,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": 2750802.06,
+        "GOLD": 1079112.89,
+        "SILV": -994461.79,
+        "Si": 2516009.64,
+        "MIX": -1377970.06
+      },
+      "assetCostsRub": {
+        "BR": 137682.09,
+        "GOLD": 204669.25,
+        "SILV": 139793.63,
+        "Si": 200605.92,
+        "MIX": 193259.66
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "candidateStress6bps": {
+      "finalEquityRub": 19815439.48,
+      "totalReturnPct": 98.1544,
+      "rfTotalReturnPct": 72.5432,
+      "excessReturnPct": 25.6112,
+      "cagrPct": 12.108,
+      "annVolPct": 9.5717,
+      "maxDrawdownPct": 9.0753,
+      "excessSharpe": 0.2892,
+      "meanDailyExcessBps": 1.0975,
+      "weeksCount": 313,
+      "top5PctWeeksCount": 16,
+      "returnWithoutTop5PctWeeks": 21.2651,
+      "excessWithoutTop5PctWeeks": -51.2782,
+      "rebalanceCount": 313,
+      "directionChanges": 394,
+      "convictionChanges": 674,
+      "rolloverTrades": 141,
+      "totalTurnoverRub": 2832140549.78,
+      "totalCostsRub": 1699284.33,
+      "totalRfIncomeRub": 6801933.2,
+      "avgGrossLeverage": 0.8948,
+      "maxGrossLeverage": 1.9704,
+      "minFreeMarginPct": 60.5922,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": 2575647.93,
+        "GOLD": 816365.18,
+        "SILV": -1106220.07,
+        "Si": 2273973.54,
+        "MIX": -1546260.31
+      },
+      "assetCostsRub": {
+        "BR": 267947.13,
+        "GOLD": 397698.51,
+        "SILV": 271116.22,
+        "Si": 388054.83,
+        "MIX": 374467.64
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "yearlyBreakdownStress6bps": [
+      {
+        "year": "2014",
+        "days": 251,
+        "strategyReturnPct": 32.69,
+        "rfReturnPct": 8.19,
+        "excessPct": 24.5,
+        "maxDrawdownPct": 9.08
+      },
+      {
+        "year": "2015",
+        "days": 250,
+        "strategyReturnPct": 9.19,
+        "rfReturnPct": 13.53,
+        "excessPct": -4.35,
+        "maxDrawdownPct": 9.05
+      },
+      {
+        "year": "2016",
+        "days": 252,
+        "strategyReturnPct": 12.25,
+        "rfReturnPct": 11.22,
+        "excessPct": 1.02,
+        "maxDrawdownPct": 6.43
+      },
+      {
+        "year": "2017",
+        "days": 252,
+        "strategyReturnPct": -0.69,
+        "rfReturnPct": 9.48,
+        "excessPct": -10.17,
+        "maxDrawdownPct": 5.98
+      },
+      {
+        "year": "2018",
+        "days": 254,
+        "strategyReturnPct": 9.94,
+        "rfReturnPct": 7.46,
+        "excessPct": 2.48,
+        "maxDrawdownPct": 8.82
+      },
+      {
+        "year": "2019",
+        "days": 252,
+        "strategyReturnPct": 11.6,
+        "rfReturnPct": 7.36,
+        "excessPct": 4.24,
+        "maxDrawdownPct": 5.69
+      }
+    ],
+    "benchmarksStress6bps": {
+      "MOEXREPO_100pct": {
+        "finalEquityRub": 17254321.78,
+        "totalReturnPct": 72.5432,
+        "rfTotalReturnPct": 72.5432,
+        "excessReturnPct": 0.0,
+        "cagrPct": 9.5447,
+        "annVolPct": 0.3985,
+        "maxDrawdownPct": 0.0,
+        "excessSharpe": -0.997,
+        "meanDailyExcessBps": -0.0,
+        "weeksCount": 313,
+        "top5PctWeeksCount": 16,
+        "returnWithoutTop5PctWeeks": 72.5432,
+        "excessWithoutTop5PctWeeks": -0.0,
+        "rebalanceCount": 313,
+        "directionChanges": 0,
+        "convictionChanges": 0,
+        "rolloverTrades": 0,
+        "totalTurnoverRub": 0.0,
+        "totalCostsRub": 0.0,
+        "totalRfIncomeRub": 7254321.78,
+        "avgGrossLeverage": 0.0,
+        "maxGrossLeverage": 0.0,
+        "minFreeMarginPct": 100.0,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": 0.0,
+          "GOLD": 0.0,
+          "SILV": 0.0,
+          "Si": 0.0,
+          "MIX": 0.0
+        },
+        "assetCostsRub": {
+          "BR": 0.0,
+          "GOLD": 0.0,
+          "SILV": 0.0,
+          "Si": 0.0,
+          "MIX": 0.0
+        },
+        "execOverrideHits": 0,
+        "execOverrideMisses": 0
+      },
+      "MIX_BH": {
+        "finalEquityRub": 26427935.53,
+        "totalReturnPct": 164.2794,
+        "rfTotalReturnPct": 72.5432,
+        "excessReturnPct": 91.7361,
+        "cagrPct": 17.6352,
+        "annVolPct": 17.1219,
+        "maxDrawdownPct": 20.1697,
+        "excessSharpe": 0.5012,
+        "meanDailyExcessBps": 3.406,
+        "weeksCount": 313,
+        "top5PctWeeksCount": 16,
+        "returnWithoutTop5PctWeeks": 6.9542,
+        "excessWithoutTop5PctWeeks": -65.589,
+        "rebalanceCount": 313,
+        "directionChanges": 1,
+        "convictionChanges": 0,
+        "rolloverTrades": 24,
+        "totalTurnoverRub": 779748319.86,
+        "totalCostsRub": 467848.99,
+        "totalRfIncomeRub": 6596580.34,
+        "avgGrossLeverage": 0.9991,
+        "maxGrossLeverage": 1.0087,
+        "minFreeMarginPct": 79.8261,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": 0.0,
+          "GOLD": 0.0,
+          "SILV": 0.0,
+          "Si": 0.0,
+          "MIX": 9831355.19
+        },
+        "assetCostsRub": {
+          "BR": 0.0,
+          "GOLD": 0.0,
+          "SILV": 0.0,
+          "Si": 0.0,
+          "MIX": 467848.99
+        },
+        "execOverrideHits": 0,
+        "execOverrideMisses": 0
+      },
+      "EW5_BH": {
+        "finalEquityRub": 15244293.51,
+        "totalReturnPct": 52.4429,
+        "rfTotalReturnPct": 72.5432,
+        "excessReturnPct": -20.1003,
+        "cagrPct": 7.3005,
+        "annVolPct": 9.5564,
+        "maxDrawdownPct": 15.7809,
+        "excessSharpe": -0.1685,
+        "meanDailyExcessBps": -0.6392,
+        "weeksCount": 313,
+        "top5PctWeeksCount": 16,
+        "returnWithoutTop5PctWeeks": 0.8521,
+        "excessWithoutTop5PctWeeks": -71.6911,
+        "rebalanceCount": 313,
+        "directionChanges": 6,
+        "convictionChanges": 0,
+        "rolloverTrades": 165,
+        "totalTurnoverRub": 844013894.41,
+        "totalCostsRub": 506408.34,
+        "totalRfIncomeRub": 4904425.96,
+        "avgGrossLeverage": 0.9989,
+        "maxGrossLeverage": 1.0892,
+        "minFreeMarginPct": 78.2157,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": -1079656.66,
+          "GOLD": 260462.58,
+          "SILV": -586336.97,
+          "Si": 305297.8,
+          "MIX": 1440100.8
+        },
+        "assetCostsRub": {
+          "BR": 203081.83,
+          "GOLD": 76068.44,
+          "SILV": 76668.6,
+          "Si": 76472.43,
+          "MIX": 74117.04
+        },
+        "execOverrideHits": 0,
+        "execOverrideMisses": 0
+      }
+    },
+    "bootstrapVsMoexrepo": {
+      "months": 72,
+      "meanBps": 1.0975,
+      "ci90LowBps": -1.685,
+      "ci90HighBps": 3.8921
+    },
+    "randomControl": {
+      "runs": 200,
+      "medianReturnPct": 35.962,
+      "p95ReturnPct": 104.0074,
+      "maxReturnPct": 198.8756,
+      "medianExcessSharpe": -0.5052,
+      "runsBeatingCandidate": 12
+    },
+    "perturbationsStress6bps": [
+      {
+        "name": "tv_0.15",
+        "lookbacks": [
+          20,
+          40,
+          60,
+          120
+        ],
+        "targetVol": 0.15,
+        "totalReturnPct": 94.5352,
+        "excessReturnPct": 21.9919,
+        "excessSharpe": 0.3112,
+        "maxDrawdownPct": 7.006,
+        "marginBreaches": 0,
+        "positiveExcess": true
+      },
+      {
+        "name": "tv_0.25",
+        "lookbacks": [
+          20,
+          40,
+          60,
+          120
+        ],
+        "targetVol": 0.25,
+        "totalReturnPct": 102.2863,
+        "excessReturnPct": 29.7431,
+        "excessSharpe": 0.2856,
+        "maxDrawdownPct": 11.7628,
+        "marginBreaches": 0,
+        "positiveExcess": true
+      },
+      {
+        "name": "drop_20",
+        "lookbacks": [
+          40,
+          60,
+          120
+        ],
+        "targetVol": 0.2,
+        "totalReturnPct": 101.2854,
+        "excessReturnPct": 28.7421,
+        "excessSharpe": 0.3063,
+        "maxDrawdownPct": 9.1978,
+        "marginBreaches": 0,
+        "positiveExcess": true
+      },
+      {
+        "name": "drop_40",
+        "lookbacks": [
+          20,
+          60,
+          120
+        ],
+        "targetVol": 0.2,
+        "totalReturnPct": 78.3818,
+        "excessReturnPct": 5.8386,
+        "excessSharpe": 0.1058,
+        "maxDrawdownPct": 10.9407,
+        "marginBreaches": 0,
+        "positiveExcess": true
+      },
+      {
+        "name": "drop_60",
+        "lookbacks": [
+          20,
+          40,
+          120
+        ],
+        "targetVol": 0.2,
+        "totalReturnPct": 95.7411,
+        "excessReturnPct": 23.1978,
+        "excessSharpe": 0.269,
+        "maxDrawdownPct": 9.9969,
+        "marginBreaches": 0,
+        "positiveExcess": true
+      },
+      {
+        "name": "drop_120",
+        "lookbacks": [
+          20,
+          40,
+          60
+        ],
+        "targetVol": 0.2,
+        "totalReturnPct": 104.5125,
+        "excessReturnPct": 31.9693,
+        "excessSharpe": 0.327,
+        "maxDrawdownPct": 11.485,
+        "marginBreaches": 0,
+        "positiveExcess": true
+      }
+    ],
+    "costSweep": [
+      {
+        "costBpsPerSide": 0.0,
+        "totalReturnPct": 121.6668,
+        "excessReturnPct": 49.1235,
+        "excessSharpe": 0.4847
+      },
+      {
+        "costBpsPerSide": 3.0,
+        "totalReturnPct": 109.5837,
+        "excessReturnPct": 37.0405,
+        "excessSharpe": 0.387
+      },
+      {
+        "costBpsPerSide": 6.0,
+        "totalReturnPct": 98.1544,
+        "excessReturnPct": 25.6112,
+        "excessSharpe": 0.2892
+      },
+      {
+        "costBpsPerSide": 10.0,
+        "totalReturnPct": 83.8717,
+        "excessReturnPct": 11.3285,
+        "excessSharpe": 0.1586
+      },
+      {
+        "costBpsPerSide": 15.0,
+        "totalReturnPct": 67.4464,
+        "excessReturnPct": -5.0968,
+        "excessSharpe": -0.0045
+      },
+      {
+        "costBpsPerSide": 20.0,
+        "totalReturnPct": 52.4775,
+        "excessReturnPct": -20.0657,
+        "excessSharpe": -0.1673
+      },
+      {
+        "costBpsPerSide": 30.0,
+        "totalReturnPct": 26.407,
+        "excessReturnPct": -46.1362,
+        "excessSharpe": -0.4906
+      },
+      {
+        "costBpsPerSide": 40.0,
+        "totalReturnPct": 4.7633,
+        "excessReturnPct": -67.7799,
+        "excessSharpe": -0.809
+      }
+    ],
+    "realismSensitivitiesStress6bps": {
+      "integer10M": {
+        "finalEquityRub": 19806032.56,
+        "totalReturnPct": 98.0603,
+        "rfTotalReturnPct": 72.5432,
+        "excessReturnPct": 25.5171,
+        "cagrPct": 12.0991,
+        "annVolPct": 9.5715,
+        "maxDrawdownPct": 9.0419,
+        "excessSharpe": 0.2883,
+        "meanDailyExcessBps": 1.0943,
+        "weeksCount": 313,
+        "top5PctWeeksCount": 16,
+        "returnWithoutTop5PctWeeks": 21.3386,
+        "excessWithoutTop5PctWeeks": -51.2046,
+        "rebalanceCount": 313,
+        "directionChanges": 394,
+        "convictionChanges": 674,
+        "rolloverTrades": 141,
+        "totalTurnoverRub": 2832861513.41,
+        "totalCostsRub": 1699716.91,
+        "totalRfIncomeRub": 6798945.6,
+        "avgGrossLeverage": 0.8953,
+        "maxGrossLeverage": 1.9697,
+        "minFreeMarginPct": 60.6053,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": 2576886.4,
+          "GOLD": 821119.4,
+          "SILV": -1090492.43,
+          "Si": 2279360.09,
+          "MIX": -1579786.5
+        },
+        "assetCostsRub": {
+          "BR": 268063.43,
+          "GOLD": 397427.27,
+          "SILV": 270899.79,
+          "Si": 387979.91,
+          "MIX": 375346.5
+        },
+        "execOverrideHits": 0,
+        "execOverrideMisses": 0
+      },
+      "integer1M": {
+        "finalEquityRub": 1993276.19,
+        "totalReturnPct": 99.3276,
+        "rfTotalReturnPct": 72.5432,
+        "excessReturnPct": 26.7844,
+        "cagrPct": 12.2187,
+        "annVolPct": 9.5788,
+        "maxDrawdownPct": 8.9962,
+        "excessSharpe": 0.2994,
+        "meanDailyExcessBps": 1.1368,
+        "weeksCount": 313,
+        "top5PctWeeksCount": 16,
+        "returnWithoutTop5PctWeeks": 21.9833,
+        "excessWithoutTop5PctWeeks": -50.5599,
+        "rebalanceCount": 313,
+        "directionChanges": 395,
+        "convictionChanges": 674,
+        "rolloverTrades": 141,
+        "totalTurnoverRub": 287066087.36,
+        "totalCostsRub": 172239.65,
+        "totalRfIncomeRub": 686603.9,
+        "avgGrossLeverage": 0.8945,
+        "maxGrossLeverage": 1.9562,
+        "minFreeMarginPct": 60.8754,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": 249514.62,
+          "GOLD": 84403.52,
+          "SILV": -99442.63,
+          "Si": 231671.65,
+          "MIX": -159474.87
+        },
+        "assetCostsRub": {
+          "BR": 26794.32,
+          "GOLD": 40342.89,
+          "SILV": 27311.23,
+          "Si": 39206.35,
+          "MIX": 38584.87
+        },
+        "execOverrideHits": 0,
+        "execOverrideMisses": 0
+      },
+      "integer500k": {
+        "finalEquityRub": 958924.61,
+        "totalReturnPct": 91.7849,
+        "rfTotalReturnPct": 72.5432,
+        "excessReturnPct": 19.2417,
+        "cagrPct": 11.4975,
+        "annVolPct": 9.6314,
+        "maxDrawdownPct": 9.6687,
+        "excessSharpe": 0.2312,
+        "meanDailyExcessBps": 0.8836,
+        "weeksCount": 313,
+        "top5PctWeeksCount": 16,
+        "returnWithoutTop5PctWeeks": 16.0846,
+        "excessWithoutTop5PctWeeks": -56.4586,
+        "rebalanceCount": 313,
+        "directionChanges": 394,
+        "convictionChanges": 674,
+        "rolloverTrades": 134,
+        "totalTurnoverRub": 136077832.79,
+        "totalCostsRub": 81646.7,
+        "totalRfIncomeRub": 331247.11,
+        "avgGrossLeverage": 0.8884,
+        "maxGrossLeverage": 2.0017,
+        "minFreeMarginPct": 59.9664,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": 123612.66,
+          "GOLD": 35140.46,
+          "SILV": -64136.01,
+          "Si": 112122.0,
+          "MIX": -79061.62
+        },
+        "assetCostsRub": {
+          "BR": 13073.43,
+          "GOLD": 19116.06,
+          "SILV": 13295.59,
+          "Si": 18545.0,
+          "MIX": 17616.62
+        },
+        "execOverrideHits": 0,
+        "execOverrideMisses": 0
+      },
+      "collateral85pct": {
+        "finalEquityRub": 18513534.49,
+        "totalReturnPct": 85.1353,
+        "rfTotalReturnPct": 72.5432,
+        "excessReturnPct": 12.5921,
+        "cagrPct": 10.8419,
+        "annVolPct": 9.571,
+        "maxDrawdownPct": 9.3892,
+        "excessSharpe": 0.1706,
+        "meanDailyExcessBps": 0.6475,
+        "weeksCount": 313,
+        "top5PctWeeksCount": 16,
+        "returnWithoutTop5PctWeeks": 13.6679,
+        "excessWithoutTop5PctWeeks": -58.8753,
+        "rebalanceCount": 313,
+        "directionChanges": 394,
+        "convictionChanges": 674,
+        "rolloverTrades": 141,
+        "totalTurnoverRub": 2716754473.58,
+        "totalCostsRub": 1630052.68,
+        "totalRfIncomeRub": 5574119.96,
+        "avgGrossLeverage": 0.8949,
+        "maxGrossLeverage": 1.9706,
+        "minFreeMarginPct": 60.5887,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": 2535910.17,
+          "GOLD": 750614.75,
+          "SILV": -1060740.18,
+          "Si": 2224937.5,
+          "MIX": -1511307.7
+        },
+        "assetCostsRub": {
+          "BR": 258280.14,
+          "GOLD": 382253.03,
+          "SILV": 260024.18,
+          "Si": 370834.06,
+          "MIX": 358661.27
+        },
+        "execOverrideHits": 0,
+        "execOverrideMisses": 0
+      },
+      "collateral90pct": {
+        "finalEquityRub": 18937709.98,
+        "totalReturnPct": 89.3771,
+        "rfTotalReturnPct": 72.5432,
+        "excessReturnPct": 16.8339,
+        "cagrPct": 11.2623,
+        "annVolPct": 9.5712,
+        "maxDrawdownPct": 9.2847,
+        "excessSharpe": 0.2101,
+        "meanDailyExcessBps": 0.7975,
+        "weeksCount": 313,
+        "top5PctWeeksCount": 16,
+        "returnWithoutTop5PctWeeks": 16.1459,
+        "excessWithoutTop5PctWeeks": -56.3974,
+        "rebalanceCount": 313,
+        "directionChanges": 394,
+        "convictionChanges": 674,
+        "rolloverTrades": 141,
+        "totalTurnoverRub": 2754561135.33,
+        "totalCostsRub": 1652736.68,
+        "totalRfIncomeRub": 5974117.4,
+        "avgGrossLeverage": 0.8948,
+        "maxGrossLeverage": 1.9705,
+        "minFreeMarginPct": 60.5899,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": 2549021.23,
+          "GOLD": 772064.34,
+          "SILV": -1075677.8,
+          "Si": 2241058.12,
+          "MIX": -1522873.31
+        },
+        "assetCostsRub": {
+          "BR": 261448.34,
+          "GOLD": 387316.34,
+          "SILV": 263658.61,
+          "Si": 376473.46,
+          "MIX": 363839.94
+        },
+        "execOverrideHits": 0,
+        "execOverrideMisses": 0
+      },
+      "afterTax13pctStrategy": {
+        "afterTaxFinalEquityRub": 18247478.73,
+        "afterTaxTotalReturnPct": 82.47,
+        "afterTaxCagrPct": 10.57,
+        "totalTaxPaidRub": 1232381.88,
+        "yearlyTaxesRub": {
+          "2014": 424952.91,
+          "2015": 153399.53,
+          "2016": 220815.89,
+          "2017": 0.0,
+          "2018": 183251.18,
+          "2019": 249962.37
+        }
+      },
+      "afterTax13pctCollateral85": {
+        "afterTaxFinalEquityRub": 17185431.97,
+        "afterTaxTotalReturnPct": 71.85,
+        "afterTaxCagrPct": 9.47,
+        "totalTaxPaidRub": 1073685.24,
+        "yearlyTaxesRub": {
+          "2014": 408687.37,
+          "2015": 121695.8,
+          "2016": 189155.86,
+          "2017": 0.0,
+          "2018": 135751.63,
+          "2019": 218394.59
+        }
+      },
+      "afterTax13pctMoexrepo": {
+        "afterTaxFinalEquityRub": 16119362.29,
+        "afterTaxTotalReturnPct": 61.19,
+        "afterTaxCagrPct": 8.31,
+        "totalTaxPaidRub": 914387.47,
+        "yearlyTaxesRub": {
+          "2014": 106426.26,
+          "2015": 188473.1,
+          "2016": 174676.93,
+          "2017": 161904.7,
+          "2018": 138007.68,
+          "2019": 144898.8
+        }
+      }
+    },
+    "criteria": {
+      "c1_positiveExcessVsMoexrepo": true,
+      "c2_bootstrap90LowGt0": false,
+      "c3_sharpeVsMixAndEw5": false,
+      "c3_detail_vsMix": false,
+      "c3_detail_vsEw5": true,
+      "c4_aboveRandomP95": false,
+      "c5_activity": true,
+      "c6_all6PerturbationsPositive": true,
+      "c7_zeroMarginBreaches": true
+    },
+    "verdict": "no-go"
+  },
+  "part2_diagnostic_2024_2026": {
+    "note": "Secondary cross-regime diagnostic only (2024-2026 was previously observed in H13a).",
+    "window": {
+      "start": "2024-01-03",
+      "end": "2026-11-30",
+      "days": 741
+    },
+    "intraday10mAudit": {
+      "totalPairsFetched": 1301,
+      "resolvedPairs": 1301,
+      "sourceCounts": {
+        "10:10_open": 1301
+      },
+      "medianAbsDiffMorningVs1010Bps": 23.34,
+      "p90AbsDiffMorningVs1010Bps": 71.67,
+      "medianVolRatio1000VsFirstBar": 30.65
+    },
+    "ensemble7_base3bps_open": {
+      "finalEquityRub": 19870095.77,
+      "totalReturnPct": 98.701,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 35.0838,
+      "cagrPct": 26.616,
+      "annVolPct": 8.9893,
+      "maxDrawdownPct": 3.9638,
+      "excessSharpe": 0.782,
+      "meanDailyExcessBps": 2.7833,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 66.8482,
+      "excessWithoutTop5PctWeeks": 3.231,
+      "rebalanceCount": 153,
+      "directionChanges": 234,
+      "convictionChanges": 404,
+      "rolloverTrades": 111,
+      "totalTurnoverRub": 963404420.72,
+      "totalCostsRub": 289021.33,
+      "totalRfIncomeRub": 6086493.17,
+      "avgGrossLeverage": 0.7311,
+      "maxGrossLeverage": 1.5796,
+      "minFreeMarginPct": 68.4089,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": -394207.34,
+        "NG": -1060357.15,
+        "GOLD": 1567844.79,
+        "SILV": 985852.61,
+        "Si": 963026.17,
+        "CNY": 1173347.03,
+        "MIX": 548096.49
+      },
+      "assetCostsRub": {
+        "BR": 45114.36,
+        "NG": 21699.36,
+        "GOLD": 46273.77,
+        "SILV": 26630.46,
+        "Si": 54409.83,
+        "CNY": 53143.57,
+        "MIX": 41749.98
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "ensemble7_stress6bps_open": {
+      "finalEquityRub": 19466562.43,
+      "totalReturnPct": 94.6656,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 31.0484,
+      "cagrPct": 25.7263,
+      "annVolPct": 8.9833,
+      "maxDrawdownPct": 3.9732,
+      "excessSharpe": 0.7043,
+      "meanDailyExcessBps": 2.5059,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 63.6619,
+      "excessWithoutTop5PctWeeks": 0.0447,
+      "rebalanceCount": 153,
+      "directionChanges": 234,
+      "convictionChanges": 404,
+      "rolloverTrades": 111,
+      "totalTurnoverRub": 952509927.41,
+      "totalCostsRub": 571505.96,
+      "totalRfIncomeRub": 6012120.46,
+      "avgGrossLeverage": 0.7312,
+      "maxGrossLeverage": 1.5799,
+      "minFreeMarginPct": 68.4025,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": -438144.97,
+        "NG": -1063245.59,
+        "GOLD": 1501800.01,
+        "SILV": 942149.82,
+        "Si": 901006.19,
+        "CNY": 1111623.02,
+        "MIX": 499253.5
+      },
+      "assetCostsRub": {
+        "BR": 89222.9,
+        "NG": 42860.61,
+        "GOLD": 91598.32,
+        "SILV": 52716.04,
+        "Si": 107562.51,
+        "CNY": 104995.42,
+        "MIX": 82550.17
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "ensemble7_stress6bps_1010": {
+      "finalEquityRub": 19339294.75,
+      "totalReturnPct": 93.3929,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 29.7757,
+      "cagrPct": 25.4432,
+      "annVolPct": 9.1164,
+      "maxDrawdownPct": 4.0381,
+      "excessSharpe": 0.6705,
+      "meanDailyExcessBps": 2.4221,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 62.117,
+      "excessWithoutTop5PctWeeks": -1.5002,
+      "rebalanceCount": 153,
+      "directionChanges": 234,
+      "convictionChanges": 404,
+      "rolloverTrades": 111,
+      "totalTurnoverRub": 946125215.65,
+      "totalCostsRub": 567675.13,
+      "totalRfIncomeRub": 5962511.97,
+      "avgGrossLeverage": 0.7309,
+      "maxGrossLeverage": 1.5739,
+      "minFreeMarginPct": 68.522,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": -198101.45,
+        "NG": -1189217.14,
+        "GOLD": 1550825.88,
+        "SILV": 1029536.54,
+        "Si": 854153.56,
+        "CNY": 1023516.09,
+        "MIX": 306069.3
+      },
+      "assetCostsRub": {
+        "BR": 88743.98,
+        "NG": 42577.78,
+        "GOLD": 91204.53,
+        "SILV": 52365.21,
+        "Si": 106702.2,
+        "CNY": 104196.53,
+        "MIX": 81884.9
+      },
+      "execOverrideHits": 1276,
+      "execOverrideMisses": 0
+    },
+    "ensemble7_yearly_1010": [
+      {
+        "year": "2024",
+        "days": 256,
+        "strategyReturnPct": 24.98,
+        "rfReturnPct": 18.59,
+        "excessPct": 6.39,
+        "maxDrawdownPct": 3.61
+      },
+      {
+        "year": "2025",
+        "days": 254,
+        "strategyReturnPct": 32.28,
+        "rfReturnPct": 20.87,
+        "excessPct": 11.41,
+        "maxDrawdownPct": 3.71
+      },
+      {
+        "year": "2026",
+        "days": 231,
+        "strategyReturnPct": 16.98,
+        "rfReturnPct": 14.14,
+        "excessPct": 2.83,
+        "maxDrawdownPct": 4.04
+      }
+    ],
+    "ensemble7_bootstrap_1010": {
+      "months": 35,
+      "meanBps": 2.4221,
+      "ci90LowBps": 0.3151,
+      "ci90HighBps": 4.4775
+    },
+    "ensemble7_perturbations": [
+      {
+        "name": "tv_0.15",
+        "lookbacks": [
+          20,
+          40,
+          60,
+          120
+        ],
+        "targetVol": 0.15,
+        "openExcessPct": 23.071,
+        "openExcessSharpe": 0.7004,
+        "m1010ExcessPct": 22.1843,
+        "m1010ExcessSharpe": 0.6672,
+        "positiveBoth": true
+      },
+      {
+        "name": "tv_0.25",
+        "lookbacks": [
+          20,
+          40,
+          60,
+          120
+        ],
+        "targetVol": 0.25,
+        "openExcessPct": 39.1813,
+        "openExcessSharpe": 0.7086,
+        "m1010ExcessPct": 37.4522,
+        "m1010ExcessSharpe": 0.674,
+        "positiveBoth": true
+      },
+      {
+        "name": "drop_20",
+        "lookbacks": [
+          40,
+          60,
+          120
+        ],
+        "targetVol": 0.2,
+        "openExcessPct": 18.3377,
+        "openExcessSharpe": 0.4401,
+        "m1010ExcessPct": 17.6161,
+        "m1010ExcessSharpe": 0.4213,
+        "positiveBoth": true
+      },
+      {
+        "name": "drop_40",
+        "lookbacks": [
+          20,
+          60,
+          120
+        ],
+        "targetVol": 0.2,
+        "openExcessPct": 31.8354,
+        "openExcessSharpe": 0.728,
+        "m1010ExcessPct": 30.1046,
+        "m1010ExcessSharpe": 0.6846,
+        "positiveBoth": true
+      },
+      {
+        "name": "drop_60",
+        "lookbacks": [
+          20,
+          40,
+          120
+        ],
+        "targetVol": 0.2,
+        "openExcessPct": 41.3829,
+        "openExcessSharpe": 0.9046,
+        "m1010ExcessPct": 39.8176,
+        "m1010ExcessSharpe": 0.863,
+        "positiveBoth": true
+      },
+      {
+        "name": "drop_120",
+        "lookbacks": [
+          20,
+          40,
+          60
+        ],
+        "targetVol": 0.2,
+        "openExcessPct": 27.8024,
+        "openExcessSharpe": 0.5997,
+        "m1010ExcessPct": 26.645,
+        "m1010ExcessSharpe": 0.5707,
+        "positiveBoth": true
+      }
+    ],
+    "ensemble7_all6PerturbationsPositive": true,
+    "ensemble7_realism_1010": {
+      "collateral85pct": {
+        "finalEquityRub": 18160201.95,
+        "totalReturnPct": 81.602,
+        "rfTotalReturnPct": 63.6172,
+        "excessReturnPct": 17.9848,
+        "cagrPct": 22.7602,
+        "annVolPct": 9.1145,
+        "maxDrawdownPct": 4.0609,
+        "excessSharpe": 0.4351,
+        "meanDailyExcessBps": 1.5724,
+        "weeksCount": 153,
+        "top5PctWeeksCount": 8,
+        "returnWithoutTop5PctWeeks": 52.7159,
+        "excessWithoutTop5PctWeeks": -10.9014,
+        "rebalanceCount": 153,
+        "directionChanges": 234,
+        "convictionChanges": 404,
+        "rolloverTrades": 111,
+        "totalTurnoverRub": 916000267.53,
+        "totalCostsRub": 549600.16,
+        "totalRfIncomeRub": 4894038.81,
+        "avgGrossLeverage": 0.7311,
+        "maxGrossLeverage": 1.5741,
+        "minFreeMarginPct": 68.5175,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": -207021.98,
+          "NG": -1134047.15,
+          "GOLD": 1495662.64,
+          "SILV": 977218.41,
+          "Si": 836485.93,
+          "CNY": 1004358.4,
+          "MIX": 293506.89
+        },
+        "assetCostsRub": {
+          "BR": 85981.53,
+          "NG": 41096.88,
+          "GOLD": 88560.47,
+          "SILV": 50864.84,
+          "Si": 103220.76,
+          "CNY": 100611.2,
+          "MIX": 79264.48
+        },
+        "execOverrideHits": 1276,
+        "execOverrideMisses": 0
+      },
+      "integer10M": {
+        "finalEquityRub": 19324795.16,
+        "totalReturnPct": 93.248,
+        "rfTotalReturnPct": 63.6172,
+        "excessReturnPct": 29.6307,
+        "cagrPct": 25.4109,
+        "annVolPct": 9.1459,
+        "maxDrawdownPct": 4.0929,
+        "excessSharpe": 0.6659,
+        "meanDailyExcessBps": 2.4131,
+        "weeksCount": 153,
+        "top5PctWeeksCount": 8,
+        "returnWithoutTop5PctWeeks": 62.0585,
+        "excessWithoutTop5PctWeeks": -1.5587,
+        "rebalanceCount": 153,
+        "directionChanges": 234,
+        "convictionChanges": 404,
+        "rolloverTrades": 111,
+        "totalTurnoverRub": 946874203.11,
+        "totalCostsRub": 568124.52,
+        "totalRfIncomeRub": 5957073.57,
+        "avgGrossLeverage": 0.732,
+        "maxGrossLeverage": 1.5465,
+        "minFreeMarginPct": 69.0705,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": -205711.48,
+          "NG": -1196721.93,
+          "GOLD": 1564249.7,
+          "SILV": 1025506.74,
+          "Si": 855934.51,
+          "CNY": 1024327.38,
+          "MIX": 300136.67
+        },
+        "assetCostsRub": {
+          "BR": 88665.82,
+          "NG": 42726.83,
+          "GOLD": 92179.15,
+          "SILV": 52146.29,
+          "Si": 106650.49,
+          "CNY": 104117.62,
+          "MIX": 81638.32
+        },
+        "execOverrideHits": 1276,
+        "execOverrideMisses": 0
+      },
+      "integer1M": {
+        "finalEquityRub": 1868304.37,
+        "totalReturnPct": 86.8304,
+        "rfTotalReturnPct": 63.6172,
+        "excessReturnPct": 23.2132,
+        "cagrPct": 23.9636,
+        "annVolPct": 9.4574,
+        "maxDrawdownPct": 4.9324,
+        "excessSharpe": 0.5251,
+        "meanDailyExcessBps": 1.9684,
+        "weeksCount": 153,
+        "top5PctWeeksCount": 8,
+        "returnWithoutTop5PctWeeks": 56.4421,
+        "excessWithoutTop5PctWeeks": -7.1751,
+        "rebalanceCount": 153,
+        "directionChanges": 250,
+        "convictionChanges": 404,
+        "rolloverTrades": 103,
+        "totalTurnoverRub": 96030013.0,
+        "totalCostsRub": 57618.01,
+        "totalRfIncomeRub": 585264.94,
+        "avgGrossLeverage": 0.7027,
+        "maxGrossLeverage": 1.589,
+        "minFreeMarginPct": 68.2203,
+        "marginBreaches": 0,
+        "assetNetPnlRub": {
+          "BR": -12924.21,
+          "NG": -107456.95,
+          "GOLD": 203157.26,
+          "SILV": 91241.54,
+          "Si": 88860.1,
+          "CNY": 102623.08,
+          "MIX": -82461.38
+        },
+        "assetCostsRub": {
+          "BR": 8635.28,
+          "NG": 4120.38,
+          "GOLD": 9558.09,
+          "SILV": 5112.05,
+          "Si": 10372.9,
+          "CNY": 10132.92,
+          "MIX": 9686.38
+        },
+        "execOverrideHits": 1260,
+        "execOverrideMisses": 0
+      },
+      "afterTax13pct_1010": {
+        "afterTaxFinalEquityRub": 17895081.05,
+        "afterTaxTotalReturnPct": 78.95,
+        "afterTaxCagrPct": 22.14,
+        "totalTaxPaidRub": 1179724.75,
+        "yearlyTaxesRub": {
+          "2024": 324790.39,
+          "2025": 510846.84,
+          "2026": 344087.52
+        }
+      },
+      "afterTax13pct_coll85_1010": {
+        "afterTaxFinalEquityRub": 16918145.04,
+        "afterTaxTotalReturnPct": 69.18,
+        "afterTaxCagrPct": 19.81,
+        "totalTaxPaidRub": 1033745.81,
+        "yearlyTaxesRub": {
+          "2024": 290983.89,
+          "2025": 452102.36,
+          "2026": 290659.57
+        }
+      },
+      "afterTax13pct_rusfar": {
+        "afterTaxFinalEquityRub": 15416075.8,
+        "afterTaxTotalReturnPct": 54.16,
+        "afterTaxCagrPct": 16.04,
+        "totalTaxPaidRub": 809298.68,
+        "yearlyTaxesRub": {
+          "2024": 241677.44,
+          "2025": 315210.38,
+          "2026": 252410.87
+        }
+      }
+    },
+    "ensemble5_stress6bps_open": {
+      "finalEquityRub": 20516895.59,
+      "totalReturnPct": 105.169,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 41.5518,
+      "cagrPct": 28.0177,
+      "annVolPct": 9.6747,
+      "maxDrawdownPct": 4.5364,
+      "excessSharpe": 0.8447,
+      "meanDailyExcessBps": 3.2413,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 63.2809,
+      "excessWithoutTop5PctWeeks": -0.3363,
+      "rebalanceCount": 153,
+      "directionChanges": 170,
+      "convictionChanges": 294,
+      "rolloverTrades": 69,
+      "totalTurnoverRub": 961241374.15,
+      "totalCostsRub": 576744.82,
+      "totalRfIncomeRub": 5901490.94,
+      "avgGrossLeverage": 0.7405,
+      "maxGrossLeverage": 1.6005,
+      "minFreeMarginPct": 67.9899,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": -566696.46,
+        "GOLD": 2000104.79,
+        "SILV": 1263559.79,
+        "Si": 1220878.83,
+        "MIX": 697557.69
+      },
+      "assetCostsRub": {
+        "BR": 121890.22,
+        "GOLD": 123792.01,
+        "SILV": 71837.39,
+        "Si": 146538.22,
+        "MIX": 112686.98
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "ensemble5_stress6bps_1010": {
+      "finalEquityRub": 20768918.97,
+      "totalReturnPct": 107.6892,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 44.072,
+      "cagrPct": 28.556,
+      "annVolPct": 9.9301,
+      "maxDrawdownPct": 4.7206,
+      "excessSharpe": 0.8676,
+      "meanDailyExcessBps": 3.4162,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 65.1878,
+      "excessWithoutTop5PctWeeks": 1.5706,
+      "rebalanceCount": 153,
+      "directionChanges": 170,
+      "convictionChanges": 294,
+      "rolloverTrades": 69,
+      "totalTurnoverRub": 963105218.76,
+      "totalCostsRub": 577863.13,
+      "totalRfIncomeRub": 5914343.72,
+      "avgGrossLeverage": 0.7398,
+      "maxGrossLeverage": 1.5985,
+      "minFreeMarginPct": 68.0295,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": -223821.6,
+        "GOLD": 2069990.49,
+        "SILV": 1398581.99,
+        "Si": 1158337.22,
+        "MIX": 451487.15
+      },
+      "assetCostsRub": {
+        "BR": 122150.81,
+        "GOLD": 124177.24,
+        "SILV": 71842.5,
+        "Si": 146737.78,
+        "MIX": 112954.81
+      },
+      "execOverrideHits": 898,
+      "execOverrideMisses": 0
+    },
+    "h13aSingleL20_openVs1010": {
+      "openTotalReturnPct": 120.0989,
+      "openExcessPct": 56.4817,
+      "openExcessSharpe": 0.9862,
+      "m1010TotalReturnPct": 116.9042,
+      "m1010ExcessPct": 53.287,
+      "m1010ExcessSharpe": 0.928
+    }
+  }
+}
