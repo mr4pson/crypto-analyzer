@@ -75,6 +75,9 @@
       "cache": false,
       "options": { "command": "python -B scripts/h22_verify.py" }
     },
+    "h27-data": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h27_data.py"}},
+    "h27": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h27.py"}},
+    "h27-test": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/test_h27.py"}},
     "h25-data": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h25_data.py"}},
     "h25-h26": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h25_h26.py"}},
     "h25-test": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/test_h25.py"}},
