@@ -1,0 +1,288 @@
+{
+  "summary": [
+    {
+      "scenario": "reference",
+      "portfolio": "H13b",
+      "capital": 100000,
+      "threshold": null,
+      "downSteps": 0,
+      "premium85": -1.6957782944397195,
+      "premium100": -0.030275085275265567
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "control",
+      "capital": 100000,
+      "threshold": 100,
+      "downSteps": 0,
+      "premium85": -0.6674485717911285,
+      "premium100": 0.28769439359004423
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "H13b",
+      "capital": 250000,
+      "threshold": 85,
+      "downSteps": 0,
+      "premium85": 1.4064459504744349,
+      "premium100": 3.2631701821127965
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "control",
+      "capital": 250000,
+      "threshold": 95,
+      "downSteps": 0,
+      "premium85": -0.7026660562792202,
+      "premium100": 0.745942836427151
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "H13b",
+      "capital": 500000,
+      "threshold": 55,
+      "downSteps": 0,
+      "premium85": 2.922694660930958,
+      "premium100": 5.131384988738265
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "control",
+      "capital": 500000,
+      "threshold": 85,
+      "downSteps": 0,
+      "premium85": 0.7273670431706911,
+      "premium100": 1.7599943780115552
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "H13b",
+      "capital": 1000000,
+      "threshold": 55,
+      "downSteps": 0,
+      "premium85": 2.998708931502847,
+      "premium100": 5.151788726008878
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "control",
+      "capital": 1000000,
+      "threshold": 55,
+      "downSteps": 0,
+      "premium85": 1.5646085636881857,
+      "premium100": 2.8785296047778814
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "H13b",
+      "capital": 3000000,
+      "threshold": 50,
+      "downSteps": 0,
+      "premium85": 3.66719355056302,
+      "premium100": 5.234148431725696
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "control",
+      "capital": 3000000,
+      "threshold": 50,
+      "downSteps": 0,
+      "premium85": 1.8758357628979816,
+      "premium100": 2.7691249037762766
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "H13b",
+      "capital": 5000000,
+      "threshold": 50,
+      "downSteps": 0,
+      "premium85": 3.7789760603768947,
+      "premium100": 5.384493265505629
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "control",
+      "capital": 5000000,
+      "threshold": 50,
+      "downSteps": 0,
+      "premium85": 2.1622793287002118,
+      "premium100": 3.0209663492971615
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "H13b",
+      "capital": 10000000,
+      "threshold": 50,
+      "downSteps": 0,
+      "premium85": 3.803094886210957,
+      "premium100": 5.366932257973378
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "control",
+      "capital": 10000000,
+      "threshold": 50,
+      "downSteps": 0,
+      "premium85": 2.0610393571196326,
+      "premium100": 3.0359444614800566
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "H13b",
+      "capital": 100000,
+      "threshold": null,
+      "downSteps": 0,
+      "premium85": -2.335906003863707,
+      "premium100": -0.43474937819540926
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "control",
+      "capital": 100000,
+      "threshold": 100,
+      "downSteps": 0,
+      "premium85": -0.7045146236540614,
+      "premium100": 0.02916711236082925
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "H13b",
+      "capital": 250000,
+      "threshold": 100,
+      "downSteps": 0,
+      "premium85": -1.088659233386835,
+      "premium100": 0.9078588655881745
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "control",
+      "capital": 250000,
+      "threshold": null,
+      "downSteps": 0,
+      "premium85": -1.0658830779104456,
+      "premium100": -0.1373232961050288
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "H13b",
+      "capital": 500000,
+      "threshold": 75,
+      "downSteps": 0,
+      "premium85": 1.1147532009790702,
+      "premium100": 2.085337406727273
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "control",
+      "capital": 500000,
+      "threshold": 100,
+      "downSteps": 0,
+      "premium85": -0.5296949699984168,
+      "premium100": 0.46401724313935944
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "H13b",
+      "capital": 1000000,
+      "threshold": 85,
+      "downSteps": 0,
+      "premium85": 0.2947456484571074,
+      "premium100": 1.6821873564559784
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "control",
+      "capital": 1000000,
+      "threshold": 75,
+      "downSteps": 0,
+      "premium85": 0.5725692212835263,
+      "premium100": 1.0955304258413854
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "H13b",
+      "capital": 3000000,
+      "threshold": 80,
+      "downSteps": 0,
+      "premium85": 0.6396987025999223,
+      "premium100": 1.8338707470919609
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "control",
+      "capital": 3000000,
+      "threshold": 80,
+      "downSteps": 0,
+      "premium85": 0.4911553077296311,
+      "premium100": 1.0073982853575636
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "H13b",
+      "capital": 5000000,
+      "threshold": 80,
+      "downSteps": 0,
+      "premium85": 0.5145230520045914,
+      "premium100": 1.614648695496168
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "control",
+      "capital": 5000000,
+      "threshold": 80,
+      "downSteps": 0,
+      "premium85": 0.3768970231196942,
+      "premium100": 1.0557175296140215
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "H13b",
+      "capital": 10000000,
+      "threshold": 80,
+      "downSteps": 0,
+      "premium85": 0.4655288925670149,
+      "premium100": 1.6469184519108513
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "control",
+      "capital": 10000000,
+      "threshold": 80,
+      "downSteps": 0,
+      "premium85": 0.26050826565760055,
+      "premium100": 0.8391072664352137
+    }
+  ],
+  "taxes": [
+    {
+      "scenario": "reference",
+      "portfolio": "H13b",
+      "pretax": 15042575.297702724,
+      "annual": 12356360.21940706
+    },
+    {
+      "scenario": "reference",
+      "portfolio": "control",
+      "pretax": 12468758.544736255,
+      "annual": 10475678.042460775
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "H13b",
+      "pretax": 10935169.685808517,
+      "annual": 9289652.06590663
+    },
+    {
+      "scenario": "stress",
+      "portfolio": "control",
+      "pretax": 10763010.528873697,
+      "annual": 9199252.93587847
+    },
+    {
+      "portfolio": "cash",
+      "pretax": 10211291.383342538,
+      "annual": 8777824.958857184,
+      "deferred": 9177597.675841156
+    }
+  ]
+}

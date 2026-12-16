@@ -34,6 +34,18 @@
       "cache": false,
       "options": { "command": "python -B -m unittest discover -s scripts -p test_h18.py" }
     },
+    "h19-test": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["h19"],
+      "cache": false,
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h19.py" }
+    },
+    "h19": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["h16"],
+      "cache": false,
+      "options": { "command": "python -B scripts/h19.py" }
+    },
     "h18": {
       "executor": "nx:run-commands",
       "dependsOn": ["h16"],
