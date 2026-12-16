@@ -63,10 +63,10 @@ def prepare():
     return (days[i-1:],daily,rows,weekly,op,prices),meta
 
 
-def run_case(data,cap,mini,count,*,fee=FEE,tax=0.,quick=False,hold_policy=None):
+def run_case(data,cap,mini,count,*,fee=FEE,tax=0.,quick=False,hold_policy=None,reserve=None):
     year_gain = taxes = 0.
     dates,daily,rows,weekly,op,prices = data
-    spent,units = fund(cap,.5,op,prices,tax)
+    spent,units = fund(cap,.5 if reserve is None else 0.,op,prices,tax)
     cost0,passive = fund(cap,1,op,prices,tax)
     control = [cap-cost0+y for y in passive]
     cash,nav = cap-spent,cap
@@ -87,6 +87,8 @@ def run_case(data,cap,mini,count,*,fee=FEE,tax=0.,quick=False,hold_policy=None):
     for j,sched in enumerate(daily):
         d = dates[j+1]
         reb = j in weekly
+        if reserve is not None:
+            cash = reserve.begin(j,d,cash,nav,history[-1][3] if history else 0.,weekly.get(j))
         held = set()
         if reb and hold_policy:
             current = {}
@@ -154,7 +156,7 @@ def run_case(data,cap,mini,count,*,fee=FEE,tax=0.,quick=False,hold_policy=None):
             taxes += levy
             cash -= levy
             year_gain = 0.
-        nav = cash+units[j]
+        nav = cash+(units[j] if reserve is None else reserve.finish(cash,prices[j],j==len(daily)-1))
         assert nav>0
         history.append((d,nav,cash,gross,control[j]))
     if quick:
