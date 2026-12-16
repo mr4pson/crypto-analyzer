@@ -1,0 +1,775 @@
+{
+  "2024": {
+    "totalCandidates": 45828,
+    "available": 20,
+    "positive": 20,
+    "median": 0.07941779404542453,
+    "strongerReverse": 0,
+    "pairs": [
+      {
+        "leader": "CTKUSDT",
+        "follower": "AUCTIONUSDT",
+        "n": 6550,
+        "corr": 0.1386851706043058,
+        "reverse": -0.010723933874179567
+      },
+      {
+        "leader": "CYBERUSDT",
+        "follower": "PEOPLEUSDT",
+        "n": 8756,
+        "corr": 0.1088946419889247,
+        "reverse": -0.032192668162563554
+      },
+      {
+        "leader": "DASHUSDT",
+        "follower": "XVGUSDT",
+        "n": 6786,
+        "corr": 0.09815943641438864,
+        "reverse": -0.0027832545560421682
+      },
+      {
+        "leader": "ARPAUSDT",
+        "follower": "PERPUSDT",
+        "n": 6825,
+        "corr": 0.09565428875690594,
+        "reverse": 0.05889179148400073
+      },
+      {
+        "leader": "TRXUSDT",
+        "follower": "EOSUSDT",
+        "n": 8779,
+        "corr": 0.09230730356237588,
+        "reverse": 0.0012513026233985276
+      },
+      {
+        "leader": "KSMUSDT",
+        "follower": "ONEUSDT",
+        "n": 7904,
+        "corr": 0.0908218405253443,
+        "reverse": 0.06392582690636132
+      },
+      {
+        "leader": "SANDUSDT",
+        "follower": "OXTUSDT",
+        "n": 7048,
+        "corr": 0.09076283530271675,
+        "reverse": -0.013462074047678352
+      },
+      {
+        "leader": "TRXUSDT",
+        "follower": "IOTAUSDT",
+        "n": 8767,
+        "corr": 0.0887318051854244,
+        "reverse": 0.05873738906564232
+      },
+      {
+        "leader": "CTSIUSDT",
+        "follower": "OMGUSDT",
+        "n": 3600,
+        "corr": 0.08108278659197198,
+        "reverse": -0.004419582976129445
+      },
+      {
+        "leader": "TLMUSDT",
+        "follower": "DARUSDT",
+        "n": 7825,
+        "corr": 0.0798766591221221,
+        "reverse": -0.04364344166981387
+      },
+      {
+        "leader": "ALICEUSDT",
+        "follower": "SLPUSDT",
+        "n": 7281,
+        "corr": 0.07895892896872694,
+        "reverse": 0.04055541144583752
+      },
+      {
+        "leader": "LITUSDT",
+        "follower": "AGIXUSDT",
+        "n": 3726,
+        "corr": 0.07763244383102492,
+        "reverse": -0.004487566859181577
+      },
+      {
+        "leader": "ZRXUSDT",
+        "follower": "LRCUSDT",
+        "n": 7591,
+        "corr": 0.07757743349717981,
+        "reverse": 0.0173665273577251
+      },
+      {
+        "leader": "KSMUSDT",
+        "follower": "XLMUSDT",
+        "n": 8047,
+        "corr": 0.07582485890726029,
+        "reverse": 0.004011068686770197
+      },
+      {
+        "leader": "IDUSDT",
+        "follower": "ZRXUSDT",
+        "n": 7731,
+        "corr": 0.07305635589544042,
+        "reverse": 0.017812903111685766
+      },
+      {
+        "leader": "XLMUSDT",
+        "follower": "FLOWUSDT",
+        "n": 8472,
+        "corr": 0.07040572159042113,
+        "reverse": 0.005850860663850417
+      },
+      {
+        "leader": "FLOWUSDT",
+        "follower": "XEMUSDT",
+        "n": 3243,
+        "corr": 0.06992734597677032,
+        "reverse": 0.012677106155226122
+      },
+      {
+        "leader": "LPTUSDT",
+        "follower": "ZENUSDT",
+        "n": 8085,
+        "corr": 0.06925119689687936,
+        "reverse": -0.012707695369778725
+      },
+      {
+        "leader": "RAYUSDT",
+        "follower": "JOEUSDT",
+        "n": 7260,
+        "corr": 0.06815954241225276,
+        "reverse": -0.01110940499215815
+      },
+      {
+        "leader": "QNTUSDT",
+        "follower": "ARBUSDT",
+        "n": 8501,
+        "corr": 0.06760635331887216,
+        "reverse": 0.007593039069424029
+      }
+    ],
+    "economics": {
+      "orders": 1979,
+      "trades": 1979,
+      "unresolved": 0,
+      "missingControl": 0,
+      "grossPct": 0.5378953704624934,
+      "basePct": 0.13654648674806327,
+      "stressPct": -0.26320339742964755,
+      "stressCI": [
+        -0.4203819906873332,
+        -0.14017743417322648
+      ],
+      "controlTrades": 1979,
+      "controlStressPct": -0.6893516619809316,
+      "deltaPP": 0.4261482645512841,
+      "deltaCI": [
+        0.34259395301846346,
+        0.5044581585809271
+      ],
+      "trimmedPct": -0.9173623866116973,
+      "top5ContributionPP": 0.6082676924288622,
+      "lossMissingPct": -0.2632033974296475,
+      "winPct": 36.17988883274381
+    }
+  },
+  "2025": {
+    "totalCandidates": 37775,
+    "available": 16,
+    "positive": 10,
+    "median": 0.0033890616682262418,
+    "strongerReverse": 10,
+    "pairs": [
+      {
+        "leader": "CTKUSDT",
+        "follower": "AUCTIONUSDT",
+        "n": 4286,
+        "corr": 0.024409165808290608,
+        "reverse": 0.026001259541118385
+      },
+      {
+        "leader": "CYBERUSDT",
+        "follower": "PEOPLEUSDT",
+        "n": 7142,
+        "corr": 0.003953690544428273,
+        "reverse": 0.0007756608372138751
+      },
+      {
+        "leader": "DASHUSDT",
+        "follower": "XVGUSDT",
+        "n": 6795,
+        "corr": -0.008229918265069303,
+        "reverse": 0.014313549046989275
+      },
+      {
+        "leader": "ARPAUSDT",
+        "follower": "PERPUSDT",
+        "n": 2728,
+        "corr": -0.03833486353040261,
+        "reverse": 0.026739325476901544
+      },
+      {
+        "leader": "TRXUSDT",
+        "follower": "EOSUSDT",
+        "n": 3478,
+        "corr": 0.04336313129259655,
+        "reverse": -0.03221311396112125
+      },
+      {
+        "leader": "KSMUSDT",
+        "follower": "ONEUSDT",
+        "n": 6123,
+        "corr": -0.004326547814828411,
+        "reverse": 0.00263549289320006
+      },
+      {
+        "leader": "SANDUSDT",
+        "follower": "OXTUSDT",
+        "n": 2367,
+        "corr": 0.002824432792024211,
+        "reverse": 0.036171943059228294
+      },
+      {
+        "leader": "TRXUSDT",
+        "follower": "IOTAUSDT",
+        "n": 8407,
+        "corr": 0.0011157151626999754,
+        "reverse": 0.011450032133430172
+      },
+      {
+        "leader": "CTSIUSDT",
+        "follower": "OMGUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "TLMUSDT",
+        "follower": "DARUSDT",
+        "n": 118,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "ALICEUSDT",
+        "follower": "SLPUSDT",
+        "n": 2954,
+        "corr": -0.016905982215489678,
+        "reverse": -0.021810629518374352
+      },
+      {
+        "leader": "LITUSDT",
+        "follower": "AGIXUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "ZRXUSDT",
+        "follower": "LRCUSDT",
+        "n": 5011,
+        "corr": -0.02721023536625709,
+        "reverse": 0.03978770436031745
+      },
+      {
+        "leader": "KSMUSDT",
+        "follower": "XLMUSDT",
+        "n": 7037,
+        "corr": -0.004014481844240406,
+        "reverse": 0.015643097682989233
+      },
+      {
+        "leader": "IDUSDT",
+        "follower": "ZRXUSDT",
+        "n": 5991,
+        "corr": 0.007689978251018294,
+        "reverse": -0.005775742516326155
+      },
+      {
+        "leader": "XLMUSDT",
+        "follower": "FLOWUSDT",
+        "n": 6491,
+        "corr": 0.014301312207018859,
+        "reverse": -0.002001120450241199
+      },
+      {
+        "leader": "FLOWUSDT",
+        "follower": "XEMUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "LPTUSDT",
+        "follower": "ZENUSDT",
+        "n": 8087,
+        "corr": 0.008299222660962485,
+        "reverse": 0.03259843939435496
+      },
+      {
+        "leader": "RAYUSDT",
+        "follower": "JOEUSDT",
+        "n": 4228,
+        "corr": 0.01703949155247137,
+        "reverse": 0.0197997133318271
+      },
+      {
+        "leader": "QNTUSDT",
+        "follower": "ARBUSDT",
+        "n": 8549,
+        "corr": 0.016136327231315365,
+        "reverse": -0.012558683083753068
+      }
+    ],
+    "economics": {
+      "orders": 1108,
+      "trades": 1108,
+      "unresolved": 0,
+      "missingControl": 0,
+      "grossPct": -0.02783761529195905,
+      "basePct": -0.42692808389359915,
+      "stressPct": -0.8244285506282895,
+      "stressCI": [
+        -0.9701927680919122,
+        -0.6646713984878437
+      ],
+      "controlTrades": 1108,
+      "controlStressPct": -0.8721221512695662,
+      "deltaPP": 0.047693600641276715,
+      "deltaCI": [
+        -0.021431017307283355,
+        0.10612939616944471
+      ],
+      "trimmedPct": -1.248669398205729,
+      "top5ContributionPP": 0.3611312029027817,
+      "lossMissingPct": -0.8244285506282895,
+      "winPct": 32.31046931407942
+    }
+  },
+  "2026": {
+    "totalCandidates": 15714,
+    "available": 8,
+    "positive": 5,
+    "median": 0.00293320399585996,
+    "strongerReverse": 2,
+    "pairs": [
+      {
+        "leader": "CTKUSDT",
+        "follower": "AUCTIONUSDT",
+        "n": 136,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "CYBERUSDT",
+        "follower": "PEOPLEUSDT",
+        "n": 689,
+        "corr": -0.0674162808116653,
+        "reverse": 0.018434477051349603
+      },
+      {
+        "leader": "DASHUSDT",
+        "follower": "XVGUSDT",
+        "n": 2073,
+        "corr": 0.01390032248291702,
+        "reverse": 0.010527199180742328
+      },
+      {
+        "leader": "ARPAUSDT",
+        "follower": "PERPUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "TRXUSDT",
+        "follower": "EOSUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "KSMUSDT",
+        "follower": "ONEUSDT",
+        "n": 218,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "SANDUSDT",
+        "follower": "OXTUSDT",
+        "n": 111,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "TRXUSDT",
+        "follower": "IOTAUSDT",
+        "n": 3984,
+        "corr": 0.0016492498559384317,
+        "reverse": -0.029768470525684647
+      },
+      {
+        "leader": "CTSIUSDT",
+        "follower": "OMGUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "TLMUSDT",
+        "follower": "DARUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "ALICEUSDT",
+        "follower": "SLPUSDT",
+        "n": 558,
+        "corr": -0.020467474084590355,
+        "reverse": -0.02281088063757833
+      },
+      {
+        "leader": "LITUSDT",
+        "follower": "AGIXUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "ZRXUSDT",
+        "follower": "LRCUSDT",
+        "n": 20,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "KSMUSDT",
+        "follower": "XLMUSDT",
+        "n": 821,
+        "corr": -0.00037964122481840674,
+        "reverse": -0.002586532845871471
+      },
+      {
+        "leader": "IDUSDT",
+        "follower": "ZRXUSDT",
+        "n": 90,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "XLMUSDT",
+        "follower": "FLOWUSDT",
+        "n": 2616,
+        "corr": 0.005571687166641168,
+        "reverse": -0.03284743722203719
+      },
+      {
+        "leader": "FLOWUSDT",
+        "follower": "XEMUSDT",
+        "n": 0,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "LPTUSDT",
+        "follower": "ZENUSDT",
+        "n": 2427,
+        "corr": 0.01777647354278636,
+        "reverse": 0.0032583581949120668
+      },
+      {
+        "leader": "RAYUSDT",
+        "follower": "JOEUSDT",
+        "n": 221,
+        "corr": null,
+        "reverse": null
+      },
+      {
+        "leader": "QNTUSDT",
+        "follower": "ARBUSDT",
+        "n": 4699,
+        "corr": 0.004217158135781489,
+        "reverse": 0.013289115850904117
+      }
+    ],
+    "economics": {
+      "orders": 444,
+      "trades": 444,
+      "unresolved": 0,
+      "missingControl": 0,
+      "grossPct": -0.031453120873614626,
+      "basePct": -0.4305291563192151,
+      "stressPct": -0.8280152474005048,
+      "stressCI": [
+        -1.108244032961417,
+        -0.6024097744818092
+      ],
+      "controlTrades": 444,
+      "controlStressPct": -0.7249669407264974,
+      "deltaPP": -0.10304830667400747,
+      "deltaCI": [
+        -0.20861534055176012,
+        -0.011333942210480154
+      ],
+      "trimmedPct": -1.1345412377060866,
+      "top5ContributionPP": 0.24775470997396018,
+      "lossMissingPct": -0.8280152474005048,
+      "winPct": 30.405405405405407
+    }
+  },
+  "pass": false,
+  "data": {
+    "symbols": [
+      "1INCHUSDT",
+      "AAVEUSDT",
+      "ACEUSDT",
+      "ACHUSDT",
+      "AGIXUSDT",
+      "AGLDUSDT",
+      "ALGOUSDT",
+      "ALICEUSDT",
+      "ALPHAUSDT",
+      "AMBUSDT",
+      "ANKRUSDT",
+      "ANTUSDT",
+      "APEUSDT",
+      "API3USDT",
+      "APTUSDT",
+      "ARBUSDT",
+      "ARKMUSDT",
+      "ARKUSDT",
+      "ARPAUSDT",
+      "ARUSDT",
+      "ASTRUSDT",
+      "ATAUSDT",
+      "ATOMUSDT",
+      "AUCTIONUSDT",
+      "AUDIOUSDT",
+      "AVAXUSDT",
+      "AXSUSDT",
+      "BADGERUSDT",
+      "BAKEUSDT",
+      "BALUSDT",
+      "BANDUSDT",
+      "BATUSDT",
+      "BEAMXUSDT",
+      "BELUSDT",
+      "BICOUSDT",
+      "BLURUSDT",
+      "BLZUSDT",
+      "BNTUSDT",
+      "BNXUSDT",
+      "BONDUSDT",
+      "C98USDT",
+      "CAKEUSDT",
+      "CELOUSDT",
+      "CELRUSDT",
+      "CFXUSDT",
+      "CHRUSDT",
+      "CHZUSDT",
+      "CKBUSDT",
+      "COMBOUSDT",
+      "COMPUSDT",
+      "COTIUSDT",
+      "CRVUSDT",
+      "CTKUSDT",
+      "CTSIUSDT",
+      "CVCUSDT",
+      "CVXUSDT",
+      "CYBERUSDT",
+      "DARUSDT",
+      "DASHUSDT",
+      "DENTUSDT",
+      "DGBUSDT",
+      "DOGEUSDT",
+      "DUSKUSDT",
+      "DYDXUSDT",
+      "EDUUSDT",
+      "EGLDUSDT",
+      "ENJUSDT",
+      "ENSUSDT",
+      "EOSUSDT",
+      "ETCUSDT",
+      "FETUSDT",
+      "FILUSDT",
+      "FLMUSDT",
+      "FLOWUSDT",
+      "FRONTUSDT",
+      "FTMUSDT",
+      "FTTUSDT",
+      "FXSUSDT",
+      "GALAUSDT",
+      "GALUSDT",
+      "GASUSDT",
+      "GLMRUSDT",
+      "GMTUSDT",
+      "GMXUSDT",
+      "GRTUSDT",
+      "GTCUSDT",
+      "HBARUSDT",
+      "HFTUSDT",
+      "HIFIUSDT",
+      "HIGHUSDT",
+      "HOOKUSDT",
+      "HOTUSDT",
+      "ICPUSDT",
+      "ICXUSDT",
+      "IDEXUSDT",
+      "IDUSDT",
+      "ILVUSDT",
+      "IMXUSDT",
+      "INJUSDT",
+      "IOSTUSDT",
+      "IOTAUSDT",
+      "IOTXUSDT",
+      "JASMYUSDT",
+      "JOEUSDT",
+      "JTOUSDT",
+      "KAVAUSDT",
+      "KEYUSDT",
+      "KLAYUSDT",
+      "KNCUSDT",
+      "KSMUSDT",
+      "LDOUSDT",
+      "LEVERUSDT",
+      "LINAUSDT",
+      "LINKUSDT",
+      "LITUSDT",
+      "LOOMUSDT",
+      "LPTUSDT",
+      "LQTYUSDT",
+      "LRCUSDT",
+      "MAGICUSDT",
+      "MANAUSDT",
+      "MASKUSDT",
+      "MATICUSDT",
+      "MAVUSDT",
+      "MBLUSDT",
+      "MDTUSDT",
+      "MEMEUSDT",
+      "MINAUSDT",
+      "MKRUSDT",
+      "MOVRUSDT",
+      "MTLUSDT",
+      "NEARUSDT",
+      "NEOUSDT",
+      "NFPUSDT",
+      "NKNUSDT",
+      "NMRUSDT",
+      "NTRNUSDT",
+      "OCEANUSDT",
+      "OGNUSDT",
+      "OMGUSDT",
+      "ONEUSDT",
+      "ONGUSDT",
+      "ONTUSDT",
+      "OPUSDT",
+      "ORDIUSDT",
+      "OXTUSDT",
+      "PENDLEUSDT",
+      "PEOPLEUSDT",
+      "PERPUSDT",
+      "PHBUSDT",
+      "POLYXUSDT",
+      "POWRUSDT",
+      "QNTUSDT",
+      "QTUMUSDT",
+      "RADUSDT",
+      "RAYUSDT",
+      "RDNTUSDT",
+      "REEFUSDT",
+      "RENUSDT",
+      "RIFUSDT",
+      "RLCUSDT",
+      "RNDRUSDT",
+      "ROSEUSDT",
+      "RSRUSDT",
+      "RUNEUSDT",
+      "RVNUSDT",
+      "SANDUSDT",
+      "SCUSDT",
+      "SEIUSDT",
+      "SFPUSDT",
+      "SKLUSDT",
+      "SLPUSDT",
+      "SNTUSDT",
+      "SNXUSDT",
+      "SOLUSDT",
+      "SPELLUSDT",
+      "SSVUSDT",
+      "STEEMUSDT",
+      "STGUSDT",
+      "STMXUSDT",
+      "STORJUSDT",
+      "STPTUSDT",
+      "STRAXUSDT",
+      "STXUSDT",
+      "SUIUSDT",
+      "SUPERUSDT",
+      "SUSHIUSDT",
+      "SXPUSDT",
+      "THETAUSDT",
+      "TIAUSDT",
+      "TLMUSDT",
+      "TRBUSDT",
+      "TRUUSDT",
+      "TRXUSDT",
+      "TUSDT",
+      "TWTUSDT",
+      "UMAUSDT",
+      "UNFIUSDT",
+      "UNIUSDT",
+      "USTCUSDT",
+      "VETUSDT",
+      "WAVESUSDT",
+      "WAXPUSDT",
+      "WLDUSDT",
+      "WOOUSDT",
+      "XEMUSDT",
+      "XLMUSDT",
+      "XMRUSDT",
+      "XTZUSDT",
+      "XVGUSDT",
+      "XVSUSDT",
+      "YFIUSDT",
+      "YGGUSDT",
+      "ZECUSDT",
+      "ZENUSDT",
+      "ZILUSDT",
+      "ZRXUSDT",
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "digest": "03ca25b0ee18c2345159e8c9466e7ad1467a0ccab90c1df6eae098b77b48283f",
+    "hours": 26304,
+    "files": 6890,
+    "oiFiles": 2192
+  },
+  "coverage": {
+    "2024": {
+      "eligibleAssets": 217,
+      "eligibleHours": 1673490,
+      "missingOI": [
+        18,
+        18
+      ]
+    },
+    "2025": {
+      "eligibleAssets": 198,
+      "eligibleHours": 1198744,
+      "missingOI": [
+        0,
+        0
+      ]
+    },
+    "2026": {
+      "eligibleAssets": 178,
+      "eligibleHours": 518424,
+      "missingOI": [
+        0,
+        0
+      ]
+    }
+  }
+}

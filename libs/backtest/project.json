@@ -70,6 +70,36 @@
       "cache": false,
       "options": { "command": "python -B -m unittest discover -s scripts -p test_h20.py" }
     },
+    "h22-verify": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h22_verify.py" }
+    },
+    "h23-check": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h23_check.py" }
+    },
+    "h22-panel": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h22_panel.py" }
+    },
+    "h22-h23": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h22_h23.py" }
+    },
+    "h22-h23-test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h22_h23.py" }
+    },
+    "h22-data": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h22_data.py" }
+    },
     "h20-data": {
       "executor": "nx:run-commands",
       "cache": false,
