@@ -1,7 +1,7 @@
 """H13a.3 historical lot and participation constraints, no orders."""
 from h13a3_data import CACHE,MINI,small,inputs,read,a,json
 from h13a2 import fund_data,fund,changes,OUT,csv
-from math import floor
+from math import floor, prod
 from functools import lru_cache
 from statistics import mean
 
@@ -63,7 +63,7 @@ def prepare():
     return (days[i-1:],daily,rows,weekly,op,prices),meta
 
 
-def run_case(data,cap,mini,count,*,fee=FEE,tax=0.,quick=False):
+def run_case(data,cap,mini,count,*,fee=FEE,tax=0.,quick=False,hold_policy=None):
     year_gain = taxes = 0.
     dates,daily,rows,weekly,op,prices = data
     spent,units = fund(cap,.5,op,prices,tax)
@@ -87,16 +87,24 @@ def run_case(data,cap,mini,count,*,fee=FEE,tax=0.,quick=False):
     for j,sched in enumerate(daily):
         d = dates[j+1]
         reb = j in weekly
+        held = set()
+        if reb and hold_policy:
+            current = {}
+            for name,legs0 in sched.items():
+                codes = legs0 if mini else legs0[:1]
+                if codes==by_asset.get(name):
+                    current[name] = sum(pos.get(c,0)*prod(mark(c,j)) for c in codes)/nav
+            held = hold_policy(weekly[j],current)
         gross = gap = err = 0.
         complete = True
         for s,legs in sched.items():
             active = legs if mini else legs[:1]
             old = by_asset.get(s,[])
-            action = reb or old!=active
+            action = (reb and s not in held) or old!=active
             def size(code):
                 px,m = mark(code,j)
                 return px*m
-            if action:
+            if action or reb:
                 target = nav*weekly[j].get(s,0) if reb else sum(pos.get(c,0)*size(c) for c in old)
                 orders = dict(zip(active,allocate(target,[size(c) for c in active])))
             for code in dict.fromkeys(old+active):
