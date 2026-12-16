@@ -6,6 +6,22 @@
   "tags": ["scope:shared", "type:logic"],
   "// targets": "to see all targets run: nx show project backtest --web",
   "targets": {
+    "h13c-data": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h13c_data.py" }
+    },
+    "h13c": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h13c.py" }
+    },
+    "h13c-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h13c.py" }
+    },
+    "h13c-verify": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python -B scripts/h13c_verify.py" }
+    },
     "h13b-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h13b_data.py" }

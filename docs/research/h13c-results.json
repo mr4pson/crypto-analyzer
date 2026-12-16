@@ -1,0 +1,1120 @@
+{
+  "experiment": "H13c",
+  "windows": {
+    "devStart": "2023-01-03",
+    "devEnd": "2024-06-28",
+    "devDays": 378,
+    "holdoutStart": "2024-07-01",
+    "holdoutEnd": "2026-11-30",
+    "holdoutDays": 617,
+    "holdoutMonths": 29
+  },
+  "mechanismAudit": {
+    "dev": {
+      "USD_SPREAD": {
+        "perp": "USDRUBF",
+        "days": 378,
+        "meanRusfarPct": 11.68,
+        "meanSwapAnnPct": 4.38,
+        "medianSwapAnnPct": 3.35,
+        "p10SwapAnnPct": -15.72,
+        "p90SwapAnnPct": 23.69,
+        "pctDaysPositiveSwap": 56.1,
+        "pctDaysNegativeSwap": 27.0,
+        "pctDaysZeroSwap": 16.9,
+        "meanImpliedBasisAnnPct": 2.1,
+        "medianImpliedBasisAnnPct": 3.11,
+        "imoexDivEvents": 0,
+        "imoexDivTotalPct": 0.0
+      },
+      "CNY_SPREAD": {
+        "perp": "CNYRUBF",
+        "days": 378,
+        "meanRusfarPct": 11.68,
+        "meanSwapAnnPct": 6.18,
+        "medianSwapAnnPct": 5.74,
+        "p10SwapAnnPct": 0.0,
+        "p90SwapAnnPct": 14.94,
+        "pctDaysPositiveSwap": 71.2,
+        "pctDaysNegativeSwap": 2.6,
+        "pctDaysZeroSwap": 26.2,
+        "meanImpliedBasisAnnPct": 6.96,
+        "medianImpliedBasisAnnPct": 7.79,
+        "imoexDivEvents": 0,
+        "imoexDivTotalPct": 0.0
+      },
+      "GLD_SPREAD": {
+        "perp": "GLDRUBF",
+        "days": 248,
+        "meanRusfarPct": 11.68,
+        "meanSwapAnnPct": 19.45,
+        "medianSwapAnnPct": 19.69,
+        "p10SwapAnnPct": 5.52,
+        "p90SwapAnnPct": 30.46,
+        "pctDaysPositiveSwap": 97.2,
+        "pctDaysNegativeSwap": 0.0,
+        "pctDaysZeroSwap": 2.8,
+        "meanImpliedBasisAnnPct": 22.96,
+        "medianImpliedBasisAnnPct": 20.79,
+        "imoexDivEvents": 0,
+        "imoexDivTotalPct": 0.0
+      },
+      "MOEX_SPREAD": {
+        "perp": "IMOEXF",
+        "days": 158,
+        "meanRusfarPct": 11.68,
+        "meanSwapAnnPct": 16.09,
+        "medianSwapAnnPct": 13.69,
+        "p10SwapAnnPct": 3.35,
+        "p90SwapAnnPct": 32.32,
+        "pctDaysPositiveSwap": 96.2,
+        "pctDaysNegativeSwap": 0.0,
+        "pctDaysZeroSwap": 3.8,
+        "meanImpliedBasisAnnPct": 15.56,
+        "medianImpliedBasisAnnPct": 15.58,
+        "imoexDivEvents": 18,
+        "imoexDivTotalPct": 4.19
+      }
+    },
+    "holdout": {
+      "USD_SPREAD": {
+        "perp": "USDRUBF",
+        "days": 617,
+        "meanRusfarPct": 17.18,
+        "meanSwapAnnPct": 13.65,
+        "medianSwapAnnPct": 21.57,
+        "p10SwapAnnPct": -24.86,
+        "p90SwapAnnPct": 37.89,
+        "pctDaysPositiveSwap": 61.8,
+        "pctDaysNegativeSwap": 17.0,
+        "pctDaysZeroSwap": 21.2,
+        "meanImpliedBasisAnnPct": 7.34,
+        "medianImpliedBasisAnnPct": 7.74,
+        "imoexDivEvents": 0,
+        "imoexDivTotalPct": 0.0
+      },
+      "CNY_SPREAD": {
+        "perp": "CNYRUBF",
+        "days": 617,
+        "meanRusfarPct": 17.18,
+        "meanSwapAnnPct": 10.12,
+        "medianSwapAnnPct": 12.08,
+        "p10SwapAnnPct": -0.99,
+        "p90SwapAnnPct": 24.17,
+        "pctDaysPositiveSwap": 83.6,
+        "pctDaysNegativeSwap": 11.0,
+        "pctDaysZeroSwap": 5.3,
+        "meanImpliedBasisAnnPct": 10.84,
+        "medianImpliedBasisAnnPct": 11.97,
+        "imoexDivEvents": 0,
+        "imoexDivTotalPct": 0.0
+      },
+      "GLD_SPREAD": {
+        "perp": "GLDRUBF",
+        "days": 617,
+        "meanRusfarPct": 17.18,
+        "meanSwapAnnPct": 18.11,
+        "medianSwapAnnPct": 15.96,
+        "p10SwapAnnPct": 6.84,
+        "p90SwapAnnPct": 33.66,
+        "pctDaysPositiveSwap": 98.7,
+        "pctDaysNegativeSwap": 0.0,
+        "pctDaysZeroSwap": 1.3,
+        "meanImpliedBasisAnnPct": 15.61,
+        "medianImpliedBasisAnnPct": 14.73,
+        "imoexDivEvents": 0,
+        "imoexDivTotalPct": 0.0
+      },
+      "MOEX_SPREAD": {
+        "perp": "IMOEXF",
+        "days": 617,
+        "meanRusfarPct": 17.18,
+        "meanSwapAnnPct": 20.04,
+        "medianSwapAnnPct": 19.1,
+        "p10SwapAnnPct": 7.49,
+        "p90SwapAnnPct": 36.67,
+        "pctDaysPositiveSwap": 99.8,
+        "pctDaysNegativeSwap": 0.2,
+        "pctDaysZeroSwap": 0.0,
+        "meanImpliedBasisAnnPct": 17.18,
+        "medianImpliedBasisAnnPct": 16.58,
+        "imoexDivEvents": 78,
+        "imoexDivTotalPct": 21.93
+      }
+    },
+    "spotCashAndCarryHoldout6bps": {
+      "GLDRUB_TOM_plus_Short_GLDRUBF": {
+        "finalEquityRub": 14425062.98,
+        "totalReturnPct": 44.2506,
+        "rfTotalReturnPct": 51.4431,
+        "excessReturnPct": -7.1925,
+        "cagrPct": 16.3719,
+        "annVolPct": 8.0572,
+        "maxDrawdownPct": 3.7486,
+        "excessSharpe": -0.2064,
+        "meanDailyExcessBps": -0.6613,
+        "weeksCount": 127,
+        "top5PctWeeksCount": 7,
+        "returnWithoutTop5PctWeeks": 34.1905,
+        "excessWithoutTop5PctWeeks": -17.2526,
+        "totalCostsRub": 47121.21,
+        "totalSwapPnlRub": 4455661.16
+      },
+      "CNYRUB_TOM_plus_Short_CNYRUBF": {
+        "finalEquityRub": 12225771.79,
+        "totalReturnPct": 22.2577,
+        "rfTotalReturnPct": 51.4431,
+        "excessReturnPct": -29.1854,
+        "cagrPct": 8.672,
+        "annVolPct": 3.4749,
+        "maxDrawdownPct": 5.6888,
+        "excessSharpe": -2.4704,
+        "meanDailyExcessBps": -3.4483,
+        "weeksCount": 127,
+        "top5PctWeeksCount": 7,
+        "returnWithoutTop5PctWeeks": 19.8706,
+        "excessWithoutTop5PctWeeks": -31.5725,
+        "totalCostsRub": 31654.21,
+        "totalSwapPnlRub": 2255150.09
+      }
+    }
+  },
+  "devGrid6bps": [
+    {
+      "W": 5,
+      "tau": 2.0,
+      "totalReturnPct": 15.9679,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -2.9344,
+      "excessSharpe": -0.6956,
+      "maxDrawdownPct": 0.9777,
+      "directionChanges": 96,
+      "marginBreaches": 0
+    },
+    {
+      "W": 5,
+      "tau": 4.0,
+      "totalReturnPct": 16.4642,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -2.4381,
+      "excessSharpe": -0.6354,
+      "maxDrawdownPct": 0.9777,
+      "directionChanges": 87,
+      "marginBreaches": 0
+    },
+    {
+      "W": 5,
+      "tau": 6.0,
+      "totalReturnPct": 17.3968,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -1.5055,
+      "excessSharpe": -0.4549,
+      "maxDrawdownPct": 0.7115,
+      "directionChanges": 74,
+      "marginBreaches": 0
+    },
+    {
+      "W": 10,
+      "tau": 2.0,
+      "totalReturnPct": 15.3129,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -3.5894,
+      "excessSharpe": -0.8198,
+      "maxDrawdownPct": 1.3369,
+      "directionChanges": 80,
+      "marginBreaches": 0
+    },
+    {
+      "W": 10,
+      "tau": 4.0,
+      "totalReturnPct": 17.2992,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -1.6031,
+      "excessSharpe": -0.459,
+      "maxDrawdownPct": 0.9824,
+      "directionChanges": 66,
+      "marginBreaches": 0
+    },
+    {
+      "W": 10,
+      "tau": 6.0,
+      "totalReturnPct": 17.8532,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -1.0491,
+      "excessSharpe": -0.3388,
+      "maxDrawdownPct": 0.9784,
+      "directionChanges": 60,
+      "marginBreaches": 0
+    },
+    {
+      "W": 20,
+      "tau": 2.0,
+      "totalReturnPct": 13.538,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -5.3643,
+      "excessSharpe": -1.0959,
+      "maxDrawdownPct": 2.0406,
+      "directionChanges": 56,
+      "marginBreaches": 0
+    },
+    {
+      "W": 20,
+      "tau": 4.0,
+      "totalReturnPct": 15.2381,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -3.6642,
+      "excessSharpe": -0.8565,
+      "maxDrawdownPct": 1.4888,
+      "directionChanges": 59,
+      "marginBreaches": 0
+    },
+    {
+      "W": 20,
+      "tau": 6.0,
+      "totalReturnPct": 16.1321,
+      "rfTotalReturnPct": 18.9023,
+      "excessReturnPct": -2.7702,
+      "excessSharpe": -0.6922,
+      "maxDrawdownPct": 0.9824,
+      "directionChanges": 58,
+      "marginBreaches": 0
+    }
+  ],
+  "selectedOnDev": {
+    "W": 10,
+    "tau": 6.0
+  },
+  "holdoutCandidate": {
+    "base3bps_netted": {
+      "finalEquityRub": 14925954.92,
+      "totalReturnPct": 49.2595,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -2.1836,
+      "cagrPct": 18.0274,
+      "annVolPct": 1.8141,
+      "maxDrawdownPct": 0.7552,
+      "excessSharpe": -0.3308,
+      "meanDailyExcessBps": -0.2299,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 45.1957,
+      "excessWithoutTop5PctWeeks": -6.2474,
+      "rebalanceCount": 127,
+      "directionChanges": 149,
+      "rolloverTrades": 26,
+      "totalTurnoverRub": 1380849615.8,
+      "totalCostsRub": 414254.88,
+      "totalRfIncomeRub": 4676311.08,
+      "totalSwapPnlRub": 1865937.63,
+      "totalDivPnlRub": -239201.86,
+      "avgGrossLeverage": 1.0684,
+      "maxGrossLeverage": 2.2716,
+      "minFreeMarginPct": 79.7347,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 224666.96,
+        "CNY_SPREAD": -26864.36,
+        "GLD_SPREAD": 6606.46,
+        "MOEX_SPREAD": 45234.77
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 833858.63,
+        "CNY_SPREAD": 147176.14,
+        "GLD_SPREAD": 368055.38,
+        "MOEX_SPREAD": 516847.48
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -239201.86
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 96141.18,
+        "CNY_SPREAD": 49408.89,
+        "GLD_SPREAD": 210533.23,
+        "MOEX_SPREAD": 58171.58
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "stress6bps_netted": {
+      "finalEquityRub": 14439130.46,
+      "totalReturnPct": 44.3913,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -7.0518,
+      "cagrPct": 16.4188,
+      "annVolPct": 1.8024,
+      "maxDrawdownPct": 0.8005,
+      "excessSharpe": -1.0818,
+      "meanDailyExcessBps": -0.7677,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 40.6223,
+      "excessWithoutTop5PctWeeks": -10.8209,
+      "rebalanceCount": 127,
+      "directionChanges": 149,
+      "rolloverTrades": 26,
+      "totalTurnoverRub": 1357109341.03,
+      "totalCostsRub": 814265.6,
+      "totalRfIncomeRub": 4595383.68,
+      "totalSwapPnlRub": 1842369.82,
+      "totalDivPnlRub": -236239.42,
+      "avgGrossLeverage": 1.0687,
+      "maxGrossLeverage": 2.2728,
+      "minFreeMarginPct": 79.7284,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 127210.02,
+        "CNY_SPREAD": -74288.02,
+        "GLD_SPREAD": -196033.06,
+        "MOEX_SPREAD": -13142.15
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 821056.32,
+        "CNY_SPREAD": 145309.97,
+        "GLD_SPREAD": 364817.98,
+        "MOEX_SPREAD": 511185.55
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -236239.42
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 188809.08,
+        "CNY_SPREAD": 97374.92,
+        "GLD_SPREAD": 413844.64,
+        "MOEX_SPREAD": 114236.96
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "stress6bps_unnetted": {
+      "finalEquityRub": 13700461.07,
+      "totalReturnPct": 37.0046,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -14.4385,
+      "cagrPct": 13.9162,
+      "annVolPct": 1.7916,
+      "maxDrawdownPct": 0.8161,
+      "excessSharpe": -2.251,
+      "meanDailyExcessBps": -1.6194,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 34.0208,
+      "excessWithoutTop5PctWeeks": -17.4223,
+      "rebalanceCount": 127,
+      "directionChanges": 149,
+      "rolloverTrades": 26,
+      "totalTurnoverRub": 1313932541.62,
+      "totalCostsRub": 788359.52,
+      "totalRfIncomeRub": 3841902.76,
+      "totalSwapPnlRub": 1796597.33,
+      "totalDivPnlRub": -230223.0,
+      "avgGrossLeverage": 1.069,
+      "maxGrossLeverage": 2.2731,
+      "minFreeMarginPct": 54.5389,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 124708.05,
+        "CNY_SPREAD": -70582.01,
+        "GLD_SPREAD": -182224.27,
+        "MOEX_SPREAD": -13343.46
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 796666.71,
+        "CNY_SPREAD": 141767.21,
+        "GLD_SPREAD": 359103.69,
+        "MOEX_SPREAD": 499059.73
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -230223.0
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 182525.02,
+        "CNY_SPREAD": 94640.43,
+        "GLD_SPREAD": 400704.36,
+        "MOEX_SPREAD": 110489.71
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "stress6bps_1010_netted": {
+      "finalEquityRub": 14506872.67,
+      "totalReturnPct": 45.0687,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -6.3744,
+      "cagrPct": 16.6445,
+      "annVolPct": 1.8338,
+      "maxDrawdownPct": 0.8817,
+      "excessSharpe": -0.9612,
+      "meanDailyExcessBps": -0.6916,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 41.0638,
+      "excessWithoutTop5PctWeeks": -10.3793,
+      "rebalanceCount": 127,
+      "directionChanges": 149,
+      "rolloverTrades": 26,
+      "totalTurnoverRub": 1361975626.35,
+      "totalCostsRub": 817185.38,
+      "totalRfIncomeRub": 4602431.96,
+      "totalSwapPnlRub": 1844301.9,
+      "totalDivPnlRub": -237142.25,
+      "avgGrossLeverage": 1.0686,
+      "maxGrossLeverage": 2.2641,
+      "minFreeMarginPct": 79.8023,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 143619.04,
+        "CNY_SPREAD": -66145.31,
+        "GLD_SPREAD": -167456.07,
+        "MOEX_SPREAD": -5576.95
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 821940.82,
+        "CNY_SPREAD": 145582.84,
+        "GLD_SPREAD": 365090.06,
+        "MOEX_SPREAD": 511688.18
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -237142.25
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 189259.92,
+        "CNY_SPREAD": 97573.45,
+        "GLD_SPREAD": 414988.58,
+        "MOEX_SPREAD": 115363.43
+      },
+      "execOverrideHits": 1195,
+      "execOverrideMisses": 0
+    },
+    "yearlyBreakdown_stress6bps_netted": [
+      {
+        "year": "2024",
+        "days": 132,
+        "strategyReturnPct": 10.19,
+        "rfReturnPct": 9.77,
+        "excessPct": 0.43,
+        "maxDrawdownPct": 0.8
+      },
+      {
+        "year": "2025",
+        "days": 254,
+        "strategyReturnPct": 19.03,
+        "rfReturnPct": 20.87,
+        "excessPct": -1.84,
+        "maxDrawdownPct": 0.57
+      },
+      {
+        "year": "2026",
+        "days": 231,
+        "strategyReturnPct": 10.08,
+        "rfReturnPct": 14.14,
+        "excessPct": -4.06,
+        "maxDrawdownPct": 0.43
+      }
+    ]
+  },
+  "holdoutBenchmarks6bps": {
+    "RUSFAR_100pct": {
+      "finalEquityRub": 15144312.03,
+      "totalReturnPct": 51.4431,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -0.0,
+      "cagrPct": 18.7389,
+      "annVolPct": 0.6592,
+      "maxDrawdownPct": 0.0,
+      "excessSharpe": -0.5958,
+      "meanDailyExcessBps": -0.0,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 51.4431,
+      "excessWithoutTop5PctWeeks": -0.0,
+      "rebalanceCount": 127,
+      "directionChanges": 0,
+      "rolloverTrades": 0,
+      "totalTurnoverRub": 0.0,
+      "totalCostsRub": 0.0,
+      "totalRfIncomeRub": 5144312.03,
+      "totalSwapPnlRub": 0.0,
+      "totalDivPnlRub": 0.0,
+      "avgGrossLeverage": 0.0,
+      "maxGrossLeverage": 0.0,
+      "minFreeMarginPct": 100.0,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": 0.0
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": 0.0
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": 0.0
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": 0.0
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "staticShortPerp_netted": {
+      "finalEquityRub": 14517305.97,
+      "totalReturnPct": 45.1731,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -6.2701,
+      "cagrPct": 16.6793,
+      "annVolPct": 2.8134,
+      "maxDrawdownPct": 1.6245,
+      "excessSharpe": -0.6084,
+      "meanDailyExcessBps": -0.6709,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 39.5571,
+      "excessWithoutTop5PctWeeks": -11.886,
+      "rebalanceCount": 127,
+      "directionChanges": 4,
+      "rolloverTrades": 45,
+      "totalTurnoverRub": 368148530.86,
+      "totalCostsRub": 220889.12,
+      "totalRfIncomeRub": 4030395.52,
+      "totalSwapPnlRub": 4603985.21,
+      "totalDivPnlRub": -655088.61,
+      "avgGrossLeverage": 2.2448,
+      "maxGrossLeverage": 2.3527,
+      "minFreeMarginPct": 78.9475,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 333538.42,
+        "CNY_SPREAD": 19726.05,
+        "GLD_SPREAD": 271233.04,
+        "MOEX_SPREAD": -137587.05
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 1028614.5,
+        "CNY_SPREAD": 783741.54,
+        "GLD_SPREAD": 1331341.66,
+        "MOEX_SPREAD": 1460287.5
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -655088.61
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 43522.55,
+        "CNY_SPREAD": 43435.03,
+        "GLD_SPREAD": 86163.23,
+        "MOEX_SPREAD": 47768.3
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "staticShortPerp_unnetted": {
+      "finalEquityRub": 13093297.8,
+      "totalReturnPct": 30.933,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -20.5101,
+      "cagrPct": 11.7992,
+      "annVolPct": 2.7919,
+      "maxDrawdownPct": 2.0047,
+      "excessSharpe": -2.1136,
+      "meanDailyExcessBps": -2.3453,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 26.6625,
+      "excessWithoutTop5PctWeeks": -24.7807,
+      "rebalanceCount": 127,
+      "directionChanges": 4,
+      "rolloverTrades": 45,
+      "totalTurnoverRub": 348230043.16,
+      "totalCostsRub": 208938.03,
+      "totalRfIncomeRub": 2629611.86,
+      "totalSwapPnlRub": 4355270.4,
+      "totalDivPnlRub": -620293.57,
+      "avgGrossLeverage": 2.2461,
+      "maxGrossLeverage": 2.3543,
+      "minFreeMarginPct": 52.9145,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 312414.91,
+        "CNY_SPREAD": 15467.2,
+        "GLD_SPREAD": 259839.19,
+        "MOEX_SPREAD": -124035.35
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 968010.2,
+        "CNY_SPREAD": 733264.45,
+        "GLD_SPREAD": 1264660.83,
+        "MOEX_SPREAD": 1389334.92
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -620293.57
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 41154.17,
+        "CNY_SPREAD": 41094.91,
+        "GLD_SPREAD": 81513.47,
+        "MOEX_SPREAD": 45175.48
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "staticShortPerp_1010_netted": {
+      "finalEquityRub": 14530745.87,
+      "totalReturnPct": 45.3075,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -6.1357,
+      "cagrPct": 16.7239,
+      "annVolPct": 2.8357,
+      "maxDrawdownPct": 1.7461,
+      "excessSharpe": -0.5901,
+      "meanDailyExcessBps": -0.6557,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 39.4467,
+      "excessWithoutTop5PctWeeks": -11.9964,
+      "rebalanceCount": 127,
+      "directionChanges": 4,
+      "rolloverTrades": 45,
+      "totalTurnoverRub": 372382188.71,
+      "totalCostsRub": 223429.31,
+      "totalRfIncomeRub": 4028390.04,
+      "totalSwapPnlRub": 4596781.99,
+      "totalDivPnlRub": -656276.65,
+      "avgGrossLeverage": 2.2438,
+      "maxGrossLeverage": 2.3445,
+      "minFreeMarginPct": 78.9543,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 325961.61,
+        "CNY_SPREAD": 23999.34,
+        "GLD_SPREAD": 274445.89,
+        "MOEX_SPREAD": -122051.02
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 1028146.89,
+        "CNY_SPREAD": 783318.87,
+        "GLD_SPREAD": 1328186.07,
+        "MOEX_SPREAD": 1457130.15
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -656276.65
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 43576.97,
+        "CNY_SPREAD": 43600.93,
+        "GLD_SPREAD": 86817.75,
+        "MOEX_SPREAD": 49433.65
+      },
+      "execOverrideHits": 1233,
+      "execOverrideMisses": 0
+    },
+    "staticLongPerp_netted": {
+      "finalEquityRub": 12890836.68,
+      "totalReturnPct": 28.9084,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -22.5348,
+      "cagrPct": 11.0805,
+      "annVolPct": 2.8504,
+      "maxDrawdownPct": 1.6298,
+      "excessSharpe": -2.3467,
+      "meanDailyExcessBps": -2.5973,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 24.9762,
+      "excessWithoutTop5PctWeeks": -26.4669,
+      "rebalanceCount": 127,
+      "directionChanges": 4,
+      "rolloverTrades": 45,
+      "totalTurnoverRub": 345290902.31,
+      "totalCostsRub": 207174.54,
+      "totalRfIncomeRub": 3773197.54,
+      "totalSwapPnlRub": -4291778.32,
+      "totalDivPnlRub": 610051.52,
+      "avgGrossLeverage": 2.2463,
+      "maxGrossLeverage": 2.3506,
+      "minFreeMarginPct": 79.0365,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": -389652.75,
+        "CNY_SPREAD": -99425.39,
+        "GLD_SPREAD": -427586.58,
+        "MOEX_SPREAD": 34303.86
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": -948681.12,
+        "CNY_SPREAD": -717348.54,
+        "GLD_SPREAD": -1252216.73,
+        "MOEX_SPREAD": -1373531.92
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": 610051.52
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 40967.84,
+        "CNY_SPREAD": 40772.2,
+        "GLD_SPREAD": 80860.46,
+        "MOEX_SPREAD": 44574.04
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    }
+  },
+  "bootstrapVsRusfar": {
+    "months": 29,
+    "meanBps": -0.7677,
+    "ci90LowBps": -1.3526,
+    "ci90HighBps": -0.2146
+  },
+  "randomControl": {
+    "runs": 200,
+    "medianReturnPct": 38.1652,
+    "p95ReturnPct": 42.7191,
+    "maxReturnPct": 45.1734,
+    "medianExcessSharpe": -2.2443,
+    "runsBeatingCandidate": 2
+  },
+  "neighborsStress6bps": [
+    {
+      "name": "W=5",
+      "W": 5,
+      "tau": 6.0,
+      "spreadLev": 1.0,
+      "totalReturnPct": 41.0953,
+      "excessReturnPct": -10.3479,
+      "excessSharpe": -1.4133,
+      "maxDrawdownPct": 1.1792,
+      "marginBreaches": 0,
+      "positiveExcess": false
+    },
+    {
+      "name": "W=20",
+      "W": 20,
+      "tau": 6.0,
+      "spreadLev": 1.0,
+      "totalReturnPct": 45.1976,
+      "excessReturnPct": -6.2456,
+      "excessSharpe": -0.9374,
+      "maxDrawdownPct": 0.8005,
+      "marginBreaches": 0,
+      "positiveExcess": false
+    },
+    {
+      "name": "tau=4.0",
+      "W": 10,
+      "tau": 4.0,
+      "spreadLev": 1.0,
+      "totalReturnPct": 44.318,
+      "excessReturnPct": -7.1252,
+      "excessSharpe": -0.9507,
+      "maxDrawdownPct": 0.8005,
+      "marginBreaches": 0,
+      "positiveExcess": false
+    },
+    {
+      "name": "lev=0.5",
+      "W": 10,
+      "tau": 6.0,
+      "spreadLev": 0.5,
+      "totalReturnPct": 47.8842,
+      "excessReturnPct": -3.5589,
+      "excessSharpe": -1.0838,
+      "maxDrawdownPct": 0.3488,
+      "marginBreaches": 0,
+      "positiveExcess": false
+    },
+    {
+      "name": "lev=1.5",
+      "W": 10,
+      "tau": 6.0,
+      "spreadLev": 1.5,
+      "totalReturnPct": 40.9631,
+      "excessReturnPct": -10.4801,
+      "excessSharpe": -1.0799,
+      "maxDrawdownPct": 1.2588,
+      "marginBreaches": 0,
+      "positiveExcess": false
+    }
+  ],
+  "costSweep": [
+    {
+      "costBpsPerLegSide": 0.0,
+      "totalReturnPct": 54.2889,
+      "excessReturnPct": 2.8458,
+      "excessSharpe": 0.4466
+    },
+    {
+      "costBpsPerLegSide": 1.5,
+      "totalReturnPct": 51.7538,
+      "excessReturnPct": 0.3106,
+      "excessSharpe": 0.0564
+    },
+    {
+      "costBpsPerLegSide": 3.0,
+      "totalReturnPct": 49.2595,
+      "excessReturnPct": -2.1836,
+      "excessSharpe": -0.3308
+    },
+    {
+      "costBpsPerLegSide": 6.0,
+      "totalReturnPct": 44.3913,
+      "excessReturnPct": -7.0518,
+      "excessSharpe": -1.0818
+    },
+    {
+      "costBpsPerLegSide": 10.0,
+      "totalReturnPct": 38.1421,
+      "excessReturnPct": -13.301,
+      "excessSharpe": -2.0
+    },
+    {
+      "costBpsPerLegSide": 15.0,
+      "totalReturnPct": 30.7027,
+      "excessReturnPct": -20.7405,
+      "excessSharpe": -2.9702
+    },
+    {
+      "costBpsPerLegSide": 20.0,
+      "totalReturnPct": 23.6564,
+      "excessReturnPct": -27.7867,
+      "excessSharpe": -3.735
+    }
+  ],
+  "realismSensitivities6bps": {
+    "integer10M": {
+      "finalEquityRub": 14389799.89,
+      "totalReturnPct": 43.898,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -7.5451,
+      "cagrPct": 16.2541,
+      "annVolPct": 1.8035,
+      "maxDrawdownPct": 0.8022,
+      "excessSharpe": -1.1611,
+      "meanDailyExcessBps": -0.8232,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 40.2253,
+      "excessWithoutTop5PctWeeks": -11.2179,
+      "rebalanceCount": 127,
+      "directionChanges": 149,
+      "rolloverTrades": 26,
+      "totalTurnoverRub": 1351958989.75,
+      "totalCostsRub": 811175.39,
+      "totalRfIncomeRub": 4579359.29,
+      "totalSwapPnlRub": 1837382.93,
+      "totalDivPnlRub": -235430.9,
+      "avgGrossLeverage": 1.0686,
+      "maxGrossLeverage": 2.2974,
+      "minFreeMarginPct": 79.3437,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 124629.03,
+        "CNY_SPREAD": -73950.98,
+        "GLD_SPREAD": -209410.17,
+        "MOEX_SPREAD": -30827.28
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 818038.25,
+        "CNY_SPREAD": 145010.38,
+        "GLD_SPREAD": 364369.08,
+        "MOEX_SPREAD": 509965.23
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -235430.9
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 187753.22,
+        "CNY_SPREAD": 97127.36,
+        "GLD_SPREAD": 412633.21,
+        "MOEX_SPREAD": 113661.61
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "integer1M": {
+      "finalEquityRub": 1450662.57,
+      "totalReturnPct": 45.0663,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -6.3769,
+      "cagrPct": 16.6437,
+      "annVolPct": 1.9589,
+      "maxDrawdownPct": 0.783,
+      "excessSharpe": -0.8925,
+      "meanDailyExcessBps": -0.6909,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 40.4152,
+      "excessWithoutTop5PctWeeks": -11.028,
+      "rebalanceCount": 127,
+      "directionChanges": 149,
+      "rolloverTrades": 26,
+      "totalTurnoverRub": 135988708.51,
+      "totalCostsRub": 81593.23,
+      "totalRfIncomeRub": 456583.0,
+      "totalSwapPnlRub": 185002.19,
+      "totalDivPnlRub": -23341.3,
+      "avgGrossLeverage": 1.0754,
+      "maxGrossLeverage": 2.3782,
+      "minFreeMarginPct": 78.0697,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 12940.37,
+        "CNY_SPREAD": -6198.53,
+        "GLD_SPREAD": -10302.86,
+        "MOEX_SPREAD": -2359.41
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 83132.71,
+        "CNY_SPREAD": 14617.45,
+        "GLD_SPREAD": 36376.01,
+        "MOEX_SPREAD": 50876.03
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -23341.3
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 19087.34,
+        "CNY_SPREAD": 9684.98,
+        "GLD_SPREAD": 41301.77,
+        "MOEX_SPREAD": 11519.14
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "collateral85pct": {
+      "finalEquityRub": 13650062.61,
+      "totalReturnPct": 36.5006,
+      "rfTotalReturnPct": 51.4431,
+      "excessReturnPct": -14.9425,
+      "cagrPct": 13.7426,
+      "annVolPct": 1.7864,
+      "maxDrawdownPct": 0.8145,
+      "excessSharpe": -2.3448,
+      "meanDailyExcessBps": -1.6792,
+      "weeksCount": 127,
+      "top5PctWeeksCount": 7,
+      "returnWithoutTop5PctWeeks": 33.3997,
+      "excessWithoutTop5PctWeeks": -18.0434,
+      "rebalanceCount": 127,
+      "directionChanges": 149,
+      "rolloverTrades": 26,
+      "totalTurnoverRub": 1317460914.93,
+      "totalCostsRub": 790476.55,
+      "totalRfIncomeRub": 3792075.96,
+      "totalSwapPnlRub": 1803158.72,
+      "totalDivPnlRub": -231165.87,
+      "avgGrossLeverage": 1.069,
+      "maxGrossLeverage": 2.2736,
+      "minFreeMarginPct": 79.7254,
+      "marginBreaches": 0,
+      "pairNetPnlRub": {
+        "USD_SPREAD": 125116.93,
+        "CNY_SPREAD": -70905.98,
+        "GLD_SPREAD": -182794.84,
+        "MOEX_SPREAD": -13429.46
+      },
+      "pairSwapPnlRub": {
+        "USD_SPREAD": 799619.29,
+        "CNY_SPREAD": 142249.18,
+        "GLD_SPREAD": 359728.4,
+        "MOEX_SPREAD": 501561.85
+      },
+      "pairDivPnlRub": {
+        "USD_SPREAD": 0.0,
+        "CNY_SPREAD": 0.0,
+        "GLD_SPREAD": 0.0,
+        "MOEX_SPREAD": -231165.87
+      },
+      "pairCostsRub": {
+        "USD_SPREAD": 183024.7,
+        "CNY_SPREAD": 94946.93,
+        "GLD_SPREAD": 401751.66,
+        "MOEX_SPREAD": 110753.26
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0
+    },
+    "afterTax13pctStrategy": {
+      "afterTaxFinalEquityRub": 13802636.29,
+      "afterTaxTotalReturnPct": 38.03,
+      "afterTaxCagrPct": 14.27,
+      "totalTaxPaidRub": 568210.02,
+      "yearlyTaxesRub": {
+        "2024": 132532.38,
+        "2025": 269376.27,
+        "2026": 166301.37
+      }
+    },
+    "afterTax13pctCollateral85": {
+      "afterTaxFinalEquityRub": 13134392.0,
+      "afterTaxTotalReturnPct": 31.34,
+      "afterTaxCagrPct": 11.94,
+      "totalTaxPaidRub": 468357.42,
+      "yearlyTaxesRub": {
+        "2024": 114728.62,
+        "2025": 225030.66,
+        "2026": 128598.15
+      }
+    },
+    "afterTax13pctRusfar": {
+      "afterTaxFinalEquityRub": 14397384.98,
+      "afterTaxTotalReturnPct": 43.97,
+      "afterTaxCagrPct": 16.28,
+      "totalTaxPaidRub": 657080.51,
+      "yearlyTaxesRub": {
+        "2024": 126967.55,
+        "2025": 294381.35,
+        "2026": 235731.61
+      }
+    }
+  },
+  "criteria": {
+    "c1_positiveExcessVsRusfar": false,
+    "c2_bootstrap90LowGt0": false,
+    "c3_sharpeVsStaticSpreads": false,
+    "c3_detail_vsStaticShortPerp": false,
+    "c3_detail_vsStaticLongPerp": true,
+    "c4_aboveRandomP95": true,
+    "c5_activity": true,
+    "c6_stabilityNeighborsUnnettedAnd1010": false,
+    "c7_zeroMarginBreachesBothModels": true
+  },
+  "verdict": "no-go"
+}
