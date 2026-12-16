@@ -192,6 +192,9 @@
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h13b_verify.py" }
     },
+    "h13a3-data": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h13a3_data.py"}},
+    "h13a3": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h13a3.py"}},
+    "h13a3-test": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/test_h13a3.py"}},
     "h13a2": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h13a2.py"}},
     "h13a2-test": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/test_h13a2.py"}},
     "h13a-review": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h13a_review.py"}},

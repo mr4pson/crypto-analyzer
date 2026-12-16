@@ -1,0 +1,986 @@
+{
+  "contracts": {
+    "BR": {
+      "series": "BRM",
+      "firstBar": "2024-12-02",
+      "firstUsed": "2024-12-28",
+      "days": 487
+    },
+    "NG": {
+      "series": "NGM",
+      "firstBar": "2024-12-02",
+      "firstUsed": "2024-12-25",
+      "days": 490
+    },
+    "GOLD": {
+      "series": "GOLDM",
+      "firstBar": "2026-02-18",
+      "firstUsed": "2026-03-18",
+      "days": 181
+    },
+    "SILV": {
+      "series": "SILVM",
+      "firstBar": "2025-11-20",
+      "firstUsed": "2025-12-17",
+      "days": 241
+    },
+    "Si": {
+      "series": "USDM",
+      "firstBar": "2026-06-09",
+      "firstUsed": "2026-09-15",
+      "days": 54
+    },
+    "MIX": {
+      "series": "MXI",
+      "firstBar": "2024-01-03",
+      "firstUsed": "2024-01-03",
+      "days": 741
+    }
+  },
+  "cases": [
+    {
+      "recentSignals": 77,
+      "recentCoverage": 15.584415584415584,
+      "cap": 100000,
+      "mini": false,
+      "bars": 1,
+      "coverage": 19.514472455648928,
+      "byAsset": {
+        "BR": 0,
+        "NG": 8.49673202614379,
+        "GOLD": 0,
+        "SILV": 24.836601307189543,
+        "Si": 3.2679738562091507,
+        "CNY": 100,
+        "MIX": 0
+      },
+      "fullWeeks": 0,
+      "weeks": 153,
+      "absWeightErrorPP": 83.77475870907652,
+      "missing": [],
+      "forced": [],
+      "orders": 135,
+      "partialOrMissed": 0,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 0,
+        "40": 20
+      },
+      "fees": 2711.077301455634,
+      "total": 45.2987,
+      "vsFund": -16.7995,
+      "drawdown": 3.458,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.4244,
+        "ci90LowBps": -3.4609,
+        "ci90HighBps": 0.6328
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 15.584415584415584,
+      "cap": 100000,
+      "mini": false,
+      "bars": 3,
+      "coverage": 19.514472455648928,
+      "byAsset": {
+        "BR": 0,
+        "NG": 8.49673202614379,
+        "GOLD": 0,
+        "SILV": 24.836601307189543,
+        "Si": 3.2679738562091507,
+        "CNY": 100,
+        "MIX": 0
+      },
+      "fullWeeks": 0,
+      "weeks": 153,
+      "absWeightErrorPP": 83.77475870907652,
+      "missing": [],
+      "forced": [],
+      "orders": 135,
+      "partialOrMissed": 0,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 0,
+        "40": 20
+      },
+      "fees": 2711.077301455634,
+      "total": 45.2987,
+      "vsFund": -16.7995,
+      "drawdown": 3.458,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.4244,
+        "ci90LowBps": -3.4609,
+        "ci90HighBps": 0.6328
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 88.31168831168831,
+      "cap": 100000,
+      "mini": true,
+      "bars": 1,
+      "coverage": 52.38095238095239,
+      "byAsset": {
+        "BR": 62.745098039215684,
+        "NG": 66.01307189542483,
+        "GOLD": 10.457516339869281,
+        "SILV": 55.55555555555556,
+        "Si": 7.18954248366013,
+        "CNY": 100,
+        "MIX": 64.70588235294117
+      },
+      "fullWeeks": 4,
+      "weeks": 153,
+      "absWeightErrorPP": 63.389279768375346,
+      "missing": [],
+      "forced": [
+        [
+          "2025-02-27",
+          "BMH5",
+          2
+        ],
+        [
+          "2025-03-28",
+          "BMJ5",
+          1
+        ],
+        [
+          "2025-10-31",
+          "BMX5",
+          1
+        ],
+        [
+          "2025-12-29",
+          "BMF6",
+          3
+        ]
+      ],
+      "orders": 430,
+      "partialOrMissed": 21,
+      "missed": 4,
+      "shortage": {
+        "20": 0,
+        "30": 10,
+        "40": 34
+      },
+      "fees": 5166.788810373694,
+      "total": 41.0627,
+      "vsFund": -21.0355,
+      "drawdown": 8.9763,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.7326,
+        "ci90LowBps": -5.059,
+        "ci90HighBps": 1.6784
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 92.20779220779221,
+      "cap": 100000,
+      "mini": true,
+      "bars": 3,
+      "coverage": 53.221288515406165,
+      "byAsset": {
+        "BR": 65.359477124183,
+        "NG": 66.01307189542483,
+        "GOLD": 10.457516339869281,
+        "SILV": 56.209150326797385,
+        "Si": 9.15032679738562,
+        "CNY": 100,
+        "MIX": 65.359477124183
+      },
+      "fullWeeks": 5,
+      "weeks": 153,
+      "absWeightErrorPP": 62.21852446064972,
+      "missing": [],
+      "forced": [],
+      "orders": 423,
+      "partialOrMissed": 5,
+      "missed": 2,
+      "shortage": {
+        "20": 0,
+        "30": 10,
+        "40": 34
+      },
+      "fees": 5298.706852288075,
+      "total": 41.4352,
+      "vsFund": -20.663,
+      "drawdown": 8.5844,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.6945,
+        "ci90LowBps": -4.9915,
+        "ci90HighBps": 1.7009
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 58.44155844155844,
+      "cap": 250000,
+      "mini": false,
+      "bars": 1,
+      "coverage": 56.30252100840336,
+      "byAsset": {
+        "BR": 42.48366013071895,
+        "NG": 78.43137254901961,
+        "GOLD": 1.3071895424836601,
+        "SILV": 83.00653594771242,
+        "Si": 88.88888888888889,
+        "CNY": 100,
+        "MIX": 0
+      },
+      "fullWeeks": 0,
+      "weeks": 153,
+      "absWeightErrorPP": 55.07598420588092,
+      "missing": [],
+      "forced": [],
+      "orders": 381,
+      "partialOrMissed": 0,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 9,
+        "40": 19
+      },
+      "fees": 15211.808279558161,
+      "total": 69.4188,
+      "vsFund": 7.3203,
+      "drawdown": 7.4274,
+      "ci": {
+        "months": 35,
+        "meanBps": 0.7884,
+        "ci90LowBps": -3.0461,
+        "ci90HighBps": 4.6277
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 58.44155844155844,
+      "cap": 250000,
+      "mini": false,
+      "bars": 3,
+      "coverage": 56.30252100840336,
+      "byAsset": {
+        "BR": 42.48366013071895,
+        "NG": 78.43137254901961,
+        "GOLD": 1.3071895424836601,
+        "SILV": 83.00653594771242,
+        "Si": 88.88888888888889,
+        "CNY": 100,
+        "MIX": 0
+      },
+      "fullWeeks": 0,
+      "weeks": 153,
+      "absWeightErrorPP": 55.07598420588092,
+      "missing": [],
+      "forced": [],
+      "orders": 381,
+      "partialOrMissed": 0,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 9,
+        "40": 19
+      },
+      "fees": 15211.808279558161,
+      "total": 69.4188,
+      "vsFund": 7.3203,
+      "drawdown": 7.4274,
+      "ci": {
+        "months": 35,
+        "meanBps": 0.7884,
+        "ci90LowBps": -3.0461,
+        "ci90HighBps": 4.6277
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 100,
+      "cap": 250000,
+      "mini": true,
+      "bars": 1,
+      "coverage": 83.56676003734827,
+      "byAsset": {
+        "BR": 74.50980392156863,
+        "NG": 94.77124183006535,
+        "GOLD": 25.49019607843137,
+        "SILV": 100,
+        "Si": 90.19607843137256,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 37,
+      "weeks": 153,
+      "absWeightErrorPP": 32.747094792932515,
+      "missing": [],
+      "forced": [
+        [
+          "2025-01-30",
+          "BMG5",
+          -3
+        ],
+        [
+          "2025-02-27",
+          "BMH5",
+          5
+        ],
+        [
+          "2025-03-28",
+          "BMJ5",
+          6
+        ],
+        [
+          "2025-08-28",
+          "BMU5",
+          2
+        ],
+        [
+          "2025-10-31",
+          "BMX5",
+          5
+        ],
+        [
+          "2025-12-29",
+          "BMF6",
+          2
+        ]
+      ],
+      "orders": 701,
+      "partialOrMissed": 36,
+      "missed": 4,
+      "shortage": {
+        "20": 0,
+        "30": 14,
+        "40": 92
+      },
+      "fees": 18896.332043059763,
+      "total": 67.2672,
+      "vsFund": 5.1686,
+      "drawdown": 8.3116,
+      "ci": {
+        "months": 35,
+        "meanBps": 0.6425,
+        "ci90LowBps": -2.9168,
+        "ci90HighBps": 4.3222
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 100,
+      "cap": 250000,
+      "mini": true,
+      "bars": 3,
+      "coverage": 83.66013071895425,
+      "byAsset": {
+        "BR": 75.16339869281046,
+        "NG": 94.77124183006535,
+        "GOLD": 25.49019607843137,
+        "SILV": 100,
+        "Si": 90.19607843137256,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 37,
+      "weeks": 153,
+      "absWeightErrorPP": 32.09630670668377,
+      "missing": [],
+      "forced": [
+        [
+          "2025-03-28",
+          "BMJ5",
+          4
+        ]
+      ],
+      "orders": 698,
+      "partialOrMissed": 9,
+      "missed": 1,
+      "shortage": {
+        "20": 0,
+        "30": 14,
+        "40": 92
+      },
+      "fees": 19211.775472038393,
+      "total": 67.8488,
+      "vsFund": 5.7503,
+      "drawdown": 8.3116,
+      "ci": {
+        "months": 35,
+        "meanBps": 0.6904,
+        "ci90LowBps": -2.8321,
+        "ci90HighBps": 4.3387
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 74.02597402597402,
+      "cap": 500000,
+      "mini": false,
+      "bars": 1,
+      "coverage": 76.75070028011206,
+      "byAsset": {
+        "BR": 90.84967320261438,
+        "NG": 96.07843137254902,
+        "GOLD": 31.372549019607842,
+        "SILV": 94.77124183006535,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 24.18300653594771
+      },
+      "fullWeeks": 6,
+      "weeks": 153,
+      "absWeightErrorPP": 37.50999422449175,
+      "missing": [],
+      "forced": [],
+      "orders": 561,
+      "partialOrMissed": 0,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 50,
+        "40": 172
+      },
+      "fees": 40006.83095540397,
+      "total": 68.1997,
+      "vsFund": 6.1012,
+      "drawdown": 7.3845,
+      "ci": {
+        "months": 35,
+        "meanBps": 0.7179,
+        "ci90LowBps": -2.9244,
+        "ci90HighBps": 4.467
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 74.02597402597402,
+      "cap": 500000,
+      "mini": false,
+      "bars": 3,
+      "coverage": 76.75070028011206,
+      "byAsset": {
+        "BR": 90.84967320261438,
+        "NG": 96.07843137254902,
+        "GOLD": 31.372549019607842,
+        "SILV": 94.77124183006535,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 24.18300653594771
+      },
+      "fullWeeks": 6,
+      "weeks": 153,
+      "absWeightErrorPP": 37.50999422449175,
+      "missing": [],
+      "forced": [],
+      "orders": 561,
+      "partialOrMissed": 0,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 50,
+        "40": 172
+      },
+      "fees": 40006.83095540397,
+      "total": 68.1997,
+      "vsFund": 6.1012,
+      "drawdown": 7.3845,
+      "ci": {
+        "months": 35,
+        "meanBps": 0.7179,
+        "ci90LowBps": -2.9244,
+        "ci90HighBps": 4.467
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 100,
+      "cap": 500000,
+      "mini": true,
+      "bars": 1,
+      "coverage": 94.49112978524742,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 61.43790849673203,
+        "SILV": 100,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 94,
+      "weeks": 153,
+      "absWeightErrorPP": 18.495759222149825,
+      "missing": [],
+      "forced": [
+        [
+          "2025-02-27",
+          "BMH5",
+          8
+        ],
+        [
+          "2025-03-25",
+          "NRH5",
+          33
+        ],
+        [
+          "2025-03-28",
+          "BMJ5",
+          4
+        ],
+        [
+          "2025-06-27",
+          "BMN5",
+          -1
+        ],
+        [
+          "2025-08-28",
+          "BMU5",
+          1
+        ],
+        [
+          "2025-10-31",
+          "BMX5",
+          2
+        ],
+        [
+          "2025-12-29",
+          "BMF6",
+          7
+        ]
+      ],
+      "orders": 936,
+      "partialOrMissed": 33,
+      "missed": 4,
+      "shortage": {
+        "20": 0,
+        "30": 53,
+        "40": 185
+      },
+      "fees": 46874.128224132706,
+      "total": 90.6622,
+      "vsFund": 28.5637,
+      "drawdown": 7.2667,
+      "ci": {
+        "months": 35,
+        "meanBps": 2.4367,
+        "ci90LowBps": -1.035,
+        "ci90HighBps": 6.0044
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 100,
+      "cap": 500000,
+      "mini": true,
+      "bars": 3,
+      "coverage": 94.49112978524742,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 61.43790849673203,
+        "SILV": 100,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 94,
+      "weeks": 153,
+      "absWeightErrorPP": 18.11791321677306,
+      "missing": [],
+      "forced": [
+        [
+          "2025-03-28",
+          "BMJ5",
+          2
+        ]
+      ],
+      "orders": 938,
+      "partialOrMissed": 10,
+      "missed": 1,
+      "shortage": {
+        "20": 0,
+        "30": 53,
+        "40": 185
+      },
+      "fees": 47146.55721244594,
+      "total": 90.7399,
+      "vsFund": 28.6414,
+      "drawdown": 7.2667,
+      "ci": {
+        "months": 35,
+        "meanBps": 2.4432,
+        "ci90LowBps": -0.9963,
+        "ci90HighBps": 5.9814
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 98.7012987012987,
+      "cap": 1000000,
+      "mini": false,
+      "bars": 1,
+      "coverage": 93.55742296918767,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 83.00653594771242,
+        "SILV": 98.69281045751634,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 73.20261437908496
+      },
+      "fullWeeks": 91,
+      "weeks": 153,
+      "absWeightErrorPP": 17.17486458756443,
+      "missing": [],
+      "forced": [],
+      "orders": 738,
+      "partialOrMissed": 0,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 31,
+        "40": 155
+      },
+      "fees": 87382.06566092971,
+      "total": 78.9993,
+      "vsFund": 16.9006,
+      "drawdown": 6.6805,
+      "ci": {
+        "months": 35,
+        "meanBps": 1.5854,
+        "ci90LowBps": -1.8779,
+        "ci90HighBps": 5.2553
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 98.7012987012987,
+      "cap": 1000000,
+      "mini": false,
+      "bars": 3,
+      "coverage": 93.55742296918767,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 83.00653594771242,
+        "SILV": 98.69281045751634,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 73.20261437908496
+      },
+      "fullWeeks": 91,
+      "weeks": 153,
+      "absWeightErrorPP": 17.17486458756443,
+      "missing": [],
+      "forced": [],
+      "orders": 738,
+      "partialOrMissed": 0,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 31,
+        "40": 155
+      },
+      "fees": 87382.06566092971,
+      "total": 78.9993,
+      "vsFund": 16.9006,
+      "drawdown": 6.6805,
+      "ci": {
+        "months": 35,
+        "meanBps": 1.5854,
+        "ci90LowBps": -1.8779,
+        "ci90HighBps": 5.2553
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 100,
+      "cap": 1000000,
+      "mini": true,
+      "bars": 1,
+      "coverage": 98.59943977591037,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 90.19607843137256,
+        "SILV": 100,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 138,
+      "weeks": 153,
+      "absWeightErrorPP": 7.712041943363053,
+      "missing": [],
+      "forced": [
+        [
+          "2025-01-30",
+          "BMG5",
+          -2
+        ],
+        [
+          "2025-02-27",
+          "BMH5",
+          6
+        ],
+        [
+          "2025-03-25",
+          "NRH5",
+          7
+        ],
+        [
+          "2025-10-31",
+          "BMX5",
+          3
+        ]
+      ],
+      "orders": 1143,
+      "partialOrMissed": 33,
+      "missed": 5,
+      "shortage": {
+        "20": 0,
+        "30": 46,
+        "40": 123
+      },
+      "fees": 90115.97004633243,
+      "total": 77.9614,
+      "vsFund": 15.8628,
+      "drawdown": 6.7041,
+      "ci": {
+        "months": 35,
+        "meanBps": 1.4978,
+        "ci90LowBps": -1.6284,
+        "ci90HighBps": 4.7603
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 100,
+      "cap": 1000000,
+      "mini": true,
+      "bars": 3,
+      "coverage": 98.59943977591037,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 90.19607843137256,
+        "SILV": 100,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 138,
+      "weeks": 153,
+      "absWeightErrorPP": 7.499787498690811,
+      "missing": [],
+      "forced": [],
+      "orders": 1145,
+      "partialOrMissed": 7,
+      "missed": 2,
+      "shortage": {
+        "20": 0,
+        "30": 46,
+        "40": 123
+      },
+      "fees": 90313.19361891696,
+      "total": 77.9565,
+      "vsFund": 15.8579,
+      "drawdown": 6.7041,
+      "ci": {
+        "months": 35,
+        "meanBps": 1.4984,
+        "ci90LowBps": -1.6568,
+        "ci90HighBps": 4.7982
+      },
+      "operational": true
+    }
+  ],
+  "restartDate": "2026-09-21",
+  "restart": [
+    {
+      "recentSignals": 77,
+      "recentCoverage": 80.51948051948052,
+      "cap": 100000,
+      "mini": true,
+      "bars": 3,
+      "coverage": 80.51948051948052,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 0,
+        "SILV": 100,
+        "Si": 90.9090909090909,
+        "CNY": 100,
+        "MIX": 72.72727272727273
+      },
+      "fullWeeks": 0,
+      "weeks": 11,
+      "absWeightErrorPP": 32.72725018069628,
+      "missing": [],
+      "forced": [],
+      "orders": 40,
+      "partialOrMissed": 1,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 0,
+        "40": 0
+      },
+      "fees": 484.6951301564627,
+      "total": 0.3184,
+      "vsFund": -2.2339,
+      "drawdown": 3.9484,
+      "ci": {
+        "months": 3,
+        "meanBps": -4.1969,
+        "ci90LowBps": -13.4631,
+        "ci90HighBps": 8.4678
+      },
+      "operational": false
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 98.7012987012987,
+      "cap": 250000,
+      "mini": true,
+      "bars": 3,
+      "coverage": 98.7012987012987,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 100,
+        "SILV": 100,
+        "Si": 90.9090909090909,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 10,
+      "weeks": 11,
+      "absWeightErrorPP": 12.12492427228347,
+      "missing": [],
+      "forced": [],
+      "orders": 51,
+      "partialOrMissed": 2,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 0,
+        "40": 0
+      },
+      "fees": 1182.8536720458624,
+      "total": 2.7538,
+      "vsFund": 0.2014,
+      "drawdown": 4.0306,
+      "ci": {
+        "months": 3,
+        "meanBps": 0.624,
+        "ci90LowBps": -7.0875,
+        "ci90HighBps": 13.2059
+      },
+      "operational": true
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 100,
+      "cap": 500000,
+      "mini": true,
+      "bars": 3,
+      "coverage": 100,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 100,
+        "SILV": 100,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 11,
+      "weeks": 11,
+      "absWeightErrorPP": 4.6235100090996815,
+      "missing": [],
+      "forced": [],
+      "orders": 66,
+      "partialOrMissed": 1,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 0,
+        "40": 0
+      },
+      "fees": 2308.77436772214,
+      "total": 3.9319,
+      "vsFund": 1.3795,
+      "drawdown": 4.212,
+      "ci": {
+        "months": 3,
+        "meanBps": 2.9138,
+        "ci90LowBps": -5.8622,
+        "ci90HighBps": 15.7519
+      },
+      "operational": true
+    },
+    {
+      "recentSignals": 77,
+      "recentCoverage": 100,
+      "cap": 1000000,
+      "mini": true,
+      "bars": 3,
+      "coverage": 100,
+      "byAsset": {
+        "BR": 100,
+        "NG": 100,
+        "GOLD": 100,
+        "SILV": 100,
+        "Si": 100,
+        "CNY": 100,
+        "MIX": 100
+      },
+      "fullWeeks": 11,
+      "weeks": 11,
+      "absWeightErrorPP": 2.5959181235682305,
+      "missing": [],
+      "forced": [],
+      "orders": 83,
+      "partialOrMissed": 1,
+      "missed": 0,
+      "shortage": {
+        "20": 0,
+        "30": 0,
+        "40": 0
+      },
+      "fees": 4802.969125600055,
+      "total": 3.0616,
+      "vsFund": 0.5092,
+      "drawdown": 4.4029,
+      "ci": {
+        "months": 3,
+        "meanBps": 1.2309,
+        "ci90LowBps": -9.1119,
+        "ci90HighBps": 14.9679
+      },
+      "operational": true
+    }
+  ]
+}
