@@ -1,0 +1,584 @@
+{
+  "2015-01-05-base": {
+    "start": "2015-01-05",
+    "end": "2019-12-30",
+    "intervals": 1259,
+    "months": 60,
+    "corr": 0.2126,
+    "bothUnderwaterPct": 81.65,
+    "H13b": {
+      "total": 54.578,
+      "maxDD": 8.925,
+      "trough": "2015-11-06",
+      "recovery": "2016-01-12",
+      "wins": 29,
+      "withoutYearPct": {
+        "2015": 42.164,
+        "2016": 36.706,
+        "2017": 53.966,
+        "2018": 39.041,
+        "2019": 37.231
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": 0.1912,
+        "ci90LowBps": -1.0894,
+        "ci90HighBps": 1.468
+      }
+    },
+    "H14": {
+      "total": 65.758,
+      "maxDD": 10.792,
+      "trough": "2015-05-20",
+      "recovery": "2015-12-29",
+      "wins": 31,
+      "withoutYearPct": {
+        "2015": 61.489,
+        "2016": 37.665,
+        "2017": 55.895,
+        "2018": 56.036,
+        "2019": 39.597
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": -0.2815,
+        "ci90LowBps": -1.5437,
+        "ci90HighBps": 0.9877
+      }
+    },
+    "cash": {
+      "total": 59.33,
+      "maxDD": 0.0,
+      "trough": null,
+      "recovery": null,
+      "wins": 0,
+      "withoutYearPct": {
+        "2015": 40.709,
+        "2016": 43.254,
+        "2017": 45.539,
+        "2018": 48.166,
+        "2019": 48.264
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": 0.116,
+        "ci90LowBps": -1.8359,
+        "ci90HighBps": 2.0315
+      }
+    },
+    "mix": {
+      "total": 60.168,
+      "maxDD": 5.736,
+      "trough": "2015-04-14",
+      "recovery": "2015-08-03",
+      "wins": 27,
+      "withoutYearPct": {
+        "2015": 51.548,
+        "2016": 37.325,
+        "2017": 54.946,
+        "2018": 47.45,
+        "2019": 38.414
+      }
+    },
+    "control": {
+      "total": 56.954,
+      "maxDD": 4.152,
+      "trough": "2018-02-09",
+      "recovery": "2018-08-08",
+      "wins": 29,
+      "withoutYearPct": {
+        "2015": 41.422,
+        "2016": 39.976,
+        "2017": 49.492,
+        "2018": 43.66,
+        "2019": 42.747
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": 0.1963,
+        "ci90LowBps": -0.7777,
+        "ci90HighBps": 1.1429
+      }
+    }
+  },
+  "2015-01-05-stress": {
+    "start": "2015-01-05",
+    "end": "2019-12-30",
+    "intervals": 1259,
+    "months": 60,
+    "corr": 0.2126,
+    "bothUnderwaterPct": 83.0,
+    "H13b": {
+      "total": 47.716,
+      "maxDD": 9.05,
+      "trough": "2015-11-06",
+      "recovery": "2016-01-14",
+      "wins": 29,
+      "withoutYearPct": {
+        "2015": 36.772,
+        "2016": 31.6,
+        "2017": 48.745,
+        "2018": 34.356,
+        "2019": 32.361
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": 0.2938,
+        "ci90LowBps": -0.9933,
+        "ci90HighBps": 1.5752
+      }
+    },
+    "H14": {
+      "total": 62.388,
+      "maxDD": 10.809,
+      "trough": "2015-05-20",
+      "recovery": "2016-01-11",
+      "wins": 30,
+      "withoutYearPct": {
+        "2015": 59.091,
+        "2016": 35.256,
+        "2017": 53.446,
+        "2018": 53.39,
+        "2019": 37.297
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": -0.3764,
+        "ci90LowBps": -1.6307,
+        "ci90HighBps": 0.8892
+      }
+    },
+    "cash": {
+      "total": 59.33,
+      "maxDD": 0.0,
+      "trough": null,
+      "recovery": null,
+      "wins": 0,
+      "withoutYearPct": {
+        "2015": 40.709,
+        "2016": 43.254,
+        "2017": 45.539,
+        "2018": 48.166,
+        "2019": 48.264
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": -0.1423,
+        "ci90LowBps": -2.0882,
+        "ci90HighBps": 1.7684
+      }
+    },
+    "mix": {
+      "total": 55.052,
+      "maxDD": 5.855,
+      "trough": "2015-04-14",
+      "recovery": "2015-08-05",
+      "wins": 26,
+      "withoutYearPct": {
+        "2015": 47.617,
+        "2016": 33.617,
+        "2017": 51.144,
+        "2018": 43.794,
+        "2019": 34.829
+      }
+    },
+    "control": {
+      "total": 53.523,
+      "maxDD": 4.114,
+      "trough": "2018-02-09",
+      "recovery": "2018-08-08",
+      "wins": 29,
+      "withoutYearPct": {
+        "2015": 38.787,
+        "2016": 37.416,
+        "2017": 46.927,
+        "2018": 41.29,
+        "2019": 40.313
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": 0.1145,
+        "ci90LowBps": -0.8623,
+        "ci90HighBps": 1.0653
+      }
+    }
+  },
+  "2015-01-05-adjusted": {
+    "start": "2015-01-05",
+    "end": "2019-12-30",
+    "intervals": 1259,
+    "months": 60,
+    "corr": 0.2128,
+    "bothUnderwaterPct": 84.11,
+    "H13b": {
+      "total": 39.375,
+      "maxDD": 9.322,
+      "trough": "2015-11-06",
+      "recovery": "2016-01-18",
+      "wins": 29,
+      "withoutYearPct": {
+        "2015": 31.209,
+        "2016": 25.86,
+        "2017": 41.907,
+        "2018": 27.876,
+        "2019": 25.922
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": 0.4436,
+        "ci90LowBps": -0.854,
+        "ci90HighBps": 1.7379
+      }
+    },
+    "H14": {
+      "total": 58.811,
+      "maxDD": 10.899,
+      "trough": "2015-05-20",
+      "recovery": "2016-01-11",
+      "wins": 30,
+      "withoutYearPct": {
+        "2015": 56.176,
+        "2016": 32.9,
+        "2017": 50.727,
+        "2018": 50.761,
+        "2019": 34.865
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": -0.5114,
+        "ci90LowBps": -1.7501,
+        "ci90HighBps": 0.7423
+      }
+    },
+    "cash": {
+      "total": 56.575,
+      "maxDD": 0.0,
+      "trough": null,
+      "recovery": null,
+      "wins": 0,
+      "withoutYearPct": {
+        "2015": 38.752,
+        "2016": 41.272,
+        "2017": 43.522,
+        "2018": 46.114,
+        "2019": 46.212
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": -0.3156,
+        "ci90LowBps": -2.27,
+        "ci90HighBps": 1.5911
+      }
+    },
+    "mix": {
+      "total": 49.093,
+      "maxDD": 6.105,
+      "trough": "2015-04-14",
+      "recovery": "2015-08-26",
+      "wins": 26,
+      "withoutYearPct": {
+        "2015": 43.421,
+        "2016": 29.621,
+        "2017": 46.388,
+        "2018": 39.245,
+        "2019": 30.394
+      }
+    },
+    "control": {
+      "total": 47.975,
+      "maxDD": 4.064,
+      "trough": "2018-02-09",
+      "recovery": "2018-08-09",
+      "wins": 29,
+      "withoutYearPct": {
+        "2015": 35.095,
+        "2016": 33.567,
+        "2017": 42.527,
+        "2018": 37.014,
+        "2019": 36.067
+      },
+      "mixMinusThisBps": {
+        "months": 60,
+        "meanBps": 0.096,
+        "ci90LowBps": -0.8881,
+        "ci90HighBps": 1.0556
+      }
+    }
+  },
+  "2024-01-03-base": {
+    "start": "2024-01-03",
+    "end": "2026-11-30",
+    "intervals": 740,
+    "months": 35,
+    "corr": 0.1249,
+    "bothUnderwaterPct": 55.14,
+    "H13b": {
+      "total": 99.12,
+      "maxDD": 4.033,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-03",
+      "wins": 23,
+      "withoutYearPct": {
+        "2024": 56.645,
+        "2025": 49.393,
+        "2026": 69.426
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": -1.5929,
+        "ci90LowBps": -3.0614,
+        "ci90HighBps": -0.1615
+      }
+    },
+    "H14": {
+      "total": 57.258,
+      "maxDD": 5.926,
+      "trough": "2024-06-19",
+      "recovery": "2024-08-26",
+      "wins": 16,
+      "withoutYearPct": {
+        "2024": 31.56,
+        "2025": 33.84,
+        "2026": 40.448
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": 1.6746,
+        "ci90LowBps": 0.0896,
+        "ci90HighBps": 3.305
+      }
+    },
+    "cash": {
+      "total": 63.617,
+      "maxDD": 0.0,
+      "trough": null,
+      "recovery": null,
+      "wins": 0,
+      "withoutYearPct": {
+        "2024": 37.968,
+        "2025": 35.365,
+        "2026": 43.342
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": 1.2268,
+        "ci90LowBps": -0.2019,
+        "ci90HighBps": 2.6618
+      }
+    },
+    "mix": {
+      "total": 78.189,
+      "maxDD": 3.861,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-02",
+      "wins": 21,
+      "withoutYearPct": {
+        "2024": 44.488,
+        "2025": 41.832,
+        "2026": 54.937
+      }
+    },
+    "control": {
+      "total": 81.369,
+      "maxDD": 2.135,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-02",
+      "wins": 23,
+      "withoutYearPct": {
+        "2024": 47.631,
+        "2025": 42.48,
+        "2026": 56.384
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": -0.2115,
+        "ci90LowBps": -1.2173,
+        "ci90HighBps": 0.7912
+      }
+    }
+  },
+  "2024-01-03-stress": {
+    "start": "2024-01-03",
+    "end": "2026-11-30",
+    "intervals": 740,
+    "months": 35,
+    "corr": 0.1252,
+    "bothUnderwaterPct": 56.22,
+    "H13b": {
+      "total": 95.12,
+      "maxDD": 4.038,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-03",
+      "wins": 23,
+      "withoutYearPct": {
+        "2024": 54.734,
+        "2025": 47.505,
+        "2026": 66.804
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": -1.5372,
+        "ci90LowBps": -3.0144,
+        "ci90HighBps": -0.0989
+      }
+    },
+    "H14": {
+      "total": 55.537,
+      "maxDD": 5.987,
+      "trough": "2024-06-19",
+      "recovery": "2024-08-26",
+      "wins": 16,
+      "withoutYearPct": {
+        "2024": 30.567,
+        "2025": 33.014,
+        "2026": 39.295
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": 1.6043,
+        "ci90LowBps": 0.015,
+        "ci90HighBps": 3.2414
+      }
+    },
+    "cash": {
+      "total": 63.617,
+      "maxDD": 0.0,
+      "trough": null,
+      "recovery": null,
+      "wins": 0,
+      "withoutYearPct": {
+        "2024": 37.968,
+        "2025": 35.365,
+        "2026": 43.342
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": 1.0078,
+        "ci90LowBps": -0.415,
+        "ci90HighBps": 2.443
+      }
+    },
+    "mix": {
+      "total": 75.328,
+      "maxDD": 3.863,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-02",
+      "wins": 21,
+      "withoutYearPct": {
+        "2024": 42.995,
+        "2025": 40.46,
+        "2026": 53.05
+      }
+    },
+    "control": {
+      "total": 79.368,
+      "maxDD": 2.121,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-02",
+      "wins": 23,
+      "withoutYearPct": {
+        "2024": 46.608,
+        "2025": 41.513,
+        "2026": 55.073
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": -0.28,
+        "ci90LowBps": -1.2913,
+        "ci90HighBps": 0.7308
+      }
+    }
+  },
+  "2024-01-03-adjusted": {
+    "start": "2024-01-03",
+    "end": "2026-11-30",
+    "intervals": 740,
+    "months": 35,
+    "corr": 0.1257,
+    "bothUnderwaterPct": 58.38,
+    "H13b": {
+      "total": 83.223,
+      "maxDD": 4.061,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-03",
+      "wins": 22,
+      "withoutYearPct": {
+        "2024": 48.388,
+        "2025": 41.914,
+        "2026": 59.418
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": -1.2139,
+        "ci90LowBps": -2.7192,
+        "ci90HighBps": 0.2427
+      }
+    },
+    "H14": {
+      "total": 54.032,
+      "maxDD": 6.042,
+      "trough": "2024-06-19",
+      "recovery": "2024-08-26",
+      "wins": 13,
+      "withoutYearPct": {
+        "2024": 29.671,
+        "2025": 32.244,
+        "2026": 38.357
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": 1.2082,
+        "ci90LowBps": -0.3621,
+        "ci90HighBps": 2.8274
+      }
+    },
+    "cash": {
+      "total": 61.961,
+      "maxDD": 0.0,
+      "trough": null,
+      "recovery": null,
+      "wins": 0,
+      "withoutYearPct": {
+        "2024": 37.046,
+        "2025": 34.464,
+        "2026": 42.347
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": 0.6178,
+        "ci90LowBps": -0.8117,
+        "ci90HighBps": 2.0523
+      }
+    },
+    "mix": {
+      "total": 68.628,
+      "maxDD": 3.873,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-02",
+      "wins": 20,
+      "withoutYearPct": {
+        "2024": 39.21,
+        "2025": 37.191,
+        "2026": 48.888
+      }
+    },
+    "control": {
+      "total": 72.592,
+      "maxDD": 2.093,
+      "trough": "2026-02-02",
+      "recovery": "2026-03-02",
+      "wins": 22,
+      "withoutYearPct": {
+        "2024": 42.841,
+        "2025": 38.213,
+        "2026": 50.883
+      },
+      "mixMinusThisBps": {
+        "months": 35,
+        "meanBps": -0.2855,
+        "ci90LowBps": -1.3104,
+        "ci90HighBps": 0.7386
+      }
+    }
+  }
+}

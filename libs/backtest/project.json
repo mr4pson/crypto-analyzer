@@ -6,6 +6,16 @@
   "tags": ["scope:shared", "type:logic"],
   "// targets": "to see all targets run: nx show project backtest --web",
   "targets": {
+    "h15-test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h15.py" }
+    },
+    "h15": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h15.py" }
+    },
     "h14-data": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h14_data.py" }
