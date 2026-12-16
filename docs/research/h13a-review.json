@@ -1,0 +1,1246 @@
+{
+  "original": {
+    "20_0.2": {
+      "finalEquityRub": 22009890.85,
+      "totalReturnPct": 120.0989,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 56.4817,
+      "cagrPct": 31.1459,
+      "annVolPct": 10.839,
+      "maxDrawdownPct": 5.9554,
+      "excessSharpe": 0.9862,
+      "meanDailyExcessBps": 4.2375,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 73.2981,
+      "excessWithoutTop5PctWeeks": 9.6809,
+      "rebalanceCount": 153,
+      "directionChanges": 223,
+      "rolloverTrades": 124,
+      "totalTurnoverRub": 1585541631.72,
+      "totalCostsRub": 951324.98,
+      "totalRfIncomeRub": 5895608.34,
+      "avgGrossLeverage": 1.0495,
+      "maxGrossLeverage": 1.8386,
+      "minFreeMarginPct": 63.2285,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": -364260.17,
+        "NG": -329891.81,
+        "GOLD": 1570624.18,
+        "SILV": 1001837.93,
+        "Si": 1579031.54,
+        "CNY": 1953215.06,
+        "MIX": 703725.77
+      },
+      "assetCostsRub": {
+        "BR": 149891.89,
+        "NG": 69301.33,
+        "GOLD": 131133.72,
+        "SILV": 80325.35,
+        "Si": 192487.21,
+        "CNY": 197409.87,
+        "MIX": 130775.6
+      },
+      "ci": {
+        "months": 35,
+        "meanBps": 4.2375,
+        "ci90LowBps": 1.0435,
+        "ci90HighBps": 7.4893
+      }
+    },
+    "60_0.2": {
+      "finalEquityRub": 15760967.54,
+      "totalReturnPct": 57.6097,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -6.0075,
+      "cagrPct": 16.925,
+      "annVolPct": 10.6514,
+      "maxDrawdownPct": 9.5718,
+      "excessSharpe": -0.0665,
+      "meanDailyExcessBps": -0.2808,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 29.5437,
+      "excessWithoutTop5PctWeeks": -34.0735,
+      "rebalanceCount": 153,
+      "directionChanges": 145,
+      "rolloverTrades": 124,
+      "totalTurnoverRub": 1087304526.32,
+      "totalCostsRub": 652382.72,
+      "totalRfIncomeRub": 4981310.58,
+      "avgGrossLeverage": 1.0509,
+      "maxGrossLeverage": 1.8137,
+      "minFreeMarginPct": 63.7256,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": -312416.47,
+        "NG": -1814655.74,
+        "GOLD": 924660.25,
+        "SILV": 284206.15,
+        "Si": 256280.39,
+        "CNY": 1027221.95,
+        "MIX": 414360.44
+      },
+      "assetCostsRub": {
+        "BR": 110826.79,
+        "NG": 60123.41,
+        "GOLD": 110102.07,
+        "SILV": 62045.79,
+        "Si": 114057.18,
+        "CNY": 111361.4,
+        "MIX": 83866.07
+      },
+      "ci": {
+        "months": 35,
+        "meanBps": -0.2808,
+        "ci90LowBps": -3.0118,
+        "ci90HighBps": 2.3957
+      }
+    },
+    "20_0.15": {
+      "finalEquityRub": 20485349.54,
+      "totalReturnPct": 104.8535,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 41.2363,
+      "cagrPct": 27.95,
+      "annVolPct": 8.1478,
+      "maxDrawdownPct": 3.9881,
+      "excessSharpe": 0.9814,
+      "meanDailyExcessBps": 3.1665,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 71.1094,
+      "excessWithoutTop5PctWeeks": 7.4922,
+      "rebalanceCount": 153,
+      "directionChanges": 223,
+      "rolloverTrades": 124,
+      "totalTurnoverRub": 1148383773.63,
+      "totalCostsRub": 689030.26,
+      "totalRfIncomeRub": 6034995.85,
+      "avgGrossLeverage": 0.7878,
+      "maxGrossLeverage": 1.3727,
+      "minFreeMarginPct": 72.5459,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": -273034.55,
+        "NG": -220182.64,
+        "GOLD": 1130345.7,
+        "SILV": 705095.73,
+        "Si": 1151149.72,
+        "CNY": 1430967.12,
+        "MIX": 526012.6
+      },
+      "assetCostsRub": {
+        "BR": 108939.62,
+        "NG": 49870.01,
+        "GOLD": 95391.06,
+        "SILV": 58500.58,
+        "Si": 138771.59,
+        "CNY": 142647.8,
+        "MIX": 94909.61
+      },
+      "ci": {
+        "months": 35,
+        "meanBps": 3.1665,
+        "ci90LowBps": 0.7667,
+        "ci90HighBps": 5.6023
+      }
+    }
+  },
+  "cases": {
+    "20_1000000_open_1": {
+      "finalEquityRub": 2144587.93,
+      "totalReturnPct": 114.4588,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 50.8416,
+      "cagrPct": 29.981,
+      "annVolPct": 11.5234,
+      "maxDrawdownPct": 5.7973,
+      "excessSharpe": 0.8567,
+      "meanDailyExcessBps": 3.9174,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 66.9506,
+      "excessWithoutTop5PctWeeks": 3.3334,
+      "ci": {
+        "months": 35,
+        "meanBps": 3.9174,
+        "ci90LowBps": 0.5855,
+        "ci90HighBps": 7.3272
+      },
+      "costs": 95553.0463834963,
+      "interest": 576715.4407049987,
+      "exitReserve": 1221.0838916724294,
+      "maxLev": 2.0001260739212183,
+      "orders": 0,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": null
+    },
+    "20_1000000_1010_1": {
+      "finalEquityRub": 2118326.71,
+      "totalReturnPct": 111.8327,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 48.2155,
+      "cagrPct": 29.4318,
+      "annVolPct": 11.6593,
+      "maxDrawdownPct": 6.2378,
+      "excessSharpe": 0.8116,
+      "meanDailyExcessBps": 3.7573,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 63.3807,
+      "excessWithoutTop5PctWeeks": -0.2365,
+      "ci": {
+        "months": 35,
+        "meanBps": 3.7573,
+        "ci90LowBps": 0.3557,
+        "ci90HighBps": 7.3131
+      },
+      "costs": 94804.58734691453,
+      "interest": 574083.5273929695,
+      "exitReserve": 1221.0838916724294,
+      "maxLev": 1.8069195901238777,
+      "orders": 752,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": 9.375
+    },
+    "20_1000000_1010_0.85": {
+      "finalEquityRub": 2041477.21,
+      "totalReturnPct": 104.1477,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 40.5305,
+      "cagrPct": 27.7983,
+      "annVolPct": 11.3722,
+      "maxDrawdownPct": 6.4698,
+      "excessSharpe": 0.7187,
+      "meanDailyExcessBps": 3.2447,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 58.5079,
+      "excessWithoutTop5PctWeeks": -5.1093,
+      "ci": {
+        "months": 35,
+        "meanBps": 3.2447,
+        "ci90LowBps": -0.1336,
+        "ci90HighBps": 6.763
+      },
+      "costs": 93740.80271250756,
+      "interest": 476325.37846885645,
+      "exitReserve": 1206.1138916724294,
+      "maxLev": 1.823633125437704,
+      "orders": 746,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": 9.375
+    },
+    "20_1000000_1010_0": {
+      "finalEquityRub": 1333300.84,
+      "totalReturnPct": 33.3301,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -30.2871,
+      "cagrPct": 10.3918,
+      "annVolPct": 11.6303,
+      "maxDrawdownPct": 9.7214,
+      "excessSharpe": -0.5395,
+      "meanDailyExcessBps": -2.4965,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 5.3276,
+      "excessWithoutTop5PctWeeks": -58.2896,
+      "ci": {
+        "months": 35,
+        "meanBps": -2.4965,
+        "ci90LowBps": -6.0789,
+        "ci90HighBps": 1.1646
+      },
+      "costs": 76145.88421577631,
+      "interest": 0.0,
+      "exitReserve": 728.2910134493048,
+      "maxLev": 1.7622768455005877,
+      "orders": 700,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": 9.375
+    },
+    "20_10000000_open_1": {
+      "finalEquityRub": 22033609.89,
+      "totalReturnPct": 120.3361,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 56.7189,
+      "cagrPct": 31.1945,
+      "annVolPct": 10.838,
+      "maxDrawdownPct": 5.9696,
+      "excessSharpe": 0.9896,
+      "meanDailyExcessBps": 4.252,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 73.0629,
+      "excessWithoutTop5PctWeeks": 9.4457,
+      "ci": {
+        "months": 35,
+        "meanBps": 4.252,
+        "ci90LowBps": 1.0226,
+        "ci90HighBps": 7.549
+      },
+      "costs": 950900.0815980858,
+      "interest": 5896167.3496154025,
+      "exitReserve": 12018.064729270804,
+      "maxLev": 1.8557718823777114,
+      "orders": 0,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": null
+    },
+    "20_10000000_1010_1": {
+      "finalEquityRub": 21719111.66,
+      "totalReturnPct": 117.1911,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 53.5739,
+      "cagrPct": 30.5478,
+      "annVolPct": 11.0142,
+      "maxDrawdownPct": 6.5515,
+      "excessSharpe": 0.9304,
+      "meanDailyExcessBps": 4.0655,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 69.0938,
+      "excessWithoutTop5PctWeeks": 5.4766,
+      "ci": {
+        "months": 35,
+        "meanBps": 4.0655,
+        "ci90LowBps": 0.753,
+        "ci90HighBps": 7.5235
+      },
+      "costs": 947662.7193820253,
+      "interest": 5865309.802053159,
+      "exitReserve": 11876.146897180908,
+      "maxLev": 1.849709086455575,
+      "orders": 1137,
+      "above10pct": 15,
+      "large": [
+        {
+          "date": "2024-02-19",
+          "contract": "SVH4",
+          "lots": 184,
+          "volume": 321,
+          "pct": 57.320872274143305
+        },
+        {
+          "date": "2024-02-26",
+          "contract": "SVH4",
+          "lots": 158,
+          "volume": 1124,
+          "pct": 14.05693950177936
+        },
+        {
+          "date": "2024-03-11",
+          "contract": "SVH4",
+          "lots": 148,
+          "volume": 1342,
+          "pct": 11.028315946348734
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVH4",
+          "lots": 61,
+          "volume": 64,
+          "pct": 95.3125
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVM4",
+          "lots": 60,
+          "volume": 75,
+          "pct": 80.0
+        },
+        {
+          "date": "2024-12-28",
+          "contract": "BRG5",
+          "lots": 24,
+          "volume": 157,
+          "pct": 15.286624203821656
+        },
+        {
+          "date": "2025-03-17",
+          "contract": "SVH5",
+          "lots": 125,
+          "volume": 600,
+          "pct": 20.833333333333332
+        },
+        {
+          "date": "2025-05-19",
+          "contract": "SVM5",
+          "lots": 134,
+          "volume": 758,
+          "pct": 17.678100263852244
+        },
+        {
+          "date": "2025-08-25",
+          "contract": "SVU5",
+          "lots": 148,
+          "volume": 1377,
+          "pct": 10.74800290486565
+        },
+        {
+          "date": "2025-11-27",
+          "contract": "BRF6",
+          "lots": 42,
+          "volume": 308,
+          "pct": 13.636363636363637
+        },
+        {
+          "date": "2025-12-08",
+          "contract": "BRF6",
+          "lots": 94,
+          "volume": 803,
+          "pct": 11.706102117061022
+        },
+        {
+          "date": "2025-12-15",
+          "contract": "BRF6",
+          "lots": 107,
+          "volume": 763,
+          "pct": 14.02359108781127
+        },
+        {
+          "date": "2025-12-29",
+          "contract": "BRG6",
+          "lots": 55,
+          "volume": 350,
+          "pct": 15.714285714285714
+        },
+        {
+          "date": "2026-02-26",
+          "contract": "BRJ6",
+          "lots": 28,
+          "volume": 155,
+          "pct": 18.06451612903226
+        },
+        {
+          "date": "2026-06-24",
+          "contract": "NGN6",
+          "lots": 55,
+          "volume": 539,
+          "pct": 10.204081632653061
+        }
+      ],
+      "maxBarPct": 95.3125
+    },
+    "20_10000000_1010_0.85": {
+      "finalEquityRub": 20435363.06,
+      "totalReturnPct": 104.3536,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": 40.7364,
+      "cagrPct": 27.8426,
+      "annVolPct": 11.0126,
+      "maxDrawdownPct": 6.8043,
+      "excessSharpe": 0.7419,
+      "meanDailyExcessBps": 3.2424,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 59.8198,
+      "excessWithoutTop5PctWeeks": -3.7974,
+      "ci": {
+        "months": 35,
+        "meanBps": 3.2424,
+        "ci90LowBps": -0.0408,
+        "ci90HighBps": 6.6624
+      },
+      "costs": 915887.5285431463,
+      "interest": 4825953.337847751,
+      "exitReserve": 11032.049928278078,
+      "maxLev": 1.854531416333829,
+      "orders": 1131,
+      "above10pct": 14,
+      "large": [
+        {
+          "date": "2024-02-19",
+          "contract": "SVH4",
+          "lots": 184,
+          "volume": 321,
+          "pct": 57.320872274143305
+        },
+        {
+          "date": "2024-02-26",
+          "contract": "SVH4",
+          "lots": 158,
+          "volume": 1124,
+          "pct": 14.05693950177936
+        },
+        {
+          "date": "2024-03-11",
+          "contract": "SVH4",
+          "lots": 148,
+          "volume": 1342,
+          "pct": 11.028315946348734
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVH4",
+          "lots": 61,
+          "volume": 64,
+          "pct": 95.3125
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVM4",
+          "lots": 60,
+          "volume": 75,
+          "pct": 80.0
+        },
+        {
+          "date": "2024-12-28",
+          "contract": "BRG5",
+          "lots": 23,
+          "volume": 157,
+          "pct": 14.64968152866242
+        },
+        {
+          "date": "2025-03-17",
+          "contract": "SVH5",
+          "lots": 122,
+          "volume": 600,
+          "pct": 20.333333333333332
+        },
+        {
+          "date": "2025-05-19",
+          "contract": "SVM5",
+          "lots": 131,
+          "volume": 758,
+          "pct": 17.282321899736147
+        },
+        {
+          "date": "2025-08-25",
+          "contract": "SVU5",
+          "lots": 143,
+          "volume": 1377,
+          "pct": 10.384894698620188
+        },
+        {
+          "date": "2025-11-27",
+          "contract": "BRF6",
+          "lots": 40,
+          "volume": 308,
+          "pct": 12.987012987012987
+        },
+        {
+          "date": "2025-12-08",
+          "contract": "BRF6",
+          "lots": 90,
+          "volume": 803,
+          "pct": 11.207970112079702
+        },
+        {
+          "date": "2025-12-15",
+          "contract": "BRF6",
+          "lots": 103,
+          "volume": 763,
+          "pct": 13.499344692005243
+        },
+        {
+          "date": "2025-12-29",
+          "contract": "BRG6",
+          "lots": 52,
+          "volume": 350,
+          "pct": 14.857142857142858
+        },
+        {
+          "date": "2026-02-26",
+          "contract": "BRJ6",
+          "lots": 27,
+          "volume": 155,
+          "pct": 17.419354838709676
+        }
+      ],
+      "maxBarPct": 95.3125
+    },
+    "20_10000000_1010_0": {
+      "finalEquityRub": 14664471.7,
+      "totalReturnPct": 46.6447,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -16.9725,
+      "cagrPct": 14.0629,
+      "annVolPct": 11.0485,
+      "maxDrawdownPct": 7.9991,
+      "excessSharpe": -0.2815,
+      "meanDailyExcessBps": -1.2375,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 16.4581,
+      "excessWithoutTop5PctWeeks": -47.1591,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.2375,
+        "ci90LowBps": -4.5626,
+        "ci90HighBps": 2.2188
+      },
+      "costs": 773129.7898134977,
+      "interest": 0.0,
+      "exitReserve": 8035.092236369763,
+      "maxLev": 1.83898869948808,
+      "orders": 1121,
+      "above10pct": 12,
+      "large": [
+        {
+          "date": "2024-02-19",
+          "contract": "SVH4",
+          "lots": 182,
+          "volume": 321,
+          "pct": 56.69781931464174
+        },
+        {
+          "date": "2024-02-26",
+          "contract": "SVH4",
+          "lots": 156,
+          "volume": 1124,
+          "pct": 13.87900355871886
+        },
+        {
+          "date": "2024-03-11",
+          "contract": "SVH4",
+          "lots": 146,
+          "volume": 1342,
+          "pct": 10.879284649776453
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVH4",
+          "lots": 60,
+          "volume": 64,
+          "pct": 93.75
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVM4",
+          "lots": 59,
+          "volume": 75,
+          "pct": 78.66666666666667
+        },
+        {
+          "date": "2024-12-28",
+          "contract": "BRG5",
+          "lots": 21,
+          "volume": 157,
+          "pct": 13.375796178343949
+        },
+        {
+          "date": "2025-03-17",
+          "contract": "SVH5",
+          "lots": 106,
+          "volume": 600,
+          "pct": 17.666666666666668
+        },
+        {
+          "date": "2025-05-19",
+          "contract": "SVM5",
+          "lots": 111,
+          "volume": 758,
+          "pct": 14.643799472295514
+        },
+        {
+          "date": "2025-11-27",
+          "contract": "BRF6",
+          "lots": 32,
+          "volume": 308,
+          "pct": 10.38961038961039
+        },
+        {
+          "date": "2025-12-15",
+          "contract": "BRF6",
+          "lots": 81,
+          "volume": 763,
+          "pct": 10.615989515072084
+        },
+        {
+          "date": "2025-12-29",
+          "contract": "BRG6",
+          "lots": 41,
+          "volume": 350,
+          "pct": 11.714285714285714
+        },
+        {
+          "date": "2026-02-26",
+          "contract": "BRJ6",
+          "lots": 21,
+          "volume": 155,
+          "pct": 13.548387096774194
+        }
+      ],
+      "maxBarPct": 93.75
+    },
+    "60_1000000_open_1": {
+      "finalEquityRub": 1445515.33,
+      "totalReturnPct": 44.5515,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -19.0657,
+      "cagrPct": 13.5007,
+      "annVolPct": 10.9572,
+      "maxDrawdownPct": 11.9084,
+      "excessSharpe": -0.3304,
+      "meanDailyExcessBps": -1.4355,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 17.8727,
+      "excessWithoutTop5PctWeeks": -45.7445,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.4355,
+        "ci90LowBps": -4.2568,
+        "ci90HighBps": 1.2778
+      },
+      "costs": 66419.48658637385,
+      "interest": 489731.8011212873,
+      "exitReserve": 743.2610134493049,
+      "maxLev": 2.0211941214412423,
+      "orders": 0,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": null
+    },
+    "60_1000000_1010_1": {
+      "finalEquityRub": 1472533.54,
+      "totalReturnPct": 47.2534,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -16.3639,
+      "cagrPct": 14.2254,
+      "annVolPct": 11.0824,
+      "maxDrawdownPct": 9.9983,
+      "excessSharpe": -0.2686,
+      "meanDailyExcessBps": -1.1801,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 19.6713,
+      "excessWithoutTop5PctWeeks": -43.9459,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.1801,
+        "ci90LowBps": -4.0265,
+        "ci90HighBps": 1.5351
+      },
+      "costs": 66236.14241137076,
+      "interest": 489269.9220801006,
+      "exitReserve": 750.7460134493049,
+      "maxLev": 2.026321055092392,
+      "orders": 679,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": 9.375
+    },
+    "60_1000000_1010_0.85": {
+      "finalEquityRub": 1400981.3,
+      "totalReturnPct": 40.0981,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -23.5191,
+      "cagrPct": 12.2865,
+      "annVolPct": 11.1929,
+      "maxDrawdownPct": 9.5499,
+      "excessSharpe": -0.4162,
+      "meanDailyExcessBps": -1.8477,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 13.5725,
+      "excessWithoutTop5PctWeeks": -50.0447,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.8477,
+        "ci90LowBps": -4.7464,
+        "ci90HighBps": 0.9479
+      },
+      "costs": 63543.604861657856,
+      "interest": 401940.5330972768,
+      "exitReserve": 735.7760134493049,
+      "maxLev": 2.0303322394552374,
+      "orders": 670,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": 9.375
+    },
+    "60_1000000_1010_0": {
+      "finalEquityRub": 1103558.61,
+      "totalReturnPct": 10.3559,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -53.2613,
+      "cagrPct": 3.4447,
+      "annVolPct": 10.9122,
+      "maxDrawdownPct": 10.3193,
+      "excessSharpe": -1.1706,
+      "meanDailyExcessBps": -5.0813,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": -8.903,
+      "excessWithoutTop5PctWeeks": -72.5202,
+      "ci": {
+        "months": 35,
+        "meanBps": -5.0813,
+        "ci90LowBps": -8.2442,
+        "ci90HighBps": -2.0497
+      },
+      "costs": 54272.22006728624,
+      "interest": 0.0,
+      "exitReserve": 641.1002134493049,
+      "maxLev": 1.8261419324353496,
+      "orders": 626,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": 9.375
+    },
+    "60_10000000_open_1": {
+      "finalEquityRub": 15647489.8,
+      "totalReturnPct": 56.4749,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -7.1423,
+      "cagrPct": 16.635,
+      "annVolPct": 10.6989,
+      "maxDrawdownPct": 9.744,
+      "excessSharpe": -0.0887,
+      "meanDailyExcessBps": -0.3763,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 28.6046,
+      "excessWithoutTop5PctWeeks": -35.0126,
+      "ci": {
+        "months": 35,
+        "meanBps": -0.3763,
+        "ci90LowBps": -3.1322,
+        "ci90HighBps": 2.3247
+      },
+      "costs": 651669.909755678,
+      "interest": 4969885.980271168,
+      "exitReserve": 8573.224159139363,
+      "maxLev": 1.8254078824666402,
+      "orders": 0,
+      "above10pct": 0,
+      "large": [],
+      "maxBarPct": null
+    },
+    "60_10000000_1010_1": {
+      "finalEquityRub": 15496911.11,
+      "totalReturnPct": 54.9691,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -8.6481,
+      "cagrPct": 16.248,
+      "annVolPct": 10.8901,
+      "maxDrawdownPct": 8.2456,
+      "excessSharpe": -0.1154,
+      "meanDailyExcessBps": -0.4987,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 28.0746,
+      "excessWithoutTop5PctWeeks": -35.5426,
+      "ci": {
+        "months": 35,
+        "meanBps": -0.4987,
+        "ci90LowBps": -3.4282,
+        "ci90HighBps": 2.2631
+      },
+      "costs": 640834.2435733125,
+      "interest": 4899656.950304597,
+      "exitReserve": 8493.518359139363,
+      "maxLev": 1.821667454058958,
+      "orders": 1102,
+      "above10pct": 10,
+      "large": [
+        {
+          "date": "2024-03-11",
+          "contract": "SVH4",
+          "lots": 150,
+          "volume": 1342,
+          "pct": 11.177347242921014
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVH4",
+          "lots": 62,
+          "volume": 64,
+          "pct": 96.875
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVM4",
+          "lots": 61,
+          "volume": 75,
+          "pct": 81.33333333333333
+        },
+        {
+          "date": "2024-03-25",
+          "contract": "SVM4",
+          "lots": 126,
+          "volume": 843,
+          "pct": 14.946619217081851
+        },
+        {
+          "date": "2024-04-01",
+          "contract": "SVM4",
+          "lots": 132,
+          "volume": 692,
+          "pct": 19.07514450867052
+        },
+        {
+          "date": "2024-12-28",
+          "contract": "BRG5",
+          "lots": 22,
+          "volume": 157,
+          "pct": 14.012738853503185
+        },
+        {
+          "date": "2025-03-17",
+          "contract": "SVH5",
+          "lots": 105,
+          "volume": 600,
+          "pct": 17.5
+        },
+        {
+          "date": "2025-11-27",
+          "contract": "BRF6",
+          "lots": 33,
+          "volume": 308,
+          "pct": 10.714285714285714
+        },
+        {
+          "date": "2025-12-29",
+          "contract": "BRG6",
+          "lots": 45,
+          "volume": 350,
+          "pct": 12.857142857142858
+        },
+        {
+          "date": "2026-02-26",
+          "contract": "BRJ6",
+          "lots": 23,
+          "volume": 155,
+          "pct": 14.838709677419354
+        }
+      ],
+      "maxBarPct": 96.875
+    },
+    "60_10000000_1010_0.85": {
+      "finalEquityRub": 14696275.79,
+      "totalReturnPct": 46.9628,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -16.6544,
+      "cagrPct": 14.1478,
+      "annVolPct": 10.9053,
+      "maxDrawdownPct": 8.4105,
+      "excessSharpe": -0.2806,
+      "meanDailyExcessBps": -1.2143,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": 21.769,
+      "excessWithoutTop5PctWeeks": -41.8482,
+      "ci": {
+        "months": 35,
+        "meanBps": -1.2143,
+        "ci90LowBps": -4.1524,
+        "ci90HighBps": 1.5405
+      },
+      "costs": 627519.8063848731,
+      "interest": 4046260.875136032,
+      "exitReserve": 8042.577236369762,
+      "maxLev": 1.8256068696421357,
+      "orders": 1105,
+      "above10pct": 10,
+      "large": [
+        {
+          "date": "2024-03-11",
+          "contract": "SVH4",
+          "lots": 150,
+          "volume": 1342,
+          "pct": 11.177347242921014
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVH4",
+          "lots": 62,
+          "volume": 64,
+          "pct": 96.875
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVM4",
+          "lots": 61,
+          "volume": 75,
+          "pct": 81.33333333333333
+        },
+        {
+          "date": "2024-03-25",
+          "contract": "SVM4",
+          "lots": 126,
+          "volume": 843,
+          "pct": 14.946619217081851
+        },
+        {
+          "date": "2024-04-01",
+          "contract": "SVM4",
+          "lots": 131,
+          "volume": 692,
+          "pct": 18.930635838150287
+        },
+        {
+          "date": "2024-12-28",
+          "contract": "BRG5",
+          "lots": 22,
+          "volume": 157,
+          "pct": 14.012738853503185
+        },
+        {
+          "date": "2025-03-17",
+          "contract": "SVH5",
+          "lots": 102,
+          "volume": 600,
+          "pct": 17.0
+        },
+        {
+          "date": "2025-11-27",
+          "contract": "BRF6",
+          "lots": 32,
+          "volume": 308,
+          "pct": 10.38961038961039
+        },
+        {
+          "date": "2025-12-29",
+          "contract": "BRG6",
+          "lots": 43,
+          "volume": 350,
+          "pct": 12.285714285714286
+        },
+        {
+          "date": "2026-02-26",
+          "contract": "BRJ6",
+          "lots": 22,
+          "volume": 155,
+          "pct": 14.193548387096774
+        }
+      ],
+      "maxBarPct": 96.875
+    },
+    "60_10000000_1010_0": {
+      "finalEquityRub": 10509271.01,
+      "totalReturnPct": 5.0927,
+      "rfTotalReturnPct": 63.6172,
+      "excessReturnPct": -58.5245,
+      "cagrPct": 1.7219,
+      "annVolPct": 10.8632,
+      "maxDrawdownPct": 12.0301,
+      "excessSharpe": -1.3288,
+      "meanDailyExcessBps": -5.7428,
+      "weeksCount": 153,
+      "top5PctWeeksCount": 8,
+      "returnWithoutTop5PctWeeks": -11.4044,
+      "excessWithoutTop5PctWeeks": -75.0216,
+      "ci": {
+        "months": 35,
+        "meanBps": -5.7428,
+        "ci90LowBps": -8.7066,
+        "ci90HighBps": -2.9325
+      },
+      "costs": 535812.674901243,
+      "interest": 0.0,
+      "exitReserve": 5818.820557910751,
+      "maxLev": 1.8308940360311523,
+      "orders": 1088,
+      "above10pct": 8,
+      "large": [
+        {
+          "date": "2024-03-11",
+          "contract": "SVH4",
+          "lots": 148,
+          "volume": 1342,
+          "pct": 11.028315946348734
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVH4",
+          "lots": 61,
+          "volume": 64,
+          "pct": 95.3125
+        },
+        {
+          "date": "2024-03-20",
+          "contract": "SVM4",
+          "lots": 60,
+          "volume": 75,
+          "pct": 80.0
+        },
+        {
+          "date": "2024-03-25",
+          "contract": "SVM4",
+          "lots": 124,
+          "volume": 843,
+          "pct": 14.709371293001187
+        },
+        {
+          "date": "2024-04-01",
+          "contract": "SVM4",
+          "lots": 129,
+          "volume": 692,
+          "pct": 18.641618497109828
+        },
+        {
+          "date": "2024-12-28",
+          "contract": "BRG5",
+          "lots": 19,
+          "volume": 157,
+          "pct": 12.101910828025478
+        },
+        {
+          "date": "2025-03-17",
+          "contract": "SVH5",
+          "lots": 90,
+          "volume": 600,
+          "pct": 15.0
+        },
+        {
+          "date": "2026-02-26",
+          "contract": "BRJ6",
+          "lots": 17,
+          "volume": 155,
+          "pct": 10.96774193548387
+        }
+      ],
+      "maxBarPct": 95.3125
+    }
+  },
+  "early": {
+    "20": {
+      "finalEquityRub": 15895942.83,
+      "totalReturnPct": 58.9594,
+      "rfTotalReturnPct": 72.5432,
+      "excessReturnPct": -13.5838,
+      "cagrPct": 8.0538,
+      "annVolPct": 12.0509,
+      "maxDrawdownPct": 24.2465,
+      "excessSharpe": -0.0535,
+      "meanDailyExcessBps": -0.2557,
+      "weeksCount": 313,
+      "top5PctWeeksCount": 16,
+      "returnWithoutTop5PctWeeks": -13.0617,
+      "excessWithoutTop5PctWeeks": -85.605,
+      "rebalanceCount": 313,
+      "directionChanges": 346,
+      "convictionChanges": 345,
+      "rolloverTrades": 165,
+      "totalTurnoverRub": 4195078276.71,
+      "totalCostsRub": 2517046.97,
+      "totalRfIncomeRub": 5721869.86,
+      "avgGrossLeverage": 1.3627,
+      "maxGrossLeverage": 2.0458,
+      "minFreeMarginPct": 59.0831,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": 3369165.35,
+        "GOLD": -534123.47,
+        "SILV": -1683482.91,
+        "Si": 3332638.86,
+        "MIX": -4310124.85
+      },
+      "assetCostsRub": {
+        "BR": 390585.84,
+        "GOLD": 577656.74,
+        "SILV": 391260.61,
+        "Si": 568634.63,
+        "MIX": 588909.14
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0,
+      "ci": {
+        "months": 72,
+        "meanBps": -0.2557,
+        "ci90LowBps": -4.1277,
+        "ci90HighBps": 3.4978
+      },
+      "from2015": {
+        "finalEquityRub": 15895942.83,
+        "totalReturnPct": 21.6051,
+        "rfTotalReturnPct": 59.4866,
+        "excessReturnPct": -37.8815,
+        "cagrPct": 4.0009,
+        "annVolPct": 11.6838,
+        "maxDrawdownPct": 24.2465,
+        "excessSharpe": -0.406,
+        "meanDailyExcessBps": -1.8829,
+        "weeksCount": 261,
+        "top5PctWeeksCount": 14,
+        "returnWithoutTop5PctWeeks": -26.3625,
+        "excessWithoutTop5PctWeeks": -85.8491,
+        "ci": {
+          "months": 60,
+          "meanBps": -1.8829,
+          "ci90LowBps": -6.0721,
+          "ci90HighBps": 2.0804
+        }
+      }
+    },
+    "60": {
+      "finalEquityRub": 18061981.03,
+      "totalReturnPct": 80.6198,
+      "rfTotalReturnPct": 72.5432,
+      "excessReturnPct": 8.0766,
+      "cagrPct": 10.3854,
+      "annVolPct": 12.0846,
+      "maxDrawdownPct": 13.2628,
+      "excessSharpe": 0.1235,
+      "meanDailyExcessBps": 0.5919,
+      "weeksCount": 313,
+      "top5PctWeeksCount": 16,
+      "returnWithoutTop5PctWeeks": -1.3863,
+      "excessWithoutTop5PctWeeks": -73.9295,
+      "rebalanceCount": 313,
+      "directionChanges": 214,
+      "convictionChanges": 213,
+      "rolloverTrades": 165,
+      "totalTurnoverRub": 3362752426.09,
+      "totalCostsRub": 2017651.46,
+      "totalRfIncomeRub": 5853034.22,
+      "avgGrossLeverage": 1.3615,
+      "maxGrossLeverage": 2.0458,
+      "minFreeMarginPct": 59.0831,
+      "marginBreaches": 0,
+      "assetNetPnlRub": {
+        "BR": 1855017.79,
+        "GOLD": 842423.64,
+        "SILV": -1669036.69,
+        "Si": 1974710.97,
+        "MIX": -794168.91
+      },
+      "assetCostsRub": {
+        "BR": 371985.29,
+        "GOLD": 422430.75,
+        "SILV": 347524.17,
+        "Si": 406989.26,
+        "MIX": 468721.99
+      },
+      "execOverrideHits": 0,
+      "execOverrideMisses": 0,
+      "ci": {
+        "months": 72,
+        "meanBps": 0.5919,
+        "ci90LowBps": -2.515,
+        "ci90HighBps": 3.8088
+      },
+      "from2015": {
+        "finalEquityRub": 18061981.03,
+        "totalReturnPct": 35.6467,
+        "rfTotalReturnPct": 59.4866,
+        "excessReturnPct": -23.84,
+        "cagrPct": 6.3052,
+        "annVolPct": 11.767,
+        "maxDrawdownPct": 13.2628,
+        "excessSharpe": -0.2168,
+        "meanDailyExcessBps": -1.0111,
+        "weeksCount": 261,
+        "top5PctWeeksCount": 14,
+        "returnWithoutTop5PctWeeks": -15.5744,
+        "excessWithoutTop5PctWeeks": -75.061,
+        "ci": {
+          "months": 60,
+          "meanBps": -1.0111,
+          "ci90LowBps": -4.096,
+          "ci90HighBps": 2.0744
+        }
+      }
+    }
+  }
+}

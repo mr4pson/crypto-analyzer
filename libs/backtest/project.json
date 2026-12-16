@@ -192,6 +192,7 @@
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h13b_verify.py" }
     },
+    "h13a-review": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h13a_review.py"}},
     "h13a-verify": {
       "executor": "nx:run-commands",
       "options": { "command": "python -B scripts/h13a_verify.py" }
