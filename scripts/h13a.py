@@ -215,6 +215,7 @@ def simulate_portfolio(
     initial_capital: float = INITIAL_CAPITAL_RUB,
     integer_contracts: bool = False,
     direction_overrides: dict[str, list[int]] | None = None,
+    monthly_pnl: dict | None = None,
 ) -> dict[str, Any]:
     """Run continuous mark-to-market simulation on `[start_idx, end_idx]` (inclusive)."""
     cost_rate = cost_bps / 10_000.0
@@ -397,6 +398,8 @@ def simulate_portfolio(
         daily_returns.append(day_ret)
         rf_returns.append(0.0 if t == start_idx else rf_daily[t])
         gross_leverages.append(lev)
+        if monthly_pnl is not None:
+            monthly_pnl[dt[:7]] = asset_pnl.copy()
 
     metrics = compute_performance_metrics(dates_out, equities, daily_returns, rf_returns, initial_capital)
     metrics.update({

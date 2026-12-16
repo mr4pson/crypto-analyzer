@@ -63,10 +63,11 @@ def prepare():
     return (days[i-1:],daily,rows,weekly,op,prices),meta
 
 
-def run_case(data,cap,mini,count):
+def run_case(data,cap,mini,count,*,fee=FEE,tax=0.,quick=False):
+    year_gain = taxes = 0.
     dates,daily,rows,weekly,op,prices = data
-    spent,units = fund(cap,.5,op,prices,0)
-    cost0,passive = fund(cap,1,op,prices,0)
+    spent,units = fund(cap,.5,op,prices,tax)
+    cost0,passive = fund(cap,1,op,prices,tax)
     control = [cap-cost0+y for y in passive]
     cash,nav = cap-spent,cap
     missing,forced,log,history,errors,fees = [],[],[],[],[],0.
@@ -114,7 +115,7 @@ def run_case(data,cap,mini,count):
                             assert a.is_valid_bar(rows[code].get(d)),(code,d)
                             filled.append((left,close))
                         for n,px in filled:
-                            charge = abs(n)*px*m*FEE
+                            charge = abs(n)*px*m*fee
                             fees += charge
                             gap += n*(close-px)*m-charge
                             qty += n
@@ -135,12 +136,21 @@ def run_case(data,cap,mini,count):
             errors.append(100*err)
             full += complete
         cash += gap
+        year_gain += gap
         if j==len(daily)-1:
-            cash -= gross*FEE
-            fees += gross*FEE
+            cash -= gross*fee
+            fees += gross*fee
+            year_gain -= gross*fee
+        if j==len(daily)-1 or dates[j+2][:4]!=d[:4]:
+            levy = tax*max(0.,year_gain)
+            taxes += levy
+            cash -= levy
+            year_gain = 0.
         nav = cash+units[j]
         assert nav>0
         history.append((d,nav,cash,gross,control[j]))
+    if quick:
+        return history,coverage,forced,missing,fees,taxes,log
     vals = [r[1] for r in history]
     ret,base = changes(vals,cap),changes(control,cap)
     m = a.compute_performance_metrics(dates[1:],vals,ret,base,cap)
