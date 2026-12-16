@@ -40,6 +40,41 @@
       "cache": false,
       "options": { "command": "python -B -m unittest discover -s scripts -p test_h19.py" }
     },
+    "h21": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h21.py" }
+    },
+    "h21-probe": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h21.py --live" }
+    },
+    "h21-data": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h21_data.py" }
+    },
+    "h20-verify": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h20_verify.py" }
+    },
+    "h20": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h20.py" }
+    },
+    "h20-test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h20.py" }
+    },
+    "h20-data": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h20_data.py" }
+    },
     "h19": {
       "executor": "nx:run-commands",
       "dependsOn": ["h16"],

@@ -1,0 +1,36 @@
+{
+  "revision": "62c3c9408a9bcac3de26227aa2d14018480ea4d8",
+  "hashes": {
+    "account_values_2026-01-01.parquet": "ed9596dbd58fc1a949ed20358b77e56fa41cd2b556392d3dd20ec871f51f7a32",
+    "account_values_2026-04-01.parquet": "b120a5459a146191ba7e96bfe14d8c62e97e40d39ec0474c0f840000c6c0c8dd",
+    "account_values_2026-07-01.parquet": "70d2f314c2ce0eb1c7bb7e00bef233845703fc0554e963900f90d505ffecdbcd",
+    "positions_2026-01-01.parquet": "aade2739ae077b1a8030c88bb47f7c16511b702a08bd705fc697cc95170327a2",
+    "positions_2026-04-01.parquet": "baf6244d47f3369154026b75e10e57ddc65f84dca07705b7828cae9c8e67dca7",
+    "positions_2026-07-01.parquet": "4e94de3911f5d78527ec7472412d0216cd096e7d78fb9c7c6a7a20ba840924d2"
+  },
+  "counts": {
+    "cohort": 68330,
+    "initial_balance": 68330,
+    "april_balance": 60242,
+    "july_balance": 59517,
+    "april_positions": 31798,
+    "july_positions": 24832,
+    "all_positions": 21181,
+    "all_balances": 57373
+  },
+  "pilotSize": 32,
+  "totals": {
+    "pointsNearAllBoundaries": 27,
+    "dailyOrBetter": 0,
+    "userNonFundingLedgerUpdatesNonempty": 22,
+    "userNonFundingLedgerUpdatesFirstPageSize": 268,
+    "userNonFundingLedgerUpdatesAtLeast500": 0,
+    "userFillsByTimeNonempty": 27,
+    "userFillsByTimeFirstPageSize": 17071,
+    "userFillsByTimeAtLeast500": 9,
+    "fillsAt2000": 7,
+    "userFundingNonempty": 32,
+    "userFundingFirstPageSize": 6840,
+    "userFundingAtLeast500": 2
+  }
+}

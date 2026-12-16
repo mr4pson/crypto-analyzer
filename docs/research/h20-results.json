@@ -1,0 +1,5215 @@
+{
+  "universe": {
+    "SOLUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SSVUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "HNTUSDT": {
+      "status": "noDecember"
+    },
+    "NTRNUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MOVRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "GALAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ETCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MAGICUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "AGIXUSDT": {
+      "status": "included",
+      "validHours": 4371,
+      "months": 8,
+      "lastValid": "2024-07-01T02:00:00+00:00"
+    },
+    "FTMUSDT": {
+      "status": "included",
+      "validHours": 9075,
+      "months": 14,
+      "lastValid": "2025-01-13T02:00:00+00:00"
+    },
+    "ALICEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SRMUSDT": {
+      "status": "noDecember"
+    },
+    "ZRXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "OXTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "KEYUSDT": {
+      "status": "included",
+      "validHours": 8259,
+      "months": 13,
+      "lastValid": "2024-12-10T02:00:00+00:00"
+    },
+    "BALUSDT": {
+      "status": "included",
+      "validHours": 11307,
+      "months": 17,
+      "lastValid": "2025-04-16T02:00:00+00:00"
+    },
+    "PEOPLEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "WAXPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DUSKUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "HOOKUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "KNCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "YFIUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "XVGUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BANDUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ASTRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "PENDLEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "HIGHUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ORBSUSDT": {
+      "status": "noDecember"
+    },
+    "BAKEUSDT": {
+      "status": "included",
+      "validHours": 15003,
+      "months": 22,
+      "lastValid": "2025-09-17T02:00:00+00:00"
+    },
+    "WLDUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SLPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "XVSUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SUSHIUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "UNIUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ICPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "APEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BCHUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "AMBUSDT": {
+      "status": "included",
+      "validHours": 10083,
+      "months": 15,
+      "lastValid": "2025-02-24T02:00:00+00:00"
+    },
+    "GMTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "EOSUSDT": {
+      "status": "included",
+      "validHours": 12267,
+      "months": 18,
+      "lastValid": "2025-05-26T02:00:00+00:00"
+    },
+    "CELRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "CRVUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SFPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "IDEXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "KASUSDT": {
+      "status": "noDecember"
+    },
+    "BLUEBIRDUSDT": {
+      "status": "noDecember"
+    },
+    "SUPERUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ONGUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "TRBUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "JTOUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "RVNUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ETHWUSDT": {
+      "status": "noDecember"
+    },
+    "TOMOUSDT": {
+      "status": "noDecember"
+    },
+    "ATOMUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "GLMRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "C98USDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "FILUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LTCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ACHUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "IOSTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "OMGUSDT": {
+      "status": "included",
+      "validHours": 4035,
+      "months": 7,
+      "lastValid": "2024-06-17T02:00:00+00:00"
+    },
+    "GASUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DGBUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ZILUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MTLUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "KAVAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "GALUSDT": {
+      "status": "included",
+      "validHours": 4707,
+      "months": 8,
+      "lastValid": "2024-07-15T02:00:00+00:00"
+    },
+    "ATAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BNXUSDT": {
+      "status": "included",
+      "validHours": 10611,
+      "months": 16,
+      "lastValid": "2025-03-18T02:00:00+00:00"
+    },
+    "LUNA2USDT": {
+      "status": "noDecember"
+    },
+    "BONDUSDT": {
+      "status": "included",
+      "validHours": 4875,
+      "months": 8,
+      "lastValid": "2024-07-22T02:00:00+00:00"
+    },
+    "ANKRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SNXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "FETUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "RNDRUSDT": {
+      "status": "included",
+      "validHours": 4875,
+      "months": 8,
+      "lastValid": "2024-07-22T02:00:00+00:00"
+    },
+    "BICOUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "USTCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DOGEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "HBARUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "APTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "EGLDUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "PERPUSDT": {
+      "status": "included",
+      "validHours": 16347,
+      "months": 24,
+      "lastValid": "2025-11-12T02:00:00+00:00"
+    },
+    "FTTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "CTKUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "RIFUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ONEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "XLMUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ILVUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "STRAXUSDT": {
+      "status": "included",
+      "validHours": 17347,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "HFTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "CVXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DEFIUSDT": {
+      "status": "noDecember"
+    },
+    "ARPAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "FOOTBALLUSDT": {
+      "status": "noDecember"
+    },
+    "BTCSTUSDT": {
+      "status": "noDecember"
+    },
+    "OCEANUSDT": {
+      "status": "included",
+      "validHours": 4371,
+      "months": 8,
+      "lastValid": "2024-07-01T02:00:00+00:00"
+    },
+    "MAVUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "NEOUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BLURUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "API3USDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "UNFIUSDT": {
+      "status": "included",
+      "validHours": 7443,
+      "months": 12,
+      "lastValid": "2024-11-06T02:00:00+00:00"
+    },
+    "CKBUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ALGOUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "THETAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DENTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LDOUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ICXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "NFPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ARBUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "PHBUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LINKUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "CELOUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "FLMUSDT": {
+      "status": "included",
+      "validHours": 16347,
+      "months": 24,
+      "lastValid": "2025-11-12T02:00:00+00:00"
+    },
+    "TRUUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SPELLUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MBLUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "POLYXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "INJUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "CHZUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ORDIUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ONTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ZECUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "IOTXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "UMAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "YGGUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "RDNTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "POWRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MINAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LEVERUSDT": {
+      "status": "included",
+      "validHours": 13203,
+      "months": 20,
+      "lastValid": "2025-07-04T02:00:00+00:00"
+    },
+    "GRTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SXPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ARKUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DARUSDT": {
+      "status": "included",
+      "validHours": 8907,
+      "months": 14,
+      "lastValid": "2025-01-06T02:00:00+00:00"
+    },
+    "QNTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "COCOSUSDT": {
+      "status": "noDecember"
+    },
+    "ROSEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ALPHAUSDT": {
+      "status": "included",
+      "validHours": 13203,
+      "months": 20,
+      "lastValid": "2025-07-04T02:00:00+00:00"
+    },
+    "BNBUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MANAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BIGTIMEUSDT": {
+      "status": "noDecember"
+    },
+    "STXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "STEEMUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BELUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "COMPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "TUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LITUSDT": {
+      "status": "included",
+      "validHours": 9747,
+      "months": 15,
+      "lastValid": "2025-02-10T02:00:00+00:00"
+    },
+    "MASKUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "RLCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "AGLDUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "FRONTUSDT": {
+      "status": "included",
+      "validHours": 5739,
+      "months": 9,
+      "lastValid": "2024-08-27T02:00:00+00:00"
+    },
+    "JOEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "VETUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "RENUSDT": {
+      "status": "included",
+      "validHours": 8259,
+      "months": 13,
+      "lastValid": "2024-12-10T02:00:00+00:00"
+    },
+    "DODOXUSDT": {
+      "status": "noDecember"
+    },
+    "RADUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SEIUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "OPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SNTUSDT": {
+      "status": "included",
+      "validHours": 11307,
+      "months": 17,
+      "lastValid": "2025-04-16T02:00:00+00:00"
+    },
+    "XEMUSDT": {
+      "status": "included",
+      "validHours": 4035,
+      "months": 7,
+      "lastValid": "2024-06-17T02:00:00+00:00"
+    },
+    "WAVESUSDT": {
+      "status": "included",
+      "validHours": 4035,
+      "months": 7,
+      "lastValid": "2024-06-17T02:00:00+00:00"
+    },
+    "AAVEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "REEFUSDT": {
+      "status": "included",
+      "validHours": 5715,
+      "months": 9,
+      "lastValid": "2024-08-26T02:00:00+00:00"
+    },
+    "MDTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LINAUSDT": {
+      "status": "included",
+      "validHours": 10851,
+      "months": 16,
+      "lastValid": "2025-03-28T02:00:00+00:00"
+    },
+    "ENSUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BATUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "HIFIUSDT": {
+      "status": "included",
+      "validHours": 15003,
+      "months": 22,
+      "lastValid": "2025-09-17T02:00:00+00:00"
+    },
+    "BEAMXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ENJUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "RUNEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "XTZUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "STPTUSDT": {
+      "status": "included",
+      "validHours": 12099,
+      "months": 18,
+      "lastValid": "2025-05-19T02:00:00+00:00"
+    },
+    "RAYUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MEMEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "PYTHUSDT": {
+      "status": "noDecember"
+    },
+    "CTSIUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "RSRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BSVUSDT": {
+      "status": "noDecember"
+    },
+    "ADAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "1INCHUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MKRUSDT": {
+      "status": "included",
+      "validHours": 14955,
+      "months": 22,
+      "lastValid": "2025-09-15T02:00:00+00:00"
+    },
+    "BTCDOMUSDT": {
+      "status": "noDecember"
+    },
+    "COTIUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "STORJUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "GTCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "CFXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "COMBOUSDT": {
+      "status": "included",
+      "validHours": 10851,
+      "months": 16,
+      "lastValid": "2025-03-28T02:00:00+00:00"
+    },
+    "ACEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SKLUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ARKMUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "AVAXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "NEARUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "CAKEUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "AUCTIONUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "STGUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "JASMYUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "HOTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "XMRUSDT": {
+      "status": "included",
+      "validHours": 1203,
+      "months": 3,
+      "lastValid": "2024-02-20T02:00:00+00:00"
+    },
+    "BTSUSDT": {
+      "status": "inactiveDecember"
+    },
+    "OGNUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "KLAYUSDT": {
+      "status": "included",
+      "validHours": 7227,
+      "months": 11,
+      "lastValid": "2024-10-28T02:00:00+00:00"
+    },
+    "CHRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "TIAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LRCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SANDUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "TOKENUSDT": {
+      "status": "noDecember"
+    },
+    "SUIUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "SCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DASHUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ARUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "XRPUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "TWTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "NMRUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "CVCUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "QTUMUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "IMXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DYDXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ANTUSDT": {
+      "status": "included",
+      "validHours": 1203,
+      "months": 3,
+      "lastValid": "2024-02-20T02:00:00+00:00"
+    },
+    "CYBERUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LPTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BADGERUSDT": {
+      "status": "included",
+      "validHours": 11307,
+      "months": 17,
+      "lastValid": "2025-04-16T02:00:00+00:00"
+    },
+    "AXSUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "ZENUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "TRXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LQTYUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "FLOWUSDT": {
+      "status": "included",
+      "validHours": 17543,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "TLMUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "AUDIOUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "BNTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "WOOUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "FXSUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "GMXUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "NKNUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "EDUUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "LOOMUSDT": {
+      "status": "included",
+      "validHours": 5715,
+      "months": 9,
+      "lastValid": "2024-08-26T02:00:00+00:00"
+    },
+    "STMXUSDT": {
+      "status": "included",
+      "validHours": 10083,
+      "months": 15,
+      "lastValid": "2025-02-24T02:00:00+00:00"
+    },
+    "BLZUSDT": {
+      "status": "included",
+      "validHours": 8619,
+      "months": 13,
+      "lastValid": "2024-12-25T02:00:00+00:00"
+    },
+    "IOTAUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "KSMUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "IDUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "DOTUSDT": {
+      "status": "included",
+      "validHours": 17544,
+      "months": 25,
+      "lastValid": "2025-12-31T23:00:00+00:00"
+    },
+    "MATICUSDT": {
+      "status": "included",
+      "validHours": 6075,
+      "months": 10,
+      "lastValid": "2024-09-10T02:00:00+00:00"
+    }
+  },
+  "hash": "8ff87dbd2aa4f3823ff7b47e6ed829c5c1984b31e2298da03372117a95a813c3",
+  "count": 223,
+  "years": {
+    "2024": {
+      "1": {
+        "eligible": 1725800,
+        "complete": 1725762,
+        "events": 15644,
+        "features": {
+          "volume": {
+            "signals": 84885,
+            "complete": 84881,
+            "matched": 84881,
+            "up": 4038,
+            "precision": 4.75724838303036,
+            "recall": 25.81181283559192,
+            "upPct": 4.75724838303036,
+            "upControlPct": 1.7209629721243378,
+            "downPct": 3.47663199066929,
+            "downControlPct": 1.8570422189691793
+          },
+          "trades": {
+            "signals": 74454,
+            "complete": 74449,
+            "matched": 74449,
+            "up": 3888,
+            "precision": 5.222366989482733,
+            "recall": 24.852978777806186,
+            "upPct": 5.222366989482733,
+            "upControlPct": 2.0826900777336936,
+            "downPct": 3.9906513183521604,
+            "downControlPct": 2.241679036994361
+          },
+          "momentum": {
+            "signals": 256189,
+            "complete": 256180,
+            "matched": 255565,
+            "up": 6321,
+            "precision": 2.4674057303458508,
+            "recall": 40.40526719509077,
+            "upPct": 2.472952086553323,
+            "upControlPct": 0.7364475284061285,
+            "downPct": 1.5702463169839376,
+            "downControlPct": 0.6971559311881453
+          },
+          "buyers": {
+            "signals": 191886,
+            "complete": 191878,
+            "matched": 191878,
+            "up": 1140,
+            "precision": 0.5941275185273976,
+            "recall": 7.2871388391715675,
+            "upPct": 0.5941275185273976,
+            "upControlPct": 0.7478551933729102,
+            "downPct": 0.4674845474728734,
+            "downControlPct": 0.5717713563701297
+          },
+          "squeeze": {
+            "signals": 410479,
+            "complete": 410472,
+            "matched": 410472,
+            "up": 2051,
+            "precision": 0.49966867411175425,
+            "recall": 13.110457683456916,
+            "upPct": 0.49966867411175425,
+            "upControlPct": 1.384358560270451,
+            "downPct": 0.39661657798826716,
+            "downControlPct": 0.7551362668565699
+          }
+        }
+      },
+      "4": {
+        "eligible": 1725205,
+        "complete": 1725110,
+        "events": 17487,
+        "features": {
+          "volume": {
+            "signals": 84880,
+            "complete": 84874,
+            "matched": 84874,
+            "up": 3582,
+            "precision": 4.220373730471051,
+            "recall": 20.483787956767884,
+            "upPct": 4.220373730471051,
+            "upControlPct": 1.6437633731334123,
+            "downPct": 3.0657209510568606,
+            "downControlPct": 2.0382638682951844
+          },
+          "trades": {
+            "signals": 74451,
+            "complete": 74446,
+            "matched": 74446,
+            "up": 3454,
+            "precision": 4.63960454557666,
+            "recall": 19.75181563447132,
+            "upPct": 4.63960454557666,
+            "upControlPct": 2.018409051762317,
+            "downPct": 3.594551755634957,
+            "downControlPct": 2.498674051785386
+          },
+          "momentum": {
+            "signals": 256165,
+            "complete": 256144,
+            "matched": 255529,
+            "up": 6775,
+            "precision": 2.644996564432507,
+            "recall": 38.74306627780637,
+            "upPct": 2.6509711226514407,
+            "upControlPct": 0.9044509448745381,
+            "downPct": 1.0613276770934024,
+            "downControlPct": 0.5500044621461793
+          },
+          "buyers": {
+            "signals": 191804,
+            "complete": 191787,
+            "matched": 191787,
+            "up": 1272,
+            "precision": 0.6632357771903206,
+            "recall": 7.273974952822097,
+            "upPct": 0.6632357771903206,
+            "upControlPct": 0.8649302973889209,
+            "downPct": 0.5380969513053544,
+            "downControlPct": 0.6406981680563424
+          },
+          "squeeze": {
+            "signals": 410424,
+            "complete": 410404,
+            "matched": 410404,
+            "up": 2663,
+            "precision": 0.6488728180037232,
+            "recall": 15.22845542402928,
+            "upPct": 0.6488728180037232,
+            "upControlPct": 1.5442274697379372,
+            "downPct": 0.33917798072143546,
+            "downControlPct": 0.58139282731679
+          }
+        }
+      },
+      "24": {
+        "eligible": 1721195,
+        "complete": 1720730,
+        "events": 33862,
+        "features": {
+          "volume": {
+            "signals": 84786,
+            "complete": 84763,
+            "matched": 84763,
+            "up": 4543,
+            "precision": 5.359649847221076,
+            "recall": 13.416218770302995,
+            "upPct": 5.359649847221076,
+            "upControlPct": 3.0653302315650017,
+            "diffCIpp": [
+              1.3768785532761274,
+              3.218202241660953
+            ],
+            "downPct": 2.880974009886389,
+            "downControlPct": 2.4539111936667424,
+            "trade": {
+              "orders": 25579,
+              "complete": 25574,
+              "unresolved": 5,
+              "basePct": -0.17851718098064231,
+              "stressPct": -0.5770093159239131,
+              "medianPct": -0.9369305246501092,
+              "profitablePct": 41.68686947681239,
+              "top5ContributionPP": 0.8612516256719925,
+              "top5SharePct": -149.26130339731998,
+              "trimmedPct": -1.5139775805875155,
+              "missingLossPct": -0.596443811151263,
+              "stressCIpct": [
+                -1.1936542335014573,
+                -0.03483608097738154
+              ]
+            }
+          },
+          "trades": {
+            "signals": 74386,
+            "complete": 74364,
+            "matched": 74364,
+            "up": 4322,
+            "precision": 5.811952019794524,
+            "recall": 12.763569783237848,
+            "upPct": 5.811952019794524,
+            "upControlPct": 3.3474376029178114,
+            "downPct": 3.3873917486956056,
+            "downControlPct": 2.9564034809633104,
+            "trade": {
+              "orders": 23033,
+              "complete": 23026,
+              "unresolved": 7,
+              "basePct": -0.15935610704494413,
+              "stressPct": -0.5579247339120453,
+              "medianPct": -0.8946477894370974,
+              "profitablePct": 42.36080951967341,
+              "top5ContributionPP": 0.8900840031925045,
+              "top5SharePct": -159.5347811435839,
+              "trimmedPct": -1.5242685005289094,
+              "missingLossPct": -0.5881463518889749
+            }
+          },
+          "momentum": {
+            "signals": 255942,
+            "complete": 255902,
+            "matched": 255287,
+            "up": 10805,
+            "precision": 4.222319481676579,
+            "recall": 31.90892445809462,
+            "upPct": 4.223873522741072,
+            "upControlPct": 1.9987925512707885,
+            "downPct": 1.0392225221025748,
+            "downControlPct": 0.7919643991882112,
+            "trade": {
+              "orders": 23707,
+              "complete": 23699,
+              "unresolved": 8,
+              "basePct": -0.04303849839205661,
+              "stressPct": -0.4420714707176162,
+              "medianPct": -0.8854133925743857,
+              "profitablePct": 42.38575467319296,
+              "top5ContributionPP": 0.8722076776975896,
+              "top5SharePct": -197.30015064797817,
+              "trimmedPct": -1.3834548075993591,
+              "missingLossPct": -0.4756675996345715
+            }
+          },
+          "buyers": {
+            "signals": 191287,
+            "complete": 191184,
+            "matched": 191184,
+            "up": 2628,
+            "precision": 1.3745920160682903,
+            "recall": 7.760911936684189,
+            "upPct": 1.3745920160682903,
+            "upControlPct": 1.672252007919164,
+            "downPct": 1.3557619884509164,
+            "downControlPct": 1.4170549314279175,
+            "trade": {
+              "orders": 49655,
+              "complete": 49642,
+              "unresolved": 13,
+              "basePct": -0.3218114711418678,
+              "stressPct": -0.7197315684235158,
+              "medianPct": -0.8840339279900078,
+              "profitablePct": 41.148624148906165,
+              "top5ContributionPP": 0.6506704070778382,
+              "top5SharePct": -90.40459466062497,
+              "trimmedPct": -1.4425559250161837,
+              "missingLossPct": -0.7457237845066996
+            }
+          },
+          "squeeze": {
+            "signals": 410245,
+            "complete": 410052,
+            "matched": 410052,
+            "up": 6398,
+            "precision": 1.5602899144498747,
+            "recall": 18.894335833677868,
+            "upPct": 1.5602899144498747,
+            "upControlPct": 2.6946519208499997,
+            "downPct": 1.2354530644893817,
+            "downControlPct": 1.32700938750889,
+            "trade": {
+              "orders": 28149,
+              "complete": 28139,
+              "unresolved": 10,
+              "basePct": -0.4479117679211303,
+              "stressPct": -0.845328466785309,
+              "medianPct": -1.108380548159127,
+              "profitablePct": 38.84644088276058,
+              "top5ContributionPP": 0.6209192264456515,
+              "top5SharePct": -73.45301274508581,
+              "trimmedPct": -1.5434215112908125,
+              "missingLossPct": -0.880553402496423
+            }
+          }
+        },
+        "bySymbol": {
+          "SOLUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -76.89014825681747,
+            "signals": 282,
+            "hits": 3
+          },
+          "SSVUSDT": {
+            "orders": 138,
+            "complete": 138,
+            "netSumPct": -166.91759297548606,
+            "signals": 413,
+            "hits": 14
+          },
+          "NTRNUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": 12.645914880401254,
+            "signals": 415,
+            "hits": 13
+          },
+          "MOVRUSDT": {
+            "orders": 105,
+            "complete": 105,
+            "netSumPct": -38.83325736907635,
+            "signals": 348,
+            "hits": 24
+          },
+          "GALAUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -5.240898020545037,
+            "signals": 370,
+            "hits": 37
+          },
+          "ETCUSDT": {
+            "orders": 142,
+            "complete": 142,
+            "netSumPct": -64.58607045152985,
+            "signals": 446,
+            "hits": 14
+          },
+          "MAGICUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -103.95608298474271,
+            "signals": 362,
+            "hits": 3
+          },
+          "AGIXUSDT": {
+            "orders": 55,
+            "complete": 55,
+            "netSumPct": -9.809917161643945,
+            "signals": 183,
+            "hits": 21
+          },
+          "FTMUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -101.76779346340936,
+            "signals": 347,
+            "hits": 12
+          },
+          "ALICEUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -66.07125632114366,
+            "signals": 405,
+            "hits": 18
+          },
+          "ZRXUSDT": {
+            "orders": 131,
+            "complete": 131,
+            "netSumPct": 10.932707137477193,
+            "signals": 467,
+            "hits": 42
+          },
+          "OXTUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -52.122813655528844,
+            "signals": 383,
+            "hits": 10
+          },
+          "KEYUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -84.3034408528694,
+            "signals": 459,
+            "hits": 36
+          },
+          "BALUSDT": {
+            "orders": 82,
+            "complete": 82,
+            "netSumPct": -24.535034899495667,
+            "signals": 272,
+            "hits": 1
+          },
+          "PEOPLEUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": -101.35743456802375,
+            "signals": 443,
+            "hits": 62
+          },
+          "WAXPUSDT": {
+            "orders": 106,
+            "complete": 106,
+            "netSumPct": -106.3404690793067,
+            "signals": 392,
+            "hits": 18
+          },
+          "DUSKUSDT": {
+            "orders": 142,
+            "complete": 142,
+            "netSumPct": 19.755076669389982,
+            "signals": 406,
+            "hits": 24
+          },
+          "HOOKUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": 14.494863722071416,
+            "signals": 357,
+            "hits": 6
+          },
+          "KNCUSDT": {
+            "orders": 103,
+            "complete": 103,
+            "netSumPct": -90.58735408593546,
+            "signals": 329,
+            "hits": 14
+          },
+          "YFIUSDT": {
+            "orders": 114,
+            "complete": 114,
+            "netSumPct": 2.4565284112251895,
+            "signals": 355,
+            "hits": 14
+          },
+          "XVGUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": 127.65480373776093,
+            "signals": 446,
+            "hits": 100
+          },
+          "BANDUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": -94.41133642239805,
+            "signals": 378,
+            "hits": 8
+          },
+          "ASTRUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -165.19621566287915,
+            "signals": 354,
+            "hits": 3
+          },
+          "PENDLEUSDT": {
+            "orders": 112,
+            "complete": 112,
+            "netSumPct": -31.197272136675892,
+            "signals": 330,
+            "hits": 17
+          },
+          "HIGHUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -27.845262603305564,
+            "signals": 427,
+            "hits": 20
+          },
+          "BAKEUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": -139.79279487035546,
+            "signals": 423,
+            "hits": 26
+          },
+          "WLDUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -9.87504662827301,
+            "signals": 357,
+            "hits": 36
+          },
+          "SLPUSDT": {
+            "orders": 96,
+            "complete": 96,
+            "netSumPct": -179.1472139502704,
+            "signals": 393,
+            "hits": 19
+          },
+          "XVSUSDT": {
+            "orders": 140,
+            "complete": 140,
+            "netSumPct": -52.906969163389995,
+            "signals": 513,
+            "hits": 7
+          },
+          "SUSHIUSDT": {
+            "orders": 135,
+            "complete": 135,
+            "netSumPct": -72.42879748257478,
+            "signals": 451,
+            "hits": 32
+          },
+          "UNIUSDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": 25.267463492526698,
+            "signals": 418,
+            "hits": 9
+          },
+          "ICPUSDT": {
+            "orders": 107,
+            "complete": 107,
+            "netSumPct": -60.22925869795923,
+            "signals": 271,
+            "hits": 5
+          },
+          "APEUSDT": {
+            "orders": 114,
+            "complete": 114,
+            "netSumPct": -54.33923939715346,
+            "signals": 344,
+            "hits": 24
+          },
+          "BCHUSDT": {
+            "orders": 143,
+            "complete": 143,
+            "netSumPct": -39.0491794924214,
+            "signals": 476,
+            "hits": 11
+          },
+          "AMBUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": -120.03857889729885,
+            "signals": 457,
+            "hits": 15
+          },
+          "GMTUSDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": -71.76401726382659,
+            "signals": 457,
+            "hits": 39
+          },
+          "EOSUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": -60.61830528840698,
+            "signals": 359,
+            "hits": 8
+          },
+          "CELRUSDT": {
+            "orders": 106,
+            "complete": 106,
+            "netSumPct": -166.4430133976617,
+            "signals": 349,
+            "hits": 4
+          },
+          "CRVUSDT": {
+            "orders": 95,
+            "complete": 95,
+            "netSumPct": -72.81601482692504,
+            "signals": 282,
+            "hits": 16
+          },
+          "SFPUSDT": {
+            "orders": 105,
+            "complete": 105,
+            "netSumPct": -9.408923611113995,
+            "signals": 317,
+            "hits": 5
+          },
+          "IDEXUSDT": {
+            "orders": 92,
+            "complete": 92,
+            "netSumPct": 19.69298035251361,
+            "signals": 384,
+            "hits": 28
+          },
+          "SUPERUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -52.14107759169651,
+            "signals": 414,
+            "hits": 20
+          },
+          "ONGUSDT": {
+            "orders": 108,
+            "complete": 108,
+            "netSumPct": -76.17605226402317,
+            "signals": 400,
+            "hits": 28
+          },
+          "TRBUSDT": {
+            "orders": 133,
+            "complete": 133,
+            "netSumPct": -205.68209791700198,
+            "signals": 460,
+            "hits": 33
+          },
+          "JTOUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -7.385723637637886,
+            "signals": 422,
+            "hits": 18
+          },
+          "RVNUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -18.66947874700603,
+            "signals": 384,
+            "hits": 24
+          },
+          "ATOMUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -142.12641023362198,
+            "signals": 341,
+            "hits": 6
+          },
+          "GLMRUSDT": {
+            "orders": 135,
+            "complete": 135,
+            "netSumPct": -34.92441039012646,
+            "signals": 347,
+            "hits": 23
+          },
+          "C98USDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -97.56648498438541,
+            "signals": 338,
+            "hits": 5
+          },
+          "FILUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -103.13265585581344,
+            "signals": 340,
+            "hits": 4
+          },
+          "LTCUSDT": {
+            "orders": 108,
+            "complete": 108,
+            "netSumPct": -89.98099137303454,
+            "signals": 352,
+            "hits": 3
+          },
+          "ACHUSDT": {
+            "orders": 131,
+            "complete": 131,
+            "netSumPct": -10.34087661439812,
+            "signals": 371,
+            "hits": 18
+          },
+          "IOSTUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -103.42757582448175,
+            "signals": 330,
+            "hits": 5
+          },
+          "OMGUSDT": {
+            "orders": 54,
+            "complete": 53,
+            "netSumPct": -36.35839215639922,
+            "signals": 170,
+            "hits": 4
+          },
+          "GASUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -108.8468028289393,
+            "signals": 487,
+            "hits": 21
+          },
+          "DGBUSDT": {
+            "orders": 80,
+            "complete": 80,
+            "netSumPct": -43.13438842605346,
+            "signals": 290,
+            "hits": 21
+          },
+          "ZILUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -60.35205511660329,
+            "signals": 356,
+            "hits": 15
+          },
+          "MTLUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -117.14551089163052,
+            "signals": 518,
+            "hits": 44
+          },
+          "KAVAUSDT": {
+            "orders": 160,
+            "complete": 160,
+            "netSumPct": -214.91824008032552,
+            "signals": 537,
+            "hits": 17
+          },
+          "GALUSDT": {
+            "orders": 72,
+            "complete": 72,
+            "netSumPct": -62.371501114642335,
+            "signals": 244,
+            "hits": 8
+          },
+          "ATAUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -35.12264332688421,
+            "signals": 443,
+            "hits": 42
+          },
+          "BNXUSDT": {
+            "orders": 134,
+            "complete": 134,
+            "netSumPct": 75.83177666627611,
+            "signals": 487,
+            "hits": 49
+          },
+          "BONDUSDT": {
+            "orders": 70,
+            "complete": 69,
+            "netSumPct": -62.87180901671011,
+            "signals": 278,
+            "hits": 20
+          },
+          "ANKRUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -81.38064430854688,
+            "signals": 381,
+            "hits": 12
+          },
+          "SNXUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -110.2445949861244,
+            "signals": 328,
+            "hits": 0
+          },
+          "FETUSDT": {
+            "orders": 105,
+            "complete": 105,
+            "netSumPct": -4.522214412470637,
+            "signals": 341,
+            "hits": 20
+          },
+          "RNDRUSDT": {
+            "orders": 63,
+            "complete": 63,
+            "netSumPct": -24.155970375632297,
+            "signals": 169,
+            "hits": 7
+          },
+          "BICOUSDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": -35.11093421664404,
+            "signals": 427,
+            "hits": 16
+          },
+          "USTCUSDT": {
+            "orders": 132,
+            "complete": 132,
+            "netSumPct": -203.84445096246,
+            "signals": 485,
+            "hits": 24
+          },
+          "DOGEUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": 38.839350968764506,
+            "signals": 442,
+            "hits": 40
+          },
+          "HBARUSDT": {
+            "orders": 112,
+            "complete": 112,
+            "netSumPct": 5.714073069393755,
+            "signals": 397,
+            "hits": 59
+          },
+          "APTUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": -83.67728523626783,
+            "signals": 371,
+            "hits": 6
+          },
+          "EGLDUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -76.48310479764093,
+            "signals": 303,
+            "hits": 9
+          },
+          "PERPUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": -98.14747305132238,
+            "signals": 344,
+            "hits": 14
+          },
+          "FTTUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -135.56123067974147,
+            "signals": 499,
+            "hits": 41
+          },
+          "CTKUSDT": {
+            "orders": 102,
+            "complete": 102,
+            "netSumPct": -126.25673587006084,
+            "signals": 375,
+            "hits": 31
+          },
+          "RIFUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -84.22951048414839,
+            "signals": 466,
+            "hits": 27
+          },
+          "ONEUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": 10.406179246825342,
+            "signals": 345,
+            "hits": 29
+          },
+          "XLMUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": 65.94632765163149,
+            "signals": 414,
+            "hits": 36
+          },
+          "ILVUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -63.65130817514382,
+            "signals": 394,
+            "hits": 11
+          },
+          "STRAXUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -65.8333338162779,
+            "signals": 380,
+            "hits": 36
+          },
+          "HFTUSDT": {
+            "orders": 111,
+            "complete": 111,
+            "netSumPct": -48.58448887525303,
+            "signals": 291,
+            "hits": 4
+          },
+          "CVXUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": 35.52714822528712,
+            "signals": 454,
+            "hits": 73
+          },
+          "ARPAUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -142.59480665108237,
+            "signals": 438,
+            "hits": 15
+          },
+          "OCEANUSDT": {
+            "orders": 61,
+            "complete": 61,
+            "netSumPct": 59.899118834891276,
+            "signals": 201,
+            "hits": 17
+          },
+          "MAVUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -110.64824062767799,
+            "signals": 386,
+            "hits": 14
+          },
+          "NEOUSDT": {
+            "orders": 133,
+            "complete": 133,
+            "netSumPct": -131.92790043178292,
+            "signals": 442,
+            "hits": 28
+          },
+          "BLURUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -52.49590778977596,
+            "signals": 417,
+            "hits": 13
+          },
+          "API3USDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": -84.3331526720671,
+            "signals": 408,
+            "hits": 19
+          },
+          "UNFIUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -90.39730252073592,
+            "signals": 434,
+            "hits": 35
+          },
+          "CKBUSDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": 22.974058915249362,
+            "signals": 460,
+            "hits": 81
+          },
+          "ALGOUSDT": {
+            "orders": 103,
+            "complete": 103,
+            "netSumPct": -25.629240112223982,
+            "signals": 307,
+            "hits": 16
+          },
+          "THETAUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -174.65904028508095,
+            "signals": 370,
+            "hits": 17
+          },
+          "DENTUSDT": {
+            "orders": 107,
+            "complete": 107,
+            "netSumPct": -89.59426392295144,
+            "signals": 340,
+            "hits": 7
+          },
+          "LDOUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -145.9362501571539,
+            "signals": 368,
+            "hits": 18
+          },
+          "ICXUSDT": {
+            "orders": 94,
+            "complete": 94,
+            "netSumPct": -94.6450122472062,
+            "signals": 294,
+            "hits": 2
+          },
+          "NFPUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -171.57055639600793,
+            "signals": 357,
+            "hits": 7
+          },
+          "ARBUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -144.31783493005085,
+            "signals": 314,
+            "hits": 8
+          },
+          "PHBUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -90.61043446594084,
+            "signals": 413,
+            "hits": 34
+          },
+          "LINKUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": -111.29413463111378,
+            "signals": 309,
+            "hits": 12
+          },
+          "CELOUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -135.3582385625256,
+            "signals": 355,
+            "hits": 3
+          },
+          "FLMUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -138.48985710867606,
+            "signals": 371,
+            "hits": 15
+          },
+          "TRUUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -15.825198973632148,
+            "signals": 410,
+            "hits": 56
+          },
+          "SPELLUSDT": {
+            "orders": 97,
+            "complete": 97,
+            "netSumPct": 12.201807134246812,
+            "signals": 408,
+            "hits": 32
+          },
+          "MBLUSDT": {
+            "orders": 102,
+            "complete": 102,
+            "netSumPct": -118.13926622865112,
+            "signals": 340,
+            "hits": 16
+          },
+          "POLYXUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -97.84286430212484,
+            "signals": 468,
+            "hits": 30
+          },
+          "INJUSDT": {
+            "orders": 108,
+            "complete": 108,
+            "netSumPct": -114.95904619458099,
+            "signals": 320,
+            "hits": 8
+          },
+          "CHZUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -80.85471612040571,
+            "signals": 344,
+            "hits": 9
+          },
+          "ORDIUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -210.3046146569374,
+            "signals": 367,
+            "hits": 9
+          },
+          "ONTUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -142.1090388249988,
+            "signals": 363,
+            "hits": 19
+          },
+          "ZECUSDT": {
+            "orders": 143,
+            "complete": 143,
+            "netSumPct": -43.91713677048584,
+            "signals": 451,
+            "hits": 17
+          },
+          "IOTXUSDT": {
+            "orders": 130,
+            "complete": 130,
+            "netSumPct": -151.10148109016617,
+            "signals": 403,
+            "hits": 17
+          },
+          "UMAUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -167.4086671620277,
+            "signals": 457,
+            "hits": 51
+          },
+          "YGGUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -105.85703110126079,
+            "signals": 396,
+            "hits": 36
+          },
+          "RDNTUSDT": {
+            "orders": 108,
+            "complete": 108,
+            "netSumPct": -170.71610606183626,
+            "signals": 324,
+            "hits": 9
+          },
+          "POWRUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -11.504449478879575,
+            "signals": 508,
+            "hits": 38
+          },
+          "MINAUSDT": {
+            "orders": 111,
+            "complete": 111,
+            "netSumPct": -84.22372946339408,
+            "signals": 309,
+            "hits": 2
+          },
+          "LEVERUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -55.29773399327503,
+            "signals": 454,
+            "hits": 18
+          },
+          "GRTUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": 1.3005271255814521,
+            "signals": 348,
+            "hits": 13
+          },
+          "SXPUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -14.541562960649756,
+            "signals": 410,
+            "hits": 34
+          },
+          "ARKUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -66.23081395814886,
+            "signals": 513,
+            "hits": 60
+          },
+          "DARUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -32.09599903907551,
+            "signals": 420,
+            "hits": 46
+          },
+          "QNTUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -69.9134964562212,
+            "signals": 357,
+            "hits": 14
+          },
+          "ROSEUSDT": {
+            "orders": 112,
+            "complete": 112,
+            "netSumPct": -76.91610449707326,
+            "signals": 322,
+            "hits": 5
+          },
+          "ALPHAUSDT": {
+            "orders": 111,
+            "complete": 111,
+            "netSumPct": -79.13678510120293,
+            "signals": 330,
+            "hits": 30
+          },
+          "BNBUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -62.94312547414413,
+            "signals": 346,
+            "hits": 2
+          },
+          "MANAUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -44.48608195403938,
+            "signals": 379,
+            "hits": 17
+          },
+          "STXUSDT": {
+            "orders": 141,
+            "complete": 141,
+            "netSumPct": -124.70389858390465,
+            "signals": 447,
+            "hits": 9
+          },
+          "STEEMUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -83.6773995164829,
+            "signals": 410,
+            "hits": 38
+          },
+          "BELUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -113.7089861220756,
+            "signals": 431,
+            "hits": 17
+          },
+          "COMPUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": -50.652614729957214,
+            "signals": 354,
+            "hits": 13
+          },
+          "TUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -8.5871198456556,
+            "signals": 489,
+            "hits": 48
+          },
+          "LITUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -87.33219170658664,
+            "signals": 385,
+            "hits": 21
+          },
+          "MASKUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -101.52103450830307,
+            "signals": 459,
+            "hits": 17
+          },
+          "RLCUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": -7.30490005786203,
+            "signals": 427,
+            "hits": 25
+          },
+          "AGLDUSDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": 52.45526709046595,
+            "signals": 494,
+            "hits": 27
+          },
+          "FRONTUSDT": {
+            "orders": 80,
+            "complete": 80,
+            "netSumPct": -11.010745085711315,
+            "signals": 389,
+            "hits": 74
+          },
+          "JOEUSDT": {
+            "orders": 134,
+            "complete": 134,
+            "netSumPct": -90.88220457324259,
+            "signals": 423,
+            "hits": 23
+          },
+          "VETUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": 38.47421750668122,
+            "signals": 398,
+            "hits": 49
+          },
+          "RENUSDT": {
+            "orders": 84,
+            "complete": 84,
+            "netSumPct": -127.03416649100335,
+            "signals": 310,
+            "hits": 9
+          },
+          "RADUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -212.3490987808072,
+            "signals": 444,
+            "hits": 19
+          },
+          "SEIUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -23.761773294427957,
+            "signals": 318,
+            "hits": 15
+          },
+          "OPUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -202.52896885962537,
+            "signals": 351,
+            "hits": 1
+          },
+          "SNTUSDT": {
+            "orders": 105,
+            "complete": 105,
+            "netSumPct": -178.87090443858713,
+            "signals": 367,
+            "hits": 34
+          },
+          "XEMUSDT": {
+            "orders": 58,
+            "complete": 57,
+            "netSumPct": -69.956493627105,
+            "signals": 186,
+            "hits": 3
+          },
+          "WAVESUSDT": {
+            "orders": 54,
+            "complete": 54,
+            "netSumPct": -101.1014267500043,
+            "signals": 195,
+            "hits": 0
+          },
+          "AAVEUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -16.515604757187475,
+            "signals": 413,
+            "hits": 14
+          },
+          "REEFUSDT": {
+            "orders": 71,
+            "complete": 70,
+            "netSumPct": -62.91312035489227,
+            "signals": 251,
+            "hits": 9
+          },
+          "MDTUSDT": {
+            "orders": 114,
+            "complete": 114,
+            "netSumPct": -98.32771250302724,
+            "signals": 482,
+            "hits": 30
+          },
+          "LINAUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -102.22859731819969,
+            "signals": 339,
+            "hits": 7
+          },
+          "ENSUSDT": {
+            "orders": 139,
+            "complete": 139,
+            "netSumPct": -24.18481810424672,
+            "signals": 466,
+            "hits": 36
+          },
+          "BATUSDT": {
+            "orders": 99,
+            "complete": 99,
+            "netSumPct": -112.66549431361206,
+            "signals": 282,
+            "hits": 4
+          },
+          "HIFIUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -117.43077980631429,
+            "signals": 475,
+            "hits": 12
+          },
+          "BEAMXUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": 53.840072219157854,
+            "signals": 356,
+            "hits": 12
+          },
+          "ENJUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": 5.506086815222333,
+            "signals": 349,
+            "hits": 4
+          },
+          "RUNEUSDT": {
+            "orders": 111,
+            "complete": 111,
+            "netSumPct": 0.8527344643328716,
+            "signals": 279,
+            "hits": 6
+          },
+          "XTZUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -60.84054804648923,
+            "signals": 337,
+            "hits": 5
+          },
+          "STPTUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -154.53196011869875,
+            "signals": 347,
+            "hits": 10
+          },
+          "RAYUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": 18.038850024795096,
+            "signals": 396,
+            "hits": 36
+          },
+          "MEMEUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -263.43466395764494,
+            "signals": 423,
+            "hits": 26
+          },
+          "CTSIUSDT": {
+            "orders": 111,
+            "complete": 111,
+            "netSumPct": -44.24472063220068,
+            "signals": 390,
+            "hits": 20
+          },
+          "RSRUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": -19.80087797128618,
+            "signals": 414,
+            "hits": 51
+          },
+          "ADAUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -83.77650372056904,
+            "signals": 342,
+            "hits": 11
+          },
+          "1INCHUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -80.45710098359322,
+            "signals": 401,
+            "hits": 12
+          },
+          "MKRUSDT": {
+            "orders": 139,
+            "complete": 139,
+            "netSumPct": -44.52480912989465,
+            "signals": 429,
+            "hits": 4
+          },
+          "COTIUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": 83.52980250542723,
+            "signals": 447,
+            "hits": 57
+          },
+          "STORJUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -9.86794863812338,
+            "signals": 488,
+            "hits": 14
+          },
+          "GTCUSDT": {
+            "orders": 134,
+            "complete": 134,
+            "netSumPct": -107.50106814747407,
+            "signals": 421,
+            "hits": 16
+          },
+          "CFXUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -107.84687512107554,
+            "signals": 415,
+            "hits": 6
+          },
+          "COMBOUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": -72.53316648942871,
+            "signals": 380,
+            "hits": 3
+          },
+          "ACEUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -139.15041864365546,
+            "signals": 399,
+            "hits": 11
+          },
+          "SKLUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": -51.136078700621276,
+            "signals": 383,
+            "hits": 11
+          },
+          "ARKMUSDT": {
+            "orders": 114,
+            "complete": 114,
+            "netSumPct": -37.30792376049816,
+            "signals": 361,
+            "hits": 31
+          },
+          "AVAXUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -102.21791387807002,
+            "signals": 331,
+            "hits": 3
+          },
+          "NEARUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -77.47810658641995,
+            "signals": 290,
+            "hits": 7
+          },
+          "CAKEUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -116.51153975604306,
+            "signals": 389,
+            "hits": 22
+          },
+          "AUCTIONUSDT": {
+            "orders": 138,
+            "complete": 138,
+            "netSumPct": -213.9828609704229,
+            "signals": 447,
+            "hits": 13
+          },
+          "STGUSDT": {
+            "orders": 135,
+            "complete": 135,
+            "netSumPct": -159.2926327524931,
+            "signals": 471,
+            "hits": 14
+          },
+          "JASMYUSDT": {
+            "orders": 106,
+            "complete": 106,
+            "netSumPct": 97.0775889158213,
+            "signals": 440,
+            "hits": 84
+          },
+          "HOTUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": 6.662023695725672,
+            "signals": 384,
+            "hits": 20
+          },
+          "XMRUSDT": {
+            "orders": 16,
+            "complete": 16,
+            "netSumPct": -42.819514767776724,
+            "signals": 45,
+            "hits": 8
+          },
+          "OGNUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -21.069036226191397,
+            "signals": 401,
+            "hits": 29
+          },
+          "KLAYUSDT": {
+            "orders": 100,
+            "complete": 100,
+            "netSumPct": -44.726173632204194,
+            "signals": 317,
+            "hits": 2
+          },
+          "CHRUSDT": {
+            "orders": 130,
+            "complete": 130,
+            "netSumPct": -40.30606035674259,
+            "signals": 418,
+            "hits": 19
+          },
+          "TIAUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": 9.91060027694921,
+            "signals": 364,
+            "hits": 30
+          },
+          "LRCUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -103.53781206515322,
+            "signals": 384,
+            "hits": 12
+          },
+          "SANDUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -33.204846929973385,
+            "signals": 373,
+            "hits": 32
+          },
+          "SUIUSDT": {
+            "orders": 102,
+            "complete": 102,
+            "netSumPct": 55.923139610287755,
+            "signals": 314,
+            "hits": 13
+          },
+          "SCUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -79.92610571415916,
+            "signals": 485,
+            "hits": 31
+          },
+          "DASHUSDT": {
+            "orders": 129,
+            "complete": 129,
+            "netSumPct": -60.32133648968529,
+            "signals": 339,
+            "hits": 5
+          },
+          "ARUSDT": {
+            "orders": 136,
+            "complete": 136,
+            "netSumPct": -104.72521294475796,
+            "signals": 421,
+            "hits": 28
+          },
+          "XRPUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": 56.00337183870142,
+            "signals": 324,
+            "hits": 15
+          },
+          "TWTUSDT": {
+            "orders": 139,
+            "complete": 139,
+            "netSumPct": -60.19736901917848,
+            "signals": 432,
+            "hits": 6
+          },
+          "NMRUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -75.27819706033807,
+            "signals": 387,
+            "hits": 16
+          },
+          "CVCUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": -105.76608108649627,
+            "signals": 495,
+            "hits": 24
+          },
+          "QTUMUSDT": {
+            "orders": 88,
+            "complete": 88,
+            "netSumPct": -51.70859650730547,
+            "signals": 360,
+            "hits": 13
+          },
+          "IMXUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -120.42216651742356,
+            "signals": 331,
+            "hits": 4
+          },
+          "DYDXUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -89.19972007632188,
+            "signals": 324,
+            "hits": 8
+          },
+          "ANTUSDT": {
+            "orders": 17,
+            "complete": 16,
+            "netSumPct": 6.256999164432441,
+            "signals": 66,
+            "hits": 0
+          },
+          "CYBERUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -162.1164503297927,
+            "signals": 397,
+            "hits": 12
+          },
+          "LPTUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": 127.42810662839146,
+            "signals": 441,
+            "hits": 49
+          },
+          "BADGERUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -44.86341051964735,
+            "signals": 415,
+            "hits": 28
+          },
+          "AXSUSDT": {
+            "orders": 131,
+            "complete": 131,
+            "netSumPct": -145.16984749992213,
+            "signals": 428,
+            "hits": 9
+          },
+          "ZENUSDT": {
+            "orders": 132,
+            "complete": 132,
+            "netSumPct": -4.596341793632764,
+            "signals": 447,
+            "hits": 54
+          },
+          "TRXUSDT": {
+            "orders": 112,
+            "complete": 112,
+            "netSumPct": -0.6016645627681227,
+            "signals": 310,
+            "hits": 18
+          },
+          "LQTYUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": 16.954738927996416,
+            "signals": 473,
+            "hits": 25
+          },
+          "FLOWUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -79.11576116842436,
+            "signals": 333,
+            "hits": 9
+          },
+          "TLMUSDT": {
+            "orders": 114,
+            "complete": 114,
+            "netSumPct": 19.104894773505844,
+            "signals": 372,
+            "hits": 19
+          },
+          "AUDIOUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -81.45772445171113,
+            "signals": 437,
+            "hits": 33
+          },
+          "BNTUSDT": {
+            "orders": 94,
+            "complete": 94,
+            "netSumPct": -44.86679853986384,
+            "signals": 291,
+            "hits": 4
+          },
+          "WOOUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -84.89085027710261,
+            "signals": 371,
+            "hits": 3
+          },
+          "FXSUSDT": {
+            "orders": 140,
+            "complete": 140,
+            "netSumPct": -130.56145093862628,
+            "signals": 461,
+            "hits": 16
+          },
+          "GMXUSDT": {
+            "orders": 134,
+            "complete": 134,
+            "netSumPct": -121.3681319742785,
+            "signals": 436,
+            "hits": 7
+          },
+          "NKNUSDT": {
+            "orders": 107,
+            "complete": 107,
+            "netSumPct": -49.53764525068929,
+            "signals": 421,
+            "hits": 12
+          },
+          "EDUUSDT": {
+            "orders": 129,
+            "complete": 129,
+            "netSumPct": -2.69020720930494,
+            "signals": 447,
+            "hits": 54
+          },
+          "LOOMUSDT": {
+            "orders": 70,
+            "complete": 70,
+            "netSumPct": -79.45545632383019,
+            "signals": 297,
+            "hits": 3
+          },
+          "STMXUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -93.24544732577532,
+            "signals": 482,
+            "hits": 20
+          },
+          "BLZUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -123.9229528187665,
+            "signals": 466,
+            "hits": 19
+          },
+          "IOTAUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": -14.761230851779484,
+            "signals": 352,
+            "hits": 32
+          },
+          "KSMUSDT": {
+            "orders": 133,
+            "complete": 133,
+            "netSumPct": -89.80181818593029,
+            "signals": 375,
+            "hits": 22
+          },
+          "IDUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -19.621149883600154,
+            "signals": 425,
+            "hits": 28
+          },
+          "DOTUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": 19.33590021206483,
+            "signals": 340,
+            "hits": 19
+          },
+          "MATICUSDT": {
+            "orders": 78,
+            "complete": 78,
+            "netSumPct": -107.77831896405388,
+            "signals": 229,
+            "hits": 0
+          }
+        }
+      },
+      "168": {
+        "eligible": 1692515,
+        "complete": 1689457,
+        "events": 52561,
+        "features": {
+          "volume": {
+            "signals": 83899,
+            "complete": 83784,
+            "matched": 83784,
+            "up": 4279,
+            "precision": 5.107180368566791,
+            "recall": 8.14101710393638,
+            "upPct": 5.107180368566791,
+            "upControlPct": 3.6748127767988237,
+            "downPct": 0.2637735128425475,
+            "downControlPct": 0.1660419316456812
+          },
+          "trades": {
+            "signals": 73733,
+            "complete": 73632,
+            "matched": 73632,
+            "up": 3918,
+            "precision": 5.321056062581486,
+            "recall": 7.4541960769391755,
+            "upPct": 5.321056062581486,
+            "upControlPct": 4.073426531960079,
+            "downPct": 0.2634724033029118,
+            "downControlPct": 0.1618529325541907
+          },
+          "momentum": {
+            "signals": 252778,
+            "complete": 252354,
+            "matched": 251740,
+            "up": 12575,
+            "precision": 4.983079325075093,
+            "recall": 23.9245828656228,
+            "upPct": 4.990069118932231,
+            "upControlPct": 3.558441395360767,
+            "downPct": 0.32454119329466913,
+            "downControlPct": 0.16344094804912312
+          },
+          "buyers": {
+            "signals": 187688,
+            "complete": 187199,
+            "matched": 187199,
+            "up": 4839,
+            "precision": 2.584949705927916,
+            "recall": 9.206445843876638,
+            "upPct": 2.584949705927916,
+            "upControlPct": 2.7296046805766228,
+            "downPct": 0.18856938338345824,
+            "downControlPct": 0.19407110822343557
+          },
+          "squeeze": {
+            "signals": 395450,
+            "complete": 394238,
+            "matched": 394238,
+            "up": 11255,
+            "precision": 2.8548744666927086,
+            "recall": 21.4132151214779,
+            "upPct": 2.8548744666927086,
+            "upControlPct": 3.5394187051182615,
+            "downPct": 0.2698877327908522,
+            "downControlPct": 0.29922925472851764
+          }
+        }
+      }
+    },
+    "2025": {
+      "1": {
+        "eligible": 1251093,
+        "complete": 1251055,
+        "events": 10747,
+        "features": {
+          "volume": {
+            "signals": 65545,
+            "complete": 65544,
+            "matched": 65544,
+            "up": 3250,
+            "precision": 4.958501159526425,
+            "recall": 30.240997487670978,
+            "upPct": 4.958501159526425,
+            "upControlPct": 1.8379126715728298,
+            "downPct": 4.165140974002197,
+            "downControlPct": 1.7798171477702385
+          },
+          "trades": {
+            "signals": 58504,
+            "complete": 58503,
+            "matched": 58503,
+            "up": 3121,
+            "precision": 5.334769157137241,
+            "recall": 29.04066251046804,
+            "upPct": 5.334769157137241,
+            "upControlPct": 2.094746932084842,
+            "downPct": 4.613438627078954,
+            "downControlPct": 1.9752903907064128
+          },
+          "momentum": {
+            "signals": 166721,
+            "complete": 166713,
+            "matched": 166512,
+            "up": 4290,
+            "precision": 2.573284626873729,
+            "recall": 39.91811668372569,
+            "upPct": 2.5757903334294223,
+            "upControlPct": 0.6127389644587367,
+            "downPct": 1.614298068607668,
+            "downControlPct": 0.3761280231858557
+          },
+          "buyers": {
+            "signals": 162420,
+            "complete": 162413,
+            "matched": 162413,
+            "up": 912,
+            "precision": 0.561531404505797,
+            "recall": 8.486089141155672,
+            "upPct": 0.561531404505797,
+            "upControlPct": 0.7911674674479868,
+            "downPct": 0.4008299828215722,
+            "downControlPct": 0.5875016699472692
+          },
+          "squeeze": {
+            "signals": 286326,
+            "complete": 286313,
+            "matched": 286313,
+            "up": 1875,
+            "precision": 0.6548777037717463,
+            "recall": 17.446729319810178,
+            "upPct": 0.6548777037717463,
+            "upControlPct": 1.5981949032848537,
+            "downPct": 0.30246618211537724,
+            "downControlPct": 0.848466787987671
+          }
+        }
+      },
+      "4": {
+        "eligible": 1250799,
+        "complete": 1250704,
+        "events": 12200,
+        "features": {
+          "volume": {
+            "signals": 65508,
+            "complete": 65505,
+            "matched": 65505,
+            "up": 3074,
+            "precision": 4.692771544156934,
+            "recall": 25.19672131147541,
+            "upPct": 4.692771544156934,
+            "upControlPct": 1.4026521385726174,
+            "downPct": 3.129532096786505,
+            "downControlPct": 1.4251314611077532
+          },
+          "trades": {
+            "signals": 58476,
+            "complete": 58474,
+            "matched": 58474,
+            "up": 2926,
+            "precision": 5.003933372097,
+            "recall": 23.983606557377048,
+            "upPct": 5.003933372097,
+            "upControlPct": 1.4803972456646644,
+            "downPct": 3.408352430139891,
+            "downControlPct": 1.6184000033067127
+          },
+          "momentum": {
+            "signals": 166699,
+            "complete": 166682,
+            "matched": 166481,
+            "up": 4764,
+            "precision": 2.858137051391272,
+            "recall": 39.049180327868854,
+            "upPct": 2.8615878088190243,
+            "upControlPct": 0.7778415178658987,
+            "downPct": 1.04276163646302,
+            "downControlPct": 0.3688416003428248
+          },
+          "buyers": {
+            "signals": 162359,
+            "complete": 162342,
+            "matched": 162342,
+            "up": 1104,
+            "precision": 0.6800458291754444,
+            "recall": 9.049180327868852,
+            "upPct": 0.6800458291754444,
+            "upControlPct": 0.9574635251757807,
+            "downPct": 0.2901282477732195,
+            "downControlPct": 0.43231254837617206
+          },
+          "squeeze": {
+            "signals": 286281,
+            "complete": 286241,
+            "matched": 286241,
+            "up": 2303,
+            "precision": 0.8045667811389703,
+            "recall": 18.87704918032787,
+            "upPct": 0.8045667811389703,
+            "upControlPct": 1.8286178099529178,
+            "downPct": 0.1750273371040487,
+            "downControlPct": 0.510733121443536
+          }
+        }
+      },
+      "24": {
+        "eligible": 1249047,
+        "complete": 1248576,
+        "events": 21654,
+        "features": {
+          "volume": {
+            "signals": 65345,
+            "complete": 65315,
+            "matched": 65315,
+            "up": 3865,
+            "precision": 5.917476842991656,
+            "recall": 17.848896277823957,
+            "upPct": 5.917476842991656,
+            "upControlPct": 3.1266297425386638,
+            "diffCIpp": [
+              1.9723542395956981,
+              3.6065864203421483
+            ],
+            "downPct": 3.4234096302533876,
+            "downControlPct": 2.4114973343510573,
+            "trade": {
+              "orders": 20576,
+              "complete": 20568,
+              "unresolved": 8,
+              "basePct": -0.7286102825642418,
+              "stressPct": -1.1249064195291512,
+              "medianPct": -1.2065960825451971,
+              "profitablePct": 39.167639050952936,
+              "top5ContributionPP": 0.789577257330604,
+              "top5SharePct": -70.19048372584585,
+              "trimmedPct": -2.015307859442727,
+              "missingLossPct": -1.1633493019476855,
+              "stressCIpct": [
+                -1.4693026976323094,
+                -0.8379063489002951
+              ]
+            }
+          },
+          "trades": {
+            "signals": 58322,
+            "complete": 58301,
+            "matched": 58301,
+            "up": 3638,
+            "precision": 6.240030188161438,
+            "recall": 16.800591114805577,
+            "upPct": 6.240030188161438,
+            "upControlPct": 3.2457406846528536,
+            "downPct": 3.7563678153033395,
+            "downControlPct": 2.6241155888300787,
+            "trade": {
+              "orders": 18579,
+              "complete": 18573,
+              "unresolved": 6,
+              "basePct": -0.6814895015960337,
+              "stressPct": -1.0779737469728594,
+              "medianPct": -1.1165417439529923,
+              "profitablePct": 40.26274699833091,
+              "top5ContributionPP": 0.8060849074359402,
+              "top5SharePct": -74.77778653696984,
+              "trimmedPct": -1.9832589768949576,
+              "missingLossPct": -1.109920146537861
+            }
+          },
+          "momentum": {
+            "signals": 166525,
+            "complete": 166429,
+            "matched": 166228,
+            "up": 6802,
+            "precision": 4.087028102073557,
+            "recall": 31.412210215202734,
+            "upPct": 4.0913684818442135,
+            "upControlPct": 1.7456520240206357,
+            "downPct": 1.3307024087398032,
+            "downControlPct": 0.7553812681365928,
+            "trade": {
+              "orders": 16578,
+              "complete": 16572,
+              "unresolved": 6,
+              "basePct": -0.834648821119343,
+              "stressPct": -1.2305216471653824,
+              "medianPct": -1.6890614926421466,
+              "profitablePct": 34.902244750181026,
+              "top5ContributionPP": 0.869228609873814,
+              "top5SharePct": -70.63903441895236,
+              "trimmedPct": -2.210319587096079,
+              "missingLossPct": -1.2662688344085364
+            }
+          },
+          "buyers": {
+            "signals": 162065,
+            "complete": 161987,
+            "matched": 161987,
+            "up": 2210,
+            "precision": 1.3643070122911098,
+            "recall": 10.20596656506881,
+            "upPct": 1.3643070122911098,
+            "upControlPct": 1.688161391804768,
+            "downPct": 0.7136375141215036,
+            "downControlPct": 0.8285542911053577,
+            "trade": {
+              "orders": 39320,
+              "complete": 39303,
+              "unresolved": 17,
+              "basePct": -0.6656605462669911,
+              "stressPct": -1.0622079815907584,
+              "medianPct": -1.0424868135185839,
+              "profitablePct": 39.62547388240083,
+              "top5ContributionPP": 0.6180938141195378,
+              "top5SharePct": -58.189528306300524,
+              "trimmedPct": -1.7687789987626694,
+              "missingLossPct": -1.1049837309374766
+            }
+          },
+          "squeeze": {
+            "signals": 285695,
+            "complete": 285496,
+            "matched": 285496,
+            "up": 4455,
+            "precision": 1.5604421778238575,
+            "recall": 20.57356608478803,
+            "upPct": 1.5604421778238575,
+            "upControlPct": 3.0606834616010117,
+            "downPct": 0.3159413792137193,
+            "downControlPct": 0.7123282429764424,
+            "trade": {
+              "orders": 20256,
+              "complete": 20245,
+              "unresolved": 11,
+              "basePct": -0.5753596608988717,
+              "stressPct": -0.9722675816770865,
+              "medianPct": -1.0544833652403551,
+              "profitablePct": 39.21462089404791,
+              "top5ContributionPP": 0.614300868689485,
+              "top5SharePct": -63.182284410826846,
+              "trimmedPct": -1.6701371816592787,
+              "missingLossPct": -1.0260444900796115
+            }
+          }
+        },
+        "bySymbol": {
+          "SOLUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -107.87154070161111,
+            "signals": 312,
+            "hits": 7
+          },
+          "SSVUSDT": {
+            "orders": 130,
+            "complete": 130,
+            "netSumPct": -241.29031527463258,
+            "signals": 400,
+            "hits": 11
+          },
+          "NTRNUSDT": {
+            "orders": 66,
+            "complete": 66,
+            "netSumPct": -93.74226984550315,
+            "signals": 250,
+            "hits": 31
+          },
+          "MOVRUSDT": {
+            "orders": 99,
+            "complete": 99,
+            "netSumPct": -114.28671599154185,
+            "signals": 340,
+            "hits": 10
+          },
+          "GALAUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -168.87018706614947,
+            "signals": 299,
+            "hits": 5
+          },
+          "ETCUSDT": {
+            "orders": 144,
+            "complete": 144,
+            "netSumPct": -113.16225662796033,
+            "signals": 433,
+            "hits": 9
+          },
+          "MAGICUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -92.13049987578663,
+            "signals": 491,
+            "hits": 91
+          },
+          "AGIXUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "FTMUSDT": {
+            "orders": 3,
+            "complete": 3,
+            "netSumPct": -1.4615463970840348,
+            "signals": 6,
+            "hits": 0
+          },
+          "ALICEUSDT": {
+            "orders": 107,
+            "complete": 107,
+            "netSumPct": -177.61935209615763,
+            "signals": 308,
+            "hits": 26
+          },
+          "ZRXUSDT": {
+            "orders": 94,
+            "complete": 94,
+            "netSumPct": -144.80210420452275,
+            "signals": 262,
+            "hits": 14
+          },
+          "OXTUSDT": {
+            "orders": 65,
+            "complete": 65,
+            "netSumPct": -114.06759903912598,
+            "signals": 188,
+            "hits": 2
+          },
+          "KEYUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "BALUSDT": {
+            "orders": 15,
+            "complete": 14,
+            "netSumPct": -21.01161400193505,
+            "signals": 65,
+            "hits": 11
+          },
+          "PEOPLEUSDT": {
+            "orders": 135,
+            "complete": 135,
+            "netSumPct": -187.59881413434042,
+            "signals": 386,
+            "hits": 30
+          },
+          "WAXPUSDT": {
+            "orders": 56,
+            "complete": 56,
+            "netSumPct": -43.43011684472678,
+            "signals": 192,
+            "hits": 8
+          },
+          "DUSKUSDT": {
+            "orders": 54,
+            "complete": 54,
+            "netSumPct": -89.33965170731035,
+            "signals": 256,
+            "hits": 35
+          },
+          "HOOKUSDT": {
+            "orders": 94,
+            "complete": 94,
+            "netSumPct": -88.58706954739745,
+            "signals": 376,
+            "hits": 36
+          },
+          "KNCUSDT": {
+            "orders": 72,
+            "complete": 72,
+            "netSumPct": -91.0249746351549,
+            "signals": 215,
+            "hits": 9
+          },
+          "YFIUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -83.69005189246701,
+            "signals": 352,
+            "hits": 3
+          },
+          "XVGUSDT": {
+            "orders": 108,
+            "complete": 108,
+            "netSumPct": -33.93597837393886,
+            "signals": 403,
+            "hits": 48
+          },
+          "BANDUSDT": {
+            "orders": 74,
+            "complete": 74,
+            "netSumPct": -116.83771987318745,
+            "signals": 262,
+            "hits": 10
+          },
+          "ASTRUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -93.6958884453466,
+            "signals": 327,
+            "hits": 5
+          },
+          "PENDLEUSDT": {
+            "orders": 131,
+            "complete": 131,
+            "netSumPct": -134.2367808035753,
+            "signals": 356,
+            "hits": 13
+          },
+          "HIGHUSDT": {
+            "orders": 92,
+            "complete": 92,
+            "netSumPct": -97.36527090103222,
+            "signals": 309,
+            "hits": 24
+          },
+          "BAKEUSDT": {
+            "orders": 84,
+            "complete": 84,
+            "netSumPct": 17.490114087162222,
+            "signals": 317,
+            "hits": 24
+          },
+          "WLDUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -105.45121990220565,
+            "signals": 374,
+            "hits": 54
+          },
+          "SLPUSDT": {
+            "orders": 66,
+            "complete": 66,
+            "netSumPct": -37.85608206028969,
+            "signals": 230,
+            "hits": 19
+          },
+          "XVSUSDT": {
+            "orders": 105,
+            "complete": 105,
+            "netSumPct": -154.61061470469696,
+            "signals": 395,
+            "hits": 7
+          },
+          "SUSHIUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -89.85260334229888,
+            "signals": 341,
+            "hits": 7
+          },
+          "UNIUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -41.983296696198934,
+            "signals": 404,
+            "hits": 16
+          },
+          "ICPUSDT": {
+            "orders": 108,
+            "complete": 108,
+            "netSumPct": -67.21147743440679,
+            "signals": 307,
+            "hits": 40
+          },
+          "APEUSDT": {
+            "orders": 160,
+            "complete": 160,
+            "netSumPct": -194.1603231899673,
+            "signals": 425,
+            "hits": 6
+          },
+          "BCHUSDT": {
+            "orders": 162,
+            "complete": 162,
+            "netSumPct": -74.99770282092064,
+            "signals": 517,
+            "hits": 4
+          },
+          "AMBUSDT": {
+            "orders": 20,
+            "complete": 20,
+            "netSumPct": -105.74392325634948,
+            "signals": 64,
+            "hits": 14
+          },
+          "GMTUSDT": {
+            "orders": 104,
+            "complete": 104,
+            "netSumPct": -137.27491559275046,
+            "signals": 276,
+            "hits": 15
+          },
+          "EOSUSDT": {
+            "orders": 44,
+            "complete": 43,
+            "netSumPct": -7.10608273900839,
+            "signals": 158,
+            "hits": 11
+          },
+          "CELRUSDT": {
+            "orders": 64,
+            "complete": 64,
+            "netSumPct": -108.39472548627293,
+            "signals": 172,
+            "hits": 3
+          },
+          "CRVUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -161.82457415935949,
+            "signals": 264,
+            "hits": 11
+          },
+          "SFPUSDT": {
+            "orders": 46,
+            "complete": 46,
+            "netSumPct": -98.51907434589933,
+            "signals": 174,
+            "hits": 2
+          },
+          "IDEXUSDT": {
+            "orders": 58,
+            "complete": 58,
+            "netSumPct": -92.69766565376645,
+            "signals": 271,
+            "hits": 57
+          },
+          "SUPERUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -178.25246774978422,
+            "signals": 366,
+            "hits": 22
+          },
+          "ONGUSDT": {
+            "orders": 66,
+            "complete": 66,
+            "netSumPct": -100.35996307537562,
+            "signals": 204,
+            "hits": 6
+          },
+          "TRBUSDT": {
+            "orders": 145,
+            "complete": 145,
+            "netSumPct": -129.58716946788834,
+            "signals": 422,
+            "hits": 22
+          },
+          "JTOUSDT": {
+            "orders": 138,
+            "complete": 138,
+            "netSumPct": -171.48899206461144,
+            "signals": 406,
+            "hits": 8
+          },
+          "RVNUSDT": {
+            "orders": 101,
+            "complete": 101,
+            "netSumPct": -56.40737927575905,
+            "signals": 296,
+            "hits": 13
+          },
+          "ATOMUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -143.5355042437061,
+            "signals": 330,
+            "hits": 4
+          },
+          "GLMRUSDT": {
+            "orders": 84,
+            "complete": 84,
+            "netSumPct": -144.57597641364123,
+            "signals": 266,
+            "hits": 20
+          },
+          "C98USDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -156.6989506463043,
+            "signals": 361,
+            "hits": 9
+          },
+          "FILUSDT": {
+            "orders": 138,
+            "complete": 138,
+            "netSumPct": -113.95323116346904,
+            "signals": 391,
+            "hits": 28
+          },
+          "LTCUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -69.68603862926764,
+            "signals": 357,
+            "hits": 3
+          },
+          "ACHUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -105.89492429319148,
+            "signals": 399,
+            "hits": 38
+          },
+          "IOSTUSDT": {
+            "orders": 72,
+            "complete": 72,
+            "netSumPct": -69.03937509729423,
+            "signals": 301,
+            "hits": 20
+          },
+          "OMGUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "GASUSDT": {
+            "orders": 81,
+            "complete": 81,
+            "netSumPct": -105.16409327269676,
+            "signals": 324,
+            "hits": 34
+          },
+          "DGBUSDT": {
+            "orders": 81,
+            "complete": 81,
+            "netSumPct": -24.77016674195953,
+            "signals": 299,
+            "hits": 31
+          },
+          "ZILUSDT": {
+            "orders": 96,
+            "complete": 96,
+            "netSumPct": -166.93298812178645,
+            "signals": 274,
+            "hits": 3
+          },
+          "MTLUSDT": {
+            "orders": 45,
+            "complete": 45,
+            "netSumPct": -50.83298923907863,
+            "signals": 185,
+            "hits": 8
+          },
+          "KAVAUSDT": {
+            "orders": 162,
+            "complete": 162,
+            "netSumPct": -192.20920535870297,
+            "signals": 545,
+            "hits": 29
+          },
+          "GALUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "ATAUSDT": {
+            "orders": 51,
+            "complete": 51,
+            "netSumPct": -101.89577597909252,
+            "signals": 167,
+            "hits": 2
+          },
+          "BNXUSDT": {
+            "orders": 28,
+            "complete": 27,
+            "netSumPct": 130.14882822712033,
+            "signals": 132,
+            "hits": 44
+          },
+          "BONDUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "ANKRUSDT": {
+            "orders": 95,
+            "complete": 95,
+            "netSumPct": -119.38436181146794,
+            "signals": 286,
+            "hits": 3
+          },
+          "SNXUSDT": {
+            "orders": 129,
+            "complete": 129,
+            "netSumPct": -24.68995282371432,
+            "signals": 409,
+            "hits": 38
+          },
+          "FETUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": -142.4681955269013,
+            "signals": 300,
+            "hits": 20
+          },
+          "RNDRUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "BICOUSDT": {
+            "orders": 84,
+            "complete": 84,
+            "netSumPct": -107.1017217632301,
+            "signals": 293,
+            "hits": 8
+          },
+          "USTCUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -213.04277432776604,
+            "signals": 427,
+            "hits": 52
+          },
+          "DOGEUSDT": {
+            "orders": 129,
+            "complete": 129,
+            "netSumPct": -163.5800039467158,
+            "signals": 404,
+            "hits": 5
+          },
+          "HBARUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -52.409259228761826,
+            "signals": 314,
+            "hits": 17
+          },
+          "APTUSDT": {
+            "orders": 132,
+            "complete": 132,
+            "netSumPct": -152.79571713543027,
+            "signals": 350,
+            "hits": 3
+          },
+          "EGLDUSDT": {
+            "orders": 129,
+            "complete": 129,
+            "netSumPct": -81.32053028182371,
+            "signals": 337,
+            "hits": 9
+          },
+          "PERPUSDT": {
+            "orders": 64,
+            "complete": 64,
+            "netSumPct": -90.5994134813721,
+            "signals": 262,
+            "hits": 33
+          },
+          "FTTUSDT": {
+            "orders": 112,
+            "complete": 112,
+            "netSumPct": -292.05450953299135,
+            "signals": 388,
+            "hits": 24
+          },
+          "CTKUSDT": {
+            "orders": 87,
+            "complete": 87,
+            "netSumPct": -97.75218607753256,
+            "signals": 316,
+            "hits": 20
+          },
+          "RIFUSDT": {
+            "orders": 53,
+            "complete": 53,
+            "netSumPct": -55.528102035267445,
+            "signals": 141,
+            "hits": 1
+          },
+          "ONEUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -162.03929144554272,
+            "signals": 305,
+            "hits": 7
+          },
+          "XLMUSDT": {
+            "orders": 130,
+            "complete": 130,
+            "netSumPct": -110.76547626547067,
+            "signals": 381,
+            "hits": 19
+          },
+          "ILVUSDT": {
+            "orders": 103,
+            "complete": 103,
+            "netSumPct": -51.360471420561424,
+            "signals": 348,
+            "hits": 32
+          },
+          "STRAXUSDT": {
+            "orders": 90,
+            "complete": 90,
+            "netSumPct": -139.31651029312476,
+            "signals": 371,
+            "hits": 39
+          },
+          "HFTUSDT": {
+            "orders": 106,
+            "complete": 106,
+            "netSumPct": 103.68347444168438,
+            "signals": 364,
+            "hits": 72
+          },
+          "CVXUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -104.50620125777736,
+            "signals": 406,
+            "hits": 13
+          },
+          "ARPAUSDT": {
+            "orders": 99,
+            "complete": 99,
+            "netSumPct": -162.7551310930678,
+            "signals": 359,
+            "hits": 20
+          },
+          "OCEANUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "MAVUSDT": {
+            "orders": 106,
+            "complete": 106,
+            "netSumPct": -261.93944624354884,
+            "signals": 364,
+            "hits": 35
+          },
+          "NEOUSDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": -122.41021135730885,
+            "signals": 367,
+            "hits": 5
+          },
+          "BLURUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -110.7837598727989,
+            "signals": 334,
+            "hits": 12
+          },
+          "API3USDT": {
+            "orders": 130,
+            "complete": 130,
+            "netSumPct": -250.17096722972357,
+            "signals": 413,
+            "hits": 48
+          },
+          "UNFIUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "CKBUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": -178.7427549748708,
+            "signals": 346,
+            "hits": 16
+          },
+          "ALGOUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -106.83633018782413,
+            "signals": 328,
+            "hits": 16
+          },
+          "THETAUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": -196.14742649237803,
+            "signals": 321,
+            "hits": 6
+          },
+          "DENTUSDT": {
+            "orders": 61,
+            "complete": 61,
+            "netSumPct": -81.87976054383532,
+            "signals": 197,
+            "hits": 5
+          },
+          "LDOUSDT": {
+            "orders": 134,
+            "complete": 134,
+            "netSumPct": -132.11070666772753,
+            "signals": 395,
+            "hits": 7
+          },
+          "ICXUSDT": {
+            "orders": 77,
+            "complete": 77,
+            "netSumPct": -14.326305379158255,
+            "signals": 240,
+            "hits": 5
+          },
+          "NFPUSDT": {
+            "orders": 95,
+            "complete": 95,
+            "netSumPct": -170.6277709629788,
+            "signals": 344,
+            "hits": 14
+          },
+          "ARBUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -107.32341964689218,
+            "signals": 344,
+            "hits": 9
+          },
+          "PHBUSDT": {
+            "orders": 96,
+            "complete": 96,
+            "netSumPct": -113.30748593757663,
+            "signals": 359,
+            "hits": 31
+          },
+          "LINKUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -63.65685092167326,
+            "signals": 348,
+            "hits": 4
+          },
+          "CELOUSDT": {
+            "orders": 107,
+            "complete": 107,
+            "netSumPct": -90.70438106826177,
+            "signals": 318,
+            "hits": 18
+          },
+          "FLMUSDT": {
+            "orders": 68,
+            "complete": 68,
+            "netSumPct": -32.89930433907096,
+            "signals": 273,
+            "hits": 58
+          },
+          "TRUUSDT": {
+            "orders": 95,
+            "complete": 95,
+            "netSumPct": -205.26959639907471,
+            "signals": 305,
+            "hits": 15
+          },
+          "SPELLUSDT": {
+            "orders": 87,
+            "complete": 87,
+            "netSumPct": -103.00370915395898,
+            "signals": 392,
+            "hits": 48
+          },
+          "MBLUSDT": {
+            "orders": 64,
+            "complete": 64,
+            "netSumPct": -86.44755438269453,
+            "signals": 161,
+            "hits": 23
+          },
+          "POLYXUSDT": {
+            "orders": 107,
+            "complete": 107,
+            "netSumPct": -33.02184321906017,
+            "signals": 337,
+            "hits": 19
+          },
+          "INJUSDT": {
+            "orders": 129,
+            "complete": 129,
+            "netSumPct": -193.04648229064892,
+            "signals": 354,
+            "hits": 9
+          },
+          "CHZUSDT": {
+            "orders": 144,
+            "complete": 144,
+            "netSumPct": -72.44981155458925,
+            "signals": 388,
+            "hits": 11
+          },
+          "ORDIUSDT": {
+            "orders": 138,
+            "complete": 138,
+            "netSumPct": -251.94483563888014,
+            "signals": 397,
+            "hits": 16
+          },
+          "ONTUSDT": {
+            "orders": 75,
+            "complete": 75,
+            "netSumPct": -79.0236112746245,
+            "signals": 287,
+            "hits": 15
+          },
+          "ZECUSDT": {
+            "orders": 140,
+            "complete": 140,
+            "netSumPct": 34.77131671743541,
+            "signals": 498,
+            "hits": 50
+          },
+          "IOTXUSDT": {
+            "orders": 134,
+            "complete": 134,
+            "netSumPct": -211.82951846254187,
+            "signals": 446,
+            "hits": 4
+          },
+          "UMAUSDT": {
+            "orders": 105,
+            "complete": 105,
+            "netSumPct": -140.134943860068,
+            "signals": 381,
+            "hits": 21
+          },
+          "YGGUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": -205.11496408534998,
+            "signals": 375,
+            "hits": 27
+          },
+          "RDNTUSDT": {
+            "orders": 78,
+            "complete": 78,
+            "netSumPct": -81.88261596726501,
+            "signals": 323,
+            "hits": 34
+          },
+          "POWRUSDT": {
+            "orders": 51,
+            "complete": 51,
+            "netSumPct": -50.66902034583436,
+            "signals": 184,
+            "hits": 3
+          },
+          "MINAUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -146.88461613801437,
+            "signals": 323,
+            "hits": 30
+          },
+          "LEVERUSDT": {
+            "orders": 56,
+            "complete": 56,
+            "netSumPct": -90.43414952330828,
+            "signals": 209,
+            "hits": 25
+          },
+          "GRTUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -117.67126931840349,
+            "signals": 327,
+            "hits": 8
+          },
+          "SXPUSDT": {
+            "orders": 86,
+            "complete": 86,
+            "netSumPct": -209.90546058100935,
+            "signals": 313,
+            "hits": 11
+          },
+          "ARKUSDT": {
+            "orders": 89,
+            "complete": 89,
+            "netSumPct": -45.3318717661477,
+            "signals": 399,
+            "hits": 35
+          },
+          "DARUSDT": {
+            "orders": 1,
+            "complete": 1,
+            "netSumPct": 1.075840009139073,
+            "signals": 5,
+            "hits": 0
+          },
+          "QNTUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -61.71517686300867,
+            "signals": 353,
+            "hits": 6
+          },
+          "ROSEUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -145.21698700422135,
+            "signals": 363,
+            "hits": 15
+          },
+          "ALPHAUSDT": {
+            "orders": 50,
+            "complete": 49,
+            "netSumPct": -87.25468119921868,
+            "signals": 159,
+            "hits": 21
+          },
+          "BNBUSDT": {
+            "orders": 114,
+            "complete": 114,
+            "netSumPct": -70.52976235908443,
+            "signals": 350,
+            "hits": 0
+          },
+          "MANAUSDT": {
+            "orders": 135,
+            "complete": 135,
+            "netSumPct": -159.0458831181576,
+            "signals": 366,
+            "hits": 4
+          },
+          "STXUSDT": {
+            "orders": 136,
+            "complete": 136,
+            "netSumPct": -174.04130449126154,
+            "signals": 361,
+            "hits": 6
+          },
+          "STEEMUSDT": {
+            "orders": 63,
+            "complete": 63,
+            "netSumPct": -122.81388035027312,
+            "signals": 257,
+            "hits": 21
+          },
+          "BELUSDT": {
+            "orders": 92,
+            "complete": 92,
+            "netSumPct": -169.8642795908507,
+            "signals": 391,
+            "hits": 35
+          },
+          "COMPUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -205.5830277867134,
+            "signals": 388,
+            "hits": 5
+          },
+          "TUSDT": {
+            "orders": 97,
+            "complete": 97,
+            "netSumPct": -116.30471291664168,
+            "signals": 344,
+            "hits": 11
+          },
+          "LITUSDT": {
+            "orders": 15,
+            "complete": 15,
+            "netSumPct": 34.485743907320035,
+            "signals": 65,
+            "hits": 19
+          },
+          "MASKUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": -180.20514235482415,
+            "signals": 399,
+            "hits": 10
+          },
+          "RLCUSDT": {
+            "orders": 97,
+            "complete": 97,
+            "netSumPct": -128.74492645706277,
+            "signals": 328,
+            "hits": 19
+          },
+          "AGLDUSDT": {
+            "orders": 88,
+            "complete": 88,
+            "netSumPct": -142.0460493171225,
+            "signals": 280,
+            "hits": 6
+          },
+          "FRONTUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "JOEUSDT": {
+            "orders": 102,
+            "complete": 102,
+            "netSumPct": -130.64055662073355,
+            "signals": 333,
+            "hits": 13
+          },
+          "VETUSDT": {
+            "orders": 109,
+            "complete": 109,
+            "netSumPct": -146.01540991844777,
+            "signals": 281,
+            "hits": 5
+          },
+          "RENUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "RADUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -221.49069291260705,
+            "signals": 377,
+            "hits": 12
+          },
+          "SEIUSDT": {
+            "orders": 129,
+            "complete": 129,
+            "netSumPct": -81.69932174953226,
+            "signals": 357,
+            "hits": 18
+          },
+          "OPUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -190.89760845303095,
+            "signals": 327,
+            "hits": 5
+          },
+          "SNTUSDT": {
+            "orders": 28,
+            "complete": 27,
+            "netSumPct": 3.2737402728114096,
+            "signals": 128,
+            "hits": 20
+          },
+          "XEMUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "WAVESUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "AAVEUSDT": {
+            "orders": 135,
+            "complete": 135,
+            "netSumPct": -99.95077588481423,
+            "signals": 371,
+            "hits": 10
+          },
+          "REEFUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "MDTUSDT": {
+            "orders": 70,
+            "complete": 70,
+            "netSumPct": -150.40356818891595,
+            "signals": 341,
+            "hits": 37
+          },
+          "LINAUSDT": {
+            "orders": 35,
+            "complete": 34,
+            "netSumPct": -136.17161122491302,
+            "signals": 106,
+            "hits": 9
+          },
+          "ENSUSDT": {
+            "orders": 138,
+            "complete": 138,
+            "netSumPct": -174.71565280297224,
+            "signals": 434,
+            "hits": 11
+          },
+          "BATUSDT": {
+            "orders": 111,
+            "complete": 111,
+            "netSumPct": -87.1801555342039,
+            "signals": 370,
+            "hits": 12
+          },
+          "HIFIUSDT": {
+            "orders": 86,
+            "complete": 86,
+            "netSumPct": 27.902994347732246,
+            "signals": 370,
+            "hits": 58
+          },
+          "BEAMXUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -177.5288705736066,
+            "signals": 368,
+            "hits": 7
+          },
+          "ENJUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -149.51744237227578,
+            "signals": 316,
+            "hits": 23
+          },
+          "RUNEUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -180.60039566423796,
+            "signals": 348,
+            "hits": 15
+          },
+          "XTZUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": -43.387372599193974,
+            "signals": 395,
+            "hits": 29
+          },
+          "STPTUSDT": {
+            "orders": 52,
+            "complete": 52,
+            "netSumPct": -100.8771529433997,
+            "signals": 222,
+            "hits": 29
+          },
+          "RAYUSDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": -145.08195365195184,
+            "signals": 397,
+            "hits": 9
+          },
+          "MEMEUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -199.61027652727947,
+            "signals": 406,
+            "hits": 49
+          },
+          "CTSIUSDT": {
+            "orders": 84,
+            "complete": 84,
+            "netSumPct": -88.10426648775017,
+            "signals": 253,
+            "hits": 17
+          },
+          "RSRUSDT": {
+            "orders": 116,
+            "complete": 116,
+            "netSumPct": -105.67917356663412,
+            "signals": 331,
+            "hits": 12
+          },
+          "ADAUSDT": {
+            "orders": 124,
+            "complete": 124,
+            "netSumPct": -153.92476980552803,
+            "signals": 376,
+            "hits": 8
+          },
+          "1INCHUSDT": {
+            "orders": 121,
+            "complete": 121,
+            "netSumPct": -81.05298073296127,
+            "signals": 404,
+            "hits": 28
+          },
+          "MKRUSDT": {
+            "orders": 93,
+            "complete": 93,
+            "netSumPct": -34.14202262790459,
+            "signals": 289,
+            "hits": 9
+          },
+          "COTIUSDT": {
+            "orders": 112,
+            "complete": 112,
+            "netSumPct": -90.1011222594715,
+            "signals": 394,
+            "hits": 19
+          },
+          "STORJUSDT": {
+            "orders": 100,
+            "complete": 100,
+            "netSumPct": -159.84322121167833,
+            "signals": 353,
+            "hits": 34
+          },
+          "GTCUSDT": {
+            "orders": 53,
+            "complete": 53,
+            "netSumPct": -103.95419408590878,
+            "signals": 157,
+            "hits": 16
+          },
+          "CFXUSDT": {
+            "orders": 130,
+            "complete": 130,
+            "netSumPct": -66.83798858238535,
+            "signals": 408,
+            "hits": 19
+          },
+          "COMBOUSDT": {
+            "orders": 27,
+            "complete": 26,
+            "netSumPct": -23.373125083637536,
+            "signals": 114,
+            "hits": 15
+          },
+          "ACEUSDT": {
+            "orders": 106,
+            "complete": 106,
+            "netSumPct": -137.01381605837736,
+            "signals": 407,
+            "hits": 66
+          },
+          "SKLUSDT": {
+            "orders": 110,
+            "complete": 110,
+            "netSumPct": -184.28299061248393,
+            "signals": 391,
+            "hits": 59
+          },
+          "ARKMUSDT": {
+            "orders": 111,
+            "complete": 111,
+            "netSumPct": -176.4824275141491,
+            "signals": 307,
+            "hits": 19
+          },
+          "AVAXUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -57.931379397955695,
+            "signals": 324,
+            "hits": 4
+          },
+          "NEARUSDT": {
+            "orders": 128,
+            "complete": 128,
+            "netSumPct": -55.57060311916337,
+            "signals": 322,
+            "hits": 20
+          },
+          "CAKEUSDT": {
+            "orders": 129,
+            "complete": 129,
+            "netSumPct": -82.07527288821944,
+            "signals": 464,
+            "hits": 35
+          },
+          "AUCTIONUSDT": {
+            "orders": 119,
+            "complete": 119,
+            "netSumPct": -94.16335061269403,
+            "signals": 438,
+            "hits": 47
+          },
+          "STGUSDT": {
+            "orders": 108,
+            "complete": 108,
+            "netSumPct": -124.72359498102948,
+            "signals": 329,
+            "hits": 6
+          },
+          "JASMYUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": -28.256723159411436,
+            "signals": 393,
+            "hits": 17
+          },
+          "HOTUSDT": {
+            "orders": 89,
+            "complete": 89,
+            "netSumPct": -46.05912086944206,
+            "signals": 285,
+            "hits": 11
+          },
+          "XMRUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "OGNUSDT": {
+            "orders": 79,
+            "complete": 79,
+            "netSumPct": -35.97141802856194,
+            "signals": 278,
+            "hits": 23
+          },
+          "KLAYUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "CHRUSDT": {
+            "orders": 112,
+            "complete": 112,
+            "netSumPct": -167.39093064446013,
+            "signals": 298,
+            "hits": 6
+          },
+          "TIAUSDT": {
+            "orders": 136,
+            "complete": 136,
+            "netSumPct": -197.49125178030528,
+            "signals": 336,
+            "hits": 7
+          },
+          "LRCUSDT": {
+            "orders": 112,
+            "complete": 112,
+            "netSumPct": -187.03768922488084,
+            "signals": 360,
+            "hits": 16
+          },
+          "SANDUSDT": {
+            "orders": 131,
+            "complete": 131,
+            "netSumPct": -157.4135931369583,
+            "signals": 356,
+            "hits": 4
+          },
+          "SUIUSDT": {
+            "orders": 118,
+            "complete": 118,
+            "netSumPct": -61.19353704673589,
+            "signals": 324,
+            "hits": 12
+          },
+          "SCUSDT": {
+            "orders": 46,
+            "complete": 46,
+            "netSumPct": -13.35892949657519,
+            "signals": 171,
+            "hits": 5
+          },
+          "DASHUSDT": {
+            "orders": 125,
+            "complete": 125,
+            "netSumPct": 65.18910031658295,
+            "signals": 439,
+            "hits": 68
+          },
+          "ARUSDT": {
+            "orders": 122,
+            "complete": 122,
+            "netSumPct": -81.09740601469908,
+            "signals": 345,
+            "hits": 26
+          },
+          "XRPUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -87.37409767978771,
+            "signals": 305,
+            "hits": 6
+          },
+          "TWTUSDT": {
+            "orders": 115,
+            "complete": 115,
+            "netSumPct": -82.22789516294405,
+            "signals": 347,
+            "hits": 26
+          },
+          "NMRUSDT": {
+            "orders": 98,
+            "complete": 98,
+            "netSumPct": -108.24902090032688,
+            "signals": 415,
+            "hits": 45
+          },
+          "CVCUSDT": {
+            "orders": 69,
+            "complete": 69,
+            "netSumPct": -159.47676599373614,
+            "signals": 340,
+            "hits": 18
+          },
+          "QTUMUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -66.78801842063096,
+            "signals": 344,
+            "hits": 25
+          },
+          "IMXUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -204.4667595257709,
+            "signals": 305,
+            "hits": 13
+          },
+          "DYDXUSDT": {
+            "orders": 126,
+            "complete": 126,
+            "netSumPct": -170.0870536523526,
+            "signals": 322,
+            "hits": 3
+          },
+          "ANTUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "CYBERUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -226.64168359761422,
+            "signals": 415,
+            "hits": 21
+          },
+          "LPTUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -96.68013861019945,
+            "signals": 389,
+            "hits": 54
+          },
+          "BADGERUSDT": {
+            "orders": 34,
+            "complete": 34,
+            "netSumPct": -77.98337739543588,
+            "signals": 118,
+            "hits": 3
+          },
+          "AXSUSDT": {
+            "orders": 146,
+            "complete": 146,
+            "netSumPct": -273.3496980487222,
+            "signals": 426,
+            "hits": 5
+          },
+          "ZENUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -116.14739698246579,
+            "signals": 420,
+            "hits": 57
+          },
+          "TRXUSDT": {
+            "orders": 111,
+            "complete": 111,
+            "netSumPct": -82.08753142244709,
+            "signals": 313,
+            "hits": 0
+          },
+          "LQTYUSDT": {
+            "orders": 105,
+            "complete": 105,
+            "netSumPct": -144.5383054974308,
+            "signals": 361,
+            "hits": 12
+          },
+          "FLOWUSDT": {
+            "orders": 113,
+            "complete": 113,
+            "netSumPct": -120.2366237907877,
+            "signals": 344,
+            "hits": 6
+          },
+          "TLMUSDT": {
+            "orders": 96,
+            "complete": 96,
+            "netSumPct": -136.92198310184182,
+            "signals": 264,
+            "hits": 10
+          },
+          "AUDIOUSDT": {
+            "orders": 95,
+            "complete": 95,
+            "netSumPct": -235.39431273139226,
+            "signals": 331,
+            "hits": 18
+          },
+          "BNTUSDT": {
+            "orders": 22,
+            "complete": 22,
+            "netSumPct": -40.0036264694217,
+            "signals": 96,
+            "hits": 1
+          },
+          "WOOUSDT": {
+            "orders": 106,
+            "complete": 106,
+            "netSumPct": -198.63446077247576,
+            "signals": 305,
+            "hits": 5
+          },
+          "FXSUSDT": {
+            "orders": 127,
+            "complete": 127,
+            "netSumPct": -190.88067422065316,
+            "signals": 437,
+            "hits": 11
+          },
+          "GMXUSDT": {
+            "orders": 105,
+            "complete": 105,
+            "netSumPct": -140.76039310535168,
+            "signals": 373,
+            "hits": 20
+          },
+          "NKNUSDT": {
+            "orders": 56,
+            "complete": 56,
+            "netSumPct": -106.65169275568726,
+            "signals": 206,
+            "hits": 38
+          },
+          "EDUUSDT": {
+            "orders": 108,
+            "complete": 108,
+            "netSumPct": -161.58816112160918,
+            "signals": 420,
+            "hits": 33
+          },
+          "LOOMUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "STMXUSDT": {
+            "orders": 16,
+            "complete": 15,
+            "netSumPct": 10.301901988537043,
+            "signals": 77,
+            "hits": 16
+          },
+          "BLZUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          },
+          "IOTAUSDT": {
+            "orders": 120,
+            "complete": 120,
+            "netSumPct": -132.13849651171162,
+            "signals": 335,
+            "hits": 7
+          },
+          "KSMUSDT": {
+            "orders": 123,
+            "complete": 123,
+            "netSumPct": -188.41162620871464,
+            "signals": 371,
+            "hits": 19
+          },
+          "IDUSDT": {
+            "orders": 117,
+            "complete": 117,
+            "netSumPct": -204.13140666375477,
+            "signals": 369,
+            "hits": 9
+          },
+          "DOTUSDT": {
+            "orders": 132,
+            "complete": 132,
+            "netSumPct": -149.45520435317906,
+            "signals": 342,
+            "hits": 7
+          },
+          "MATICUSDT": {
+            "orders": 0,
+            "complete": 0,
+            "netSumPct": 0.0,
+            "signals": 0,
+            "hits": 0
+          }
+        }
+      },
+      "168": {
+        "eligible": 1237351,
+        "complete": 1234197,
+        "events": 28614,
+        "features": {
+          "volume": {
+            "signals": 64506,
+            "complete": 64260,
+            "matched": 64260,
+            "up": 2761,
+            "precision": 4.29660753190165,
+            "recall": 9.649122807017545,
+            "upPct": 4.29660753190165,
+            "upControlPct": 3.2501914503611173,
+            "downPct": 2.0759414877061935,
+            "downControlPct": 2.007168116887808
+          },
+          "trades": {
+            "signals": 57573,
+            "complete": 57329,
+            "matched": 57329,
+            "up": 2561,
+            "precision": 4.467198102182142,
+            "recall": 8.950164255259663,
+            "upPct": 4.467198102182142,
+            "upControlPct": 3.433668577420839,
+            "downPct": 2.108880322349945,
+            "downControlPct": 2.0081551882218354
+          },
+          "momentum": {
+            "signals": 165246,
+            "complete": 164589,
+            "matched": 164389,
+            "up": 6266,
+            "precision": 3.8070587949376935,
+            "recall": 21.898371426574403,
+            "upPct": 3.81047393682059,
+            "upControlPct": 1.9466999739042508,
+            "downPct": 1.0827975107823515,
+            "downControlPct": 1.1729751013428966
+          },
+          "buyers": {
+            "signals": 160224,
+            "complete": 159820,
+            "matched": 159820,
+            "up": 3449,
+            "precision": 2.158052809410587,
+            "recall": 12.053540225064653,
+            "upPct": 2.158052809410587,
+            "upControlPct": 2.3188111696280456,
+            "downPct": 1.5711425353522712,
+            "downControlPct": 1.6166982232467373
+          },
+          "squeeze": {
+            "signals": 282695,
+            "complete": 281625,
+            "matched": 281625,
+            "up": 6122,
+            "precision": 2.1738126941855302,
+            "recall": 21.39512126930873,
+            "upPct": 2.1738126941855302,
+            "upControlPct": 3.615788116978019,
+            "downPct": 0.9278295605858855,
+            "downControlPct": 1.1001385436882332
+          }
+        }
+      }
+    }
+  }
+}
