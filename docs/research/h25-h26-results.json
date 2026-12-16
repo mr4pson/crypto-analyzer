@@ -1,0 +1,163 @@
+{
+  "H25x1": {
+    "meanNet": 0.5416063227161455,
+    "vs3": [
+      -0.10836101530519446,
+      -0.3437242644292032,
+      0.14889450262654472
+    ],
+    "vs5": -0.5335053726733513,
+    "btc": -0.13364272804517052,
+    "eth": -0.0830793025652185,
+    "recent": -0.20326204284449903,
+    "recentNet": 0.4467052951768411,
+    "recentWins": 2,
+    "wins": 6,
+    "worst": -0.9328508935352873,
+    "worstDate": "220930",
+    "bestDate": "210625",
+    "withoutBest": -0.19971613221285645,
+    "margin": 42.780298431529005,
+    "funding": 0.7110369727840807,
+    "basis": 0.0020212036907679217,
+    "costs": 0.1714518537587033
+  },
+  "H26x1": {
+    "meanNet": 0.414610326191216,
+    "vs3": [
+      -0.23535701183012395,
+      -0.4121602238970115,
+      -0.02659818249943794
+    ],
+    "vs5": -0.6605013691982807,
+    "btc": -0.2218342808569182,
+    "eth": -0.24887974280332967,
+    "recent": -0.25929427287835627,
+    "recentNet": 0.3906730651429838,
+    "recentWins": 3,
+    "wins": 5,
+    "worst": -0.8334416824981098,
+    "worstDate": "221230",
+    "bestDate": "210625",
+    "withoutBest": -0.3334613195418567,
+    "margin": 46.831647748830314,
+    "funding": 0.0,
+    "basis": 0.5846842343391786,
+    "costs": 0.17007390814796258
+  },
+  "difference1": [
+    -0.12699599652492946,
+    -0.3237947162967825,
+    0.06199697079567902
+  ],
+  "H25x2": {
+    "meanNet": 0.3699696230330627,
+    "vs3": [
+      -0.2799977149882774,
+      -0.5110670490767456,
+      -0.026304978663941478
+    ],
+    "vs5": -0.7051420723564342,
+    "btc": -0.3047320228903345,
+    "eth": -0.2552634070862203,
+    "recent": -0.37896781029757703,
+    "recentNet": 0.2709995277237629,
+    "recentWins": 2,
+    "wins": 6,
+    "worst": -1.1038847896215283,
+    "worstDate": "220930",
+    "bestDate": "210625",
+    "withoutBest": -0.37252302250096136,
+    "margin": 42.733863363085305,
+    "funding": 0.7106818253352652,
+    "basis": 0.0020201963841754707,
+    "costs": 0.342732398686378
+  },
+  "H26x2": {
+    "meanNet": 0.24441892834822543,
+    "vs3": [
+      -0.4055484096731145,
+      -0.5862486679213665,
+      -0.19299958527702363
+    ],
+    "vs5": -0.8306927670412713,
+    "btc": -0.391495189301553,
+    "eth": -0.41960163004467604,
+    "recent": -0.4335226150121953,
+    "recentNet": 0.21644472300914466,
+    "recentWins": 1,
+    "wins": 3,
+    "worst": -0.9896333094995342,
+    "worstDate": "221230",
+    "bestDate": "210625",
+    "withoutBest": -0.5049941853003098,
+    "margin": 46.78268754617981,
+    "funding": 0.0,
+    "basis": 0.5843987881474213,
+    "costs": 0.33997985979919587
+  },
+  "difference2": [
+    -0.12555069468483715,
+    -0.3222268980371778,
+    0.06314845760404979
+  ],
+  "repairs": [
+    {
+      "key": "data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-07-24.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-07-25.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-07-26.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-07-27.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-24.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-25.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-26.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-27.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-07-31.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/BTCUSDT_220930/1h/BTCUSDT_220930-1h-2022-07-31.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-02-24.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/BTCUSDT_230331/1h/BTCUSDT_230331-1h-2023-02-24.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-02-24.zip",
+      "hours": 24
+    },
+    {
+      "key": "data/futures/um/daily/markPriceKlines/ETHUSDT_230331/1h/ETHUSDT_230331-1h-2023-02-24.zip",
+      "hours": 24
+    }
+  ],
+  "archives": 792
+}
