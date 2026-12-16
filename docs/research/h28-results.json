@@ -1,0 +1,778 @@
+{
+  "n": 1082,
+  "days": 22,
+  "pairs": 820,
+  "ci": {
+    "gross": [
+      0.004374391062333319,
+      -0.06795966722534842,
+      0.08263804883943061
+    ],
+    "net": [
+      -0.29518938644459364,
+      -0.36730676757315117,
+      -0.21716016798185603
+    ],
+    "stress": [
+      -0.5938571606289563,
+      -0.6657585126856053,
+      -0.5160616802662785
+    ]
+  },
+  "positivePct": {
+    "gross": 51.29390018484288,
+    "net": 27.171903881700555,
+    "stress": 12.754158964879853
+  },
+  "matched": {
+    "move": [
+      -0.2343715356979078,
+      -0.24933107225794612,
+      -0.2190557009009553
+    ],
+    "controlMove": [
+      -0.21333144912322827,
+      -0.22819846991533838,
+      -0.1983032305550329
+    ],
+    "stress": [
+      -0.6158533346207117,
+      -0.693118262111862,
+      -0.5445318176084358
+    ],
+    "controlStress": [
+      -0.4966566975696712,
+      -0.5276437477231783,
+      -0.47019546878381585
+    ],
+    "delta": [
+      -0.11919663705104061,
+      -0.20675802669528356,
+      -0.030724012209123252
+    ]
+  },
+  "bestDay": "2026-01-01",
+  "withoutBest": {
+    "n": 1077,
+    "gross": 0.004308882288400946,
+    "net": -0.2952546989865522,
+    "stress": -0.5939222775258761
+  },
+  "topCount": 55,
+  "topContributionPP": 0.046464468467937316,
+  "withoutTop": -0.6746134398080224,
+  "assets": {
+    "BTCUSDT": {
+      "n": 216,
+      "gross": 0.0010509612073159756,
+      "net": -0.2985028609430809,
+      "stress": -0.5971607095476522
+    },
+    "ETHUSDT": {
+      "n": 227,
+      "gross": -0.011494783744454215,
+      "net": -0.3110110250312905,
+      "stress": -0.6096314051776772
+    },
+    "SOLUSDT": {
+      "n": 214,
+      "gross": -0.04491760065360638,
+      "net": -0.344333723667126,
+      "stress": -0.6428542849966453
+    },
+    "XRPUSDT": {
+      "n": 169,
+      "gross": -0.003903012558011211,
+      "net": -0.30344199504660474,
+      "stress": -0.6020850483752012
+    },
+    "DOGEUSDT": {
+      "n": 84,
+      "gross": -0.04342432331014741,
+      "net": -0.34284491944601364,
+      "stress": -0.6413699405186511
+    },
+    "BNBUSDT": {
+      "n": 27,
+      "gross": 0.3843853003868259,
+      "net": 0.0836831976397838,
+      "stress": -0.2161194970232565
+    },
+    "LINKUSDT": {
+      "n": 36,
+      "gross": 0.056796390751402845,
+      "net": -0.24292441720890995,
+      "stress": -0.5417487521643484
+    },
+    "ADAUSDT": {
+      "n": 58,
+      "gross": 0.08781748482623011,
+      "net": -0.2119962470304633,
+      "stress": -0.5109132279444047
+    },
+    "AVAXUSDT": {
+      "n": 27,
+      "gross": 0.1104712485184532,
+      "net": -0.18941034284006472,
+      "stress": -0.48839498028623146
+    },
+    "DOTUSDT": {
+      "n": 24,
+      "gross": 0.022325301311214758,
+      "net": -0.2772922482683497,
+      "stress": -0.5760136336916345
+    }
+  },
+  "daily": {
+    "2025-03-01": {
+      "n": 55,
+      "gross": -0.04844579425715882,
+      "net": -0.3478513485429601,
+      "stress": -0.6463613727561076
+    },
+    "2025-04-01": {
+      "n": 50,
+      "gross": 0.024501869552396638,
+      "net": -0.27512219995200526,
+      "stress": -0.5738500857988535
+    },
+    "2025-05-01": {
+      "n": 25,
+      "gross": 0.061777792914234464,
+      "net": -0.23795793686982988,
+      "stress": -0.5367971490174464
+    },
+    "2025-06-01": {
+      "n": 42,
+      "gross": -0.07002333116768059,
+      "net": -0.3693642497962354,
+      "stress": -0.6678098316791304
+    },
+    "2025-07-01": {
+      "n": 87,
+      "gross": 0.09252722865835915,
+      "net": -0.2073006112677256,
+      "stress": -0.5062316580534454
+    },
+    "2025-08-01": {
+      "n": 130,
+      "gross": -0.07319519405718442,
+      "net": -0.3725266113490758,
+      "stress": -0.6709627203140608
+    },
+    "2025-09-01": {
+      "n": 106,
+      "gross": -0.048375932364599236,
+      "net": -0.3477816959221702,
+      "stress": -0.6462919287811516
+    },
+    "2025-10-01": {
+      "n": 23,
+      "gross": 0.10044340462867965,
+      "net": -0.1994081482558795,
+      "stress": -0.498362837073971
+    },
+    "2025-11-01": {
+      "n": 23,
+      "gross": 0.06956026171780193,
+      "net": -0.23019878050401724,
+      "stress": -0.5290612353612549
+    },
+    "2025-12-01": {
+      "n": 114,
+      "gross": -0.31535750186000616,
+      "net": -0.6139635203267263,
+      "stress": -0.9116764001539539
+    },
+    "2026-01-01": {
+      "n": 5,
+      "gross": 0.01848498096736595,
+      "net": -0.28112106490672417,
+      "stress": -0.5798309810324298
+    },
+    "2026-02-01": {
+      "n": 78,
+      "gross": 0.31750663925671163,
+      "net": 0.017004871989841377,
+      "stress": -0.2825980864018428
+    },
+    "2026-03-01": {
+      "n": 72,
+      "gross": -0.0016848167019950203,
+      "net": -0.30123044381122593,
+      "stress": -0.5998801218862195
+    },
+    "2026-04-01": {
+      "n": 37,
+      "gross": -0.018910709759431918,
+      "net": -0.31840473658990953,
+      "stress": -0.6170029687239724
+    },
+    "2026-05-01": {
+      "n": 16,
+      "gross": -0.08449660595647585,
+      "net": -0.3837941697928504,
+      "stress": -0.6821965265589189
+    },
+    "2026-06-01": {
+      "n": 66,
+      "gross": 0.026126951145013982,
+      "net": -0.2735019863022513,
+      "stress": -0.5722347255318156
+    },
+    "2026-07-01": {
+      "n": 34,
+      "gross": 0.3627508746154832,
+      "net": 0.062113577936653674,
+      "stress": -0.23762450449486613
+    },
+    "2026-08-01": {
+      "n": 14,
+      "gross": -0.3554149131078686,
+      "net": -0.6539009393292121,
+      "stress": -0.951494185811101
+    },
+    "2026-09-01": {
+      "n": 40,
+      "gross": -0.011701937362665338,
+      "net": -0.3112175581194418,
+      "stress": -0.6098373195917912
+    },
+    "2026-10-01": {
+      "n": 26,
+      "gross": 0.3844687955419185,
+      "net": 0.0837664426845801,
+      "stress": -0.21603650134067687
+    },
+    "2026-11-01": {
+      "n": 12,
+      "gross": 0.13164625456064116,
+      "net": -0.16829876667119512,
+      "stress": -0.4673466442702196
+    },
+    "2026-12-01": {
+      "n": 27,
+      "gross": 0.12326361080810717,
+      "net": -0.17665630015786743,
+      "stress": -0.47567914259651656
+    }
+  },
+  "data": [
+    {
+      "day": "2025-03-01",
+      "allRows": 21735,
+      "selected": 6273,
+      "maxSilenceSec": 306.150523,
+      "delayMs": [
+        38.698,
+        287.178,
+        513.6345999999999,
+        696.933
+      ]
+    },
+    {
+      "day": "2025-04-01",
+      "allRows": 26151,
+      "selected": 5872,
+      "maxSilenceSec": 228.152323,
+      "delayMs": [
+        39.275,
+        295.1965,
+        520.7904,
+        2025.784
+      ]
+    },
+    {
+      "day": "2025-05-01",
+      "allRows": 20652,
+      "selected": 5179,
+      "maxSilenceSec": 210.515775,
+      "delayMs": [
+        37.928,
+        284.985,
+        513.4127,
+        561.726
+      ]
+    },
+    {
+      "day": "2025-06-01",
+      "allRows": 22687,
+      "selected": 4339,
+      "maxSilenceSec": 289.002578,
+      "delayMs": [
+        43.494,
+        298.906,
+        521.2112999999999,
+        586.207
+      ]
+    },
+    {
+      "day": "2025-07-01",
+      "allRows": 28340,
+      "selected": 5550,
+      "maxSilenceSec": 203.317699,
+      "delayMs": [
+        38.767,
+        289.278,
+        513.098,
+        541.273
+      ]
+    },
+    {
+      "day": "2025-08-01",
+      "allRows": 76399,
+      "selected": 27910,
+      "maxSilenceSec": 217.305623,
+      "delayMs": [
+        38.142,
+        289.5025,
+        517.9955,
+        631.75
+      ]
+    },
+    {
+      "day": "2025-09-01",
+      "allRows": 50691,
+      "selected": 12841,
+      "maxSilenceSec": 167.500481,
+      "delayMs": [
+        44.139,
+        296.729,
+        520.092,
+        677.107
+      ]
+    },
+    {
+      "day": "2025-10-01",
+      "allRows": 30264,
+      "selected": 6597,
+      "maxSilenceSec": 136.500529,
+      "delayMs": [
+        39.151,
+        290.722,
+        516.6224,
+        1808.179
+      ]
+    },
+    {
+      "day": "2025-11-01",
+      "allRows": 17628,
+      "selected": 1084,
+      "maxSilenceSec": 206.493439,
+      "delayMs": [
+        41.169,
+        299.201,
+        516.43395,
+        636.253
+      ]
+    },
+    {
+      "day": "2025-12-01",
+      "allRows": 67905,
+      "selected": 20646,
+      "maxSilenceSec": 164.385944,
+      "delayMs": [
+        44.689,
+        297.80899999999997,
+        525.80275,
+        1217.734
+      ]
+    },
+    {
+      "day": "2026-01-01",
+      "allRows": 21111,
+      "selected": 1059,
+      "maxSilenceSec": 226.000674,
+      "delayMs": [
+        44.104,
+        308.626,
+        524.6442,
+        670.525
+      ]
+    },
+    {
+      "day": "2026-02-01",
+      "allRows": 26745,
+      "selected": 8883,
+      "maxSilenceSec": 225.618591,
+      "delayMs": [
+        38.263,
+        290.288,
+        517.7284,
+        550.738
+      ]
+    },
+    {
+      "day": "2026-03-01",
+      "allRows": 15866,
+      "selected": 6173,
+      "maxSilenceSec": 497.342633,
+      "delayMs": [
+        38.141,
+        293.511,
+        522.4598,
+        3172.789
+      ]
+    },
+    {
+      "day": "2026-04-01",
+      "allRows": 23762,
+      "selected": 3837,
+      "maxSilenceSec": 310.317625,
+      "delayMs": [
+        38.87,
+        297.367,
+        519.2146,
+        7439.069
+      ]
+    },
+    {
+      "day": "2026-05-01",
+      "allRows": 14419,
+      "selected": 2767,
+      "maxSilenceSec": 257.537888,
+      "delayMs": [
+        39.154,
+        296.952,
+        514.2511000000001,
+        818.885
+      ]
+    },
+    {
+      "day": "2026-06-01",
+      "allRows": 31711,
+      "selected": 6157,
+      "maxSilenceSec": 190.225001,
+      "delayMs": [
+        39.4,
+        301.057,
+        528.1632,
+        1557.787
+      ]
+    },
+    {
+      "day": "2026-07-01",
+      "allRows": 25165,
+      "selected": 5283,
+      "maxSilenceSec": 219.301502,
+      "delayMs": [
+        37.935,
+        306.738,
+        539.7175999999998,
+        2189.619
+      ]
+    },
+    {
+      "day": "2026-08-01",
+      "allRows": 11932,
+      "selected": 2137,
+      "maxSilenceSec": 453.500051,
+      "delayMs": [
+        40.203,
+        306.465,
+        524.0849999999999,
+        718.208
+      ]
+    },
+    {
+      "day": "2026-09-01",
+      "allRows": 14959,
+      "selected": 2855,
+      "maxSilenceSec": 260.326981,
+      "delayMs": [
+        38.096,
+        292.182,
+        519.1247,
+        1197.348
+      ]
+    },
+    {
+      "day": "2026-10-01",
+      "allRows": 11785,
+      "selected": 1393,
+      "maxSilenceSec": 381.116658,
+      "delayMs": [
+        38.879,
+        291.356,
+        513.1591999999999,
+        539.279
+      ]
+    },
+    {
+      "day": "2026-11-01",
+      "allRows": 8656,
+      "selected": 994,
+      "maxSilenceSec": 500.564248,
+      "delayMs": [
+        38.018,
+        287.601,
+        514.73725,
+        543.012
+      ]
+    },
+    {
+      "day": "2026-12-01",
+      "allRows": 15287,
+      "selected": 2640,
+      "maxSilenceSec": 221.394458,
+      "delayMs": [
+        6.415,
+        260.725,
+        486.7856,
+        1222.987
+      ]
+    }
+  ],
+  "delayMs": [
+    6.415,
+    293.461,
+    520.1802,
+    7439.069
+  ],
+  "allRows": 583850,
+  "selected": 140469,
+  "hashes": {
+    "2025-03-01.csv.gz": "a66d91f5bcab01bb8386caeec9b731a1fd14a768174f554810d5d63897fc4813",
+    "BTCUSDT-1m-2025-03-01.zip": "9315b8cb1fbc7205b3ef91e4f54cf44d57aa69e58df10e77e9a1f9004cdb5f0a",
+    "ETHUSDT-1m-2025-03-01.zip": "6bf33a9c2b225a10ea2fbd124c3435b489a38386de17509ed51d4de84b84bcee",
+    "SOLUSDT-1m-2025-03-01.zip": "ea5f526b7a60b5a65eae4a6a25d4ef69ad945508bfd987b25cf980f04e953c3c",
+    "XRPUSDT-1m-2025-03-01.zip": "a56fb3f77f2c97e51e66f240c3306410a350672c061cdc53fee100c3a3c1ebee",
+    "DOGEUSDT-1m-2025-03-01.zip": "5890b95fc69c1b2ff4bb9b7d0c5a8af15e7d007857c6eb08fc95dc257e970400",
+    "BNBUSDT-1m-2025-03-01.zip": "f42319471d83d104d6cd6c6fd3b1f9be393175c678df7d79866ee40fb09c1441",
+    "LINKUSDT-1m-2025-03-01.zip": "e460a977490fab1f508d797531972aef7fffc6037025f08c48e5a47386a06339",
+    "ADAUSDT-1m-2025-03-01.zip": "46579bee8b404e474deda6b9d595f89b6dacf7d14af5b8514cc04f8a6c75a3e4",
+    "AVAXUSDT-1m-2025-03-01.zip": "05acaa185b9cacf5c880c81db969c804cd786539bb0e05ba490df67c380529d8",
+    "DOTUSDT-1m-2025-03-01.zip": "917b2cc73f694aebba829f430cb3ab03bd00709eadddd850b8f0570143bc520e",
+    "2025-04-01.csv.gz": "14f55b18e8d2e51e1e01e87ca89512d1efcbc917e20e51e42a4df1240e6681f3",
+    "BTCUSDT-1m-2025-04-01.zip": "79531457feb5d54e4c82df9af3346eed7953a7cb9fef4e6ce44c32b1387e2d30",
+    "ETHUSDT-1m-2025-04-01.zip": "bf8b6af8b01603c270794bca76e975d65352bcb6d63d5fc5ffce4833bb23c07e",
+    "SOLUSDT-1m-2025-04-01.zip": "918f26f49fe3d2bad694073621550e8e56054c1a9cc1f84f5562fe17f9fdf20f",
+    "XRPUSDT-1m-2025-04-01.zip": "2dd6a2d6d751bd769a0aa1e73adf698174fd228041df78c506dbb0c43419d543",
+    "DOGEUSDT-1m-2025-04-01.zip": "3e8db5ce36931d9ab4990d78c3b61fe62361bbab7bed1965c57abde7e10b572c",
+    "BNBUSDT-1m-2025-04-01.zip": "831e6ed0bf9e30edd9cbe158e23e5a6f07581204cb04fd42d5b0fba70dd6b0c0",
+    "LINKUSDT-1m-2025-04-01.zip": "2083599d203a5f4708e944e454fadd70ad99997bfeab4e2600d63a5b745711cc",
+    "ADAUSDT-1m-2025-04-01.zip": "53b0df4f34523f988f8eb375725881e23f79e0bbaad16eac32cc3b5fe406b17c",
+    "AVAXUSDT-1m-2025-04-01.zip": "aae65b5bfc9497d87b2649bd5dd1d7f60a69d9cc83744585411ec4c3dc0920f0",
+    "DOTUSDT-1m-2025-04-01.zip": "05d07d8ac83a392cccc492dbfb9c3485308cfeef4573a74482f899800035f61b",
+    "2025-05-01.csv.gz": "c018f603323790b53125b0df61745fd02bdbecde38923546a13bfd4bbd11bd5e",
+    "BTCUSDT-1m-2025-05-01.zip": "83cec8ffab16b7d82ddf584f726cf7983471256054bffc4ef3b81be09a6cef18",
+    "ETHUSDT-1m-2025-05-01.zip": "18c347b67b7237c40936e7360665f2c49fe050014780c67973ec7f4c8f0f33d9",
+    "SOLUSDT-1m-2025-05-01.zip": "ccef7f145706f9c25a03fa58dc8cccc0a59280cfd5ba5d17b87f02f0b7ad2af3",
+    "XRPUSDT-1m-2025-05-01.zip": "bab857cfd38ea6f5a2a24bdec4fbcb8135c11c386b7425ae10e7730d37f04ea6",
+    "DOGEUSDT-1m-2025-05-01.zip": "d5a45ca7e7940e63f1e3c8cf5d95a3571c125f4917ba45b6850b24ae521c4a37",
+    "BNBUSDT-1m-2025-05-01.zip": "57259540692bba2bacdbbe719be1c9579902cd51c833a858d8824a4404ef9242",
+    "LINKUSDT-1m-2025-05-01.zip": "5f36bf146fd652726f70994f185eeba591adf63eb15d4e49dc0df33c2e88e105",
+    "ADAUSDT-1m-2025-05-01.zip": "25c2696694d149ed88575fdb2748f31a5ebc7e6f4cc143cb32629ec5cdba7df9",
+    "AVAXUSDT-1m-2025-05-01.zip": "5cea016e5470c0ee1afce0b6d16cc8d3fc7f3d670c1548770e4bf1a9294adb6b",
+    "DOTUSDT-1m-2025-05-01.zip": "55b3eda31cee2fea581e445f1aa7fbd81e80e7edc7a0de3cc384a195d03f0b6f",
+    "2025-06-01.csv.gz": "21848f73d5e00a8e85bc8e0fd52d6adf102b22a1b969f0e9b185a8ef917a982a",
+    "BTCUSDT-1m-2025-06-01.zip": "0c891e3393396cf86a967b3faae27215ae3a99aa2942ffd7e4b15e1aaabd94cb",
+    "ETHUSDT-1m-2025-06-01.zip": "7e7ccb415c397fbf78493647cb30e541a6fd3385eefd6e239768c609891f23d9",
+    "SOLUSDT-1m-2025-06-01.zip": "fd64017de5bc648bbfb7eb04539d8abd1d25dfc491d898612632a72680aabcdb",
+    "XRPUSDT-1m-2025-06-01.zip": "a4cb5e477410f0390c9e5c579f70e1151335901b9e73656288ebeecf6c04629b",
+    "DOGEUSDT-1m-2025-06-01.zip": "042f6b29866299ca7e8e615d37b6959fd7b53968c355062e22d36cc4411c2ab6",
+    "BNBUSDT-1m-2025-06-01.zip": "1aae1dc8a3c4ad61077d53794ddc9932e17ac7b7e2a22d79fb60ef09a397b8e2",
+    "LINKUSDT-1m-2025-06-01.zip": "ddd75ccdcfd331dad82c374325dfcb00b7983219a9439134fade72a66df11a66",
+    "ADAUSDT-1m-2025-06-01.zip": "f803ca4efb7bbbf680ed13f1888f46a7ee377d6cd892ce419880b0f938446005",
+    "AVAXUSDT-1m-2025-06-01.zip": "27b344456345c9af5b47feff12b7ec39ea040f9859005aeea83440c670183ba3",
+    "DOTUSDT-1m-2025-06-01.zip": "83f835530059c1e691597ae41fd6cf2793c6255cbe583d918a5c1ceff401953c",
+    "2025-07-01.csv.gz": "2b3bac55d64617d8c5d6bfb9ab029001dfd189d01508db891a843612fa351c64",
+    "BTCUSDT-1m-2025-07-01.zip": "a5186e11cd6d0287fdced9419a031fde56c70c74946dd7668ca59c4917d714e5",
+    "ETHUSDT-1m-2025-07-01.zip": "2faba60ab22306886cfe44b7ed4b49e12e0cc930d1bb8a0d5f8d0664bc68c72c",
+    "SOLUSDT-1m-2025-07-01.zip": "9dccb1cf51e28331e11ad0829fb2185ae1e9034aa01a25ef2be5ad17be521c4e",
+    "XRPUSDT-1m-2025-07-01.zip": "d4a3f60e2e66f7df6dd24d75c8519912309c59163039c3563de1843798bc0fdd",
+    "DOGEUSDT-1m-2025-07-01.zip": "844816c3c84173fec1ed4e05840cab14a5f7fbfb95e929a0d7afb94799387ba7",
+    "BNBUSDT-1m-2025-07-01.zip": "0fb345d911bb78a04a51a4c321651ff60cbfadc4220f5c35f93a075aeab0d918",
+    "LINKUSDT-1m-2025-07-01.zip": "552d7c96f3fd487b1d2f2de12b72ea44b3f858b2288e12c6cb5ddae574c36117",
+    "ADAUSDT-1m-2025-07-01.zip": "2bb3020a86299dda9147593aace20c92f0a01f5f5f02478c2501475be18d47ce",
+    "AVAXUSDT-1m-2025-07-01.zip": "7a9d49bbbdf1e8a8a56f7628e1c6ea010a3e218cd9d9b1d45ba83402ebcdc440",
+    "DOTUSDT-1m-2025-07-01.zip": "2c4207c79ad1b860f6cfcb7b8007ec4d2d7ec5554317dd4ad50d505f60673b78",
+    "2025-08-01.csv.gz": "5c1bde4fa77d68c326008dca70751f22f5b5ae241684f62760484bc917c3b173",
+    "BTCUSDT-1m-2025-08-01.zip": "78b049a7e752f4ff94b2a4e7c6bdb088337b0d724a5ccdba1d007fc6559f4c40",
+    "ETHUSDT-1m-2025-08-01.zip": "590112cf18df98eec9c31db6dc72efb6a6e7dc80b54638d63aba33c10961a895",
+    "SOLUSDT-1m-2025-08-01.zip": "9889d865da96627cdf0cac75d7a3c42f44d654dfe563c735c92f067165b56c99",
+    "XRPUSDT-1m-2025-08-01.zip": "e51cee43a1f32ea94fdffea5c73dc21ac33a767080aea5526ae1aad59af46bd4",
+    "DOGEUSDT-1m-2025-08-01.zip": "3c68feaaed075a5ed82df6e738fb46cba50b7ebaffa466a53eb8d1a5a905fe87",
+    "BNBUSDT-1m-2025-08-01.zip": "a41921f13d9c0c03556fba65ecea6d9fb24cfb2cd91cc355cdabf343d58996c1",
+    "LINKUSDT-1m-2025-08-01.zip": "9700c4ef869833efb54d7a0157f09e97bd9e28c79cc4bbfdba384b5336268de6",
+    "ADAUSDT-1m-2025-08-01.zip": "257962b0bf855b416cc4a64cef820e452a93e8740a9451b78b557a2e40b4ec95",
+    "AVAXUSDT-1m-2025-08-01.zip": "ed67defec61526285f7bf9db13c256b10bb0954e91f16fee7ffc5fcab558a3e6",
+    "DOTUSDT-1m-2025-08-01.zip": "19bcd0c91e30281157367896e3923e87a44fa85c6bfdf2b95e27274872ea8480",
+    "2025-09-01.csv.gz": "68defef643446aeb9fed9b9d7ce3157930c039a8cc419ae2ca56b1e5f394e51a",
+    "BTCUSDT-1m-2025-09-01.zip": "97d4542f81d292a532fd18d24d17ff4e7f198f86cb9f134fdd025807f371af2a",
+    "ETHUSDT-1m-2025-09-01.zip": "777382f6185f3dbd6c2bece4ad37e6cf27e02e1742c4731aeca55ae3e61674f0",
+    "SOLUSDT-1m-2025-09-01.zip": "6eee500ea03701f402e883dc4b879a63a4aac229f0732e729a532f4cd55b42f3",
+    "XRPUSDT-1m-2025-09-01.zip": "7e5e7dd500220689eae50b2e13dc2bbb15bd3a29879e6d59f6f43ccaefa0308d",
+    "DOGEUSDT-1m-2025-09-01.zip": "2347c75e0a7fa9f3b1f6b24f7d76b19ace6aaead2ddd3303bd8f827383617c72",
+    "BNBUSDT-1m-2025-09-01.zip": "7a1ed85ce72f6b78110f691895f00ac1e4fc38cfd3f8a9cc1d9006a7585cf4f7",
+    "LINKUSDT-1m-2025-09-01.zip": "bc374b4a25d177d5afc9a499c3d05a48aeef735be99350ab00e0b7371d51aacc",
+    "ADAUSDT-1m-2025-09-01.zip": "89ea1cdb68345bfc0ee58737822eb7d22cb75b294fe7e220ed5758ca0c92302b",
+    "AVAXUSDT-1m-2025-09-01.zip": "08df88551fd6bc5c0a073c09d96067ebed02673b1c546dfed36f42a80f6e653f",
+    "DOTUSDT-1m-2025-09-01.zip": "c5233db52db4fcfb82097d604a02eed6f0c8996faad2b355adf311d41ed10b68",
+    "2025-10-01.csv.gz": "730fc6ed950ba9e5c79daf7eeacad426bdd6c2b573e6a50580a01fae5513cdd8",
+    "BTCUSDT-1m-2025-10-01.zip": "ac1448b3a5980e992562f5d56afe446f56962d7adbee4923af0f26c747868e88",
+    "ETHUSDT-1m-2025-10-01.zip": "fca71265de43ff0be37d0e70de9a844a2b2b729a58bafcf145b1a0d34c1efefa",
+    "SOLUSDT-1m-2025-10-01.zip": "46717a6439a7f494ca19d13f5b26ad604e7a2825f2171424b56f66b0c1444683",
+    "XRPUSDT-1m-2025-10-01.zip": "bdd5474840cd938054d470613d2c2261b72e3c332e3fd855ce88febf1fb4c5af",
+    "DOGEUSDT-1m-2025-10-01.zip": "a37bd890f4cbc6188926667a8c624681e9b0e23fd1f2d11fdbd3c1aa5b3e023c",
+    "BNBUSDT-1m-2025-10-01.zip": "e1e1ce755d3ee8fe98574c336ecbce5b39d72be2f7196b4ebf0b995ae2e0268e",
+    "LINKUSDT-1m-2025-10-01.zip": "0e5579c7e8fd4770a9d82e754f2c00a8ec42d923c3ca86b06e74d5b289dd08f7",
+    "ADAUSDT-1m-2025-10-01.zip": "d0764f59beee69f6e27015399bbd58639257cc82d4f11023cc062ee747be2d75",
+    "AVAXUSDT-1m-2025-10-01.zip": "e4fbc87f93026155d5ed11284260873e5535819d670f6b5bab4cc73dd2a45fbf",
+    "DOTUSDT-1m-2025-10-01.zip": "d8ca1d8d48e67b41165c3f823e59112f13a8d7c12848c00066cfef0f4045a582",
+    "2025-11-01.csv.gz": "bc4b2edb776897f48de96d3f3805277e5a9f46c27b22b278e1c0093be19b1243",
+    "BTCUSDT-1m-2025-11-01.zip": "bfeaef2c0ed1104b3d5aa416ac6c1a76b919b3a468fe2694ed26c1cf6a9b8824",
+    "ETHUSDT-1m-2025-11-01.zip": "142f6e81b2080e9ac0fa1934bfc8a1aa769f021868b4b8fe831ef4538216ad2e",
+    "SOLUSDT-1m-2025-11-01.zip": "75f690cbe51522379a1b668ea3a90a53a873ac12795572a109fb8e7a596925d9",
+    "XRPUSDT-1m-2025-11-01.zip": "cbe834d1c2253f5126706bb3cc74b74b6b67ee65b3b812a0cec6d02d7f31887e",
+    "DOGEUSDT-1m-2025-11-01.zip": "53e91095aef168c89570b861dffbc9046e77a9b236376a58e253232c327a2c22",
+    "BNBUSDT-1m-2025-11-01.zip": "1770c30cc6a5f236fe91b44cdb144507f5caf5dfa8b385044e4a062eb52d811f",
+    "LINKUSDT-1m-2025-11-01.zip": "f5df5ab85cbae4e79198c53865746d7c5f5ca232118e91b401648ce91fb84d38",
+    "ADAUSDT-1m-2025-11-01.zip": "e40328093428d1df6cf70d46630f3c7b250149c584fc54e3b7477592de910237",
+    "AVAXUSDT-1m-2025-11-01.zip": "4f7341ebdc84f481117d62c61ce9f7f8322942cc1cf3b8b20ec21c3c3d538422",
+    "DOTUSDT-1m-2025-11-01.zip": "7421a81312eb94eb3cce478d5fd923843f3c7f47ce4fa1be6421b2417d769cae",
+    "2025-12-01.csv.gz": "9302d38eb785c422a3337584b57afb5a3ad5b3349d7ade8afa99c41a15da44d2",
+    "BTCUSDT-1m-2025-12-01.zip": "cda08bfa0f7831c02a5fc78969ee3a6f9557d131966b1e1c18a3e0c3316b3d64",
+    "ETHUSDT-1m-2025-12-01.zip": "ac326257086b4c6cd774750d28e619bddb4b26619c2ff46dbbecfb9118af7082",
+    "SOLUSDT-1m-2025-12-01.zip": "1f9ddcbf6f353736d138abe15ca78c642c3f8bb4ca043bfa8e7e392c16aaa492",
+    "XRPUSDT-1m-2025-12-01.zip": "351fafb785699067b0cdc71b3cd834f5bdfca38ce03dfc2a45abb49f1ceed14b",
+    "DOGEUSDT-1m-2025-12-01.zip": "db780228d1535c6d0c82a5dfdf42b3ae3fd0c90f4487d810db21a30eb5b0de6a",
+    "BNBUSDT-1m-2025-12-01.zip": "669607b6bac8d0413eff7f9c618c4355e6b215c223b57fc0f2ce4db1cd1289df",
+    "LINKUSDT-1m-2025-12-01.zip": "8733cfcfe7f667275442c81338ea4f47502fa674c07127414809a589b6cf6ddf",
+    "ADAUSDT-1m-2025-12-01.zip": "44235bfe71a7e3e96f8b72a97652f7587f8dee9ccb61d6fe01f2c990bbbc83e8",
+    "AVAXUSDT-1m-2025-12-01.zip": "d1236280b535314ef869ff5e6c68241190e96390855bc59f892addbc4fa40dc2",
+    "DOTUSDT-1m-2025-12-01.zip": "1c0daf94c945afbcecac05702566732bc9e3c7723d0a6ef317e5b22dfa6ca41c",
+    "2026-01-01.csv.gz": "8f09616c4bc9a5b9e6faca4b878950331944adc6f5082c4eec75d82ff53ee2a6",
+    "BTCUSDT-1m-2026-01-01.zip": "5065b4a0412fcf952a1384a140217e3ec4f0497edc5528289f198589d0736a17",
+    "ETHUSDT-1m-2026-01-01.zip": "6ef6538cd539d2d0606e18f16174e5bc6dfd0339d0f630d350e65fdc6ed763d9",
+    "SOLUSDT-1m-2026-01-01.zip": "de85d100d5f9585f749e949e2af2289a2bdc36a70f65996614bfca8cc7575afe",
+    "XRPUSDT-1m-2026-01-01.zip": "0c2ae96c56651dede1551f41f4bc5a7d4bff02c3062b99d3b95fdbec3ffcb51f",
+    "DOGEUSDT-1m-2026-01-01.zip": "23d475d4f792f112f5c0068e70f6d5de8184fa53fda596b6ca1f9e5a84a15008",
+    "BNBUSDT-1m-2026-01-01.zip": "537d2f2de60ce548f3099ab78a56d99696a4c44430d4b26c52144d4b8ae1d361",
+    "LINKUSDT-1m-2026-01-01.zip": "06b6225eee1d36dc8b15f26b4d73dcc45ad86b7e07dfd5622e0b654fc02fdf8e",
+    "ADAUSDT-1m-2026-01-01.zip": "653ca58c031a06f5f024331eaa7b4db24e67fdadef6183515772e1186accdcc3",
+    "AVAXUSDT-1m-2026-01-01.zip": "a4c6c5cb597a37bc581eaa8cf1e9e47277ece2f13cfb4e59b4c8bb715328ca7e",
+    "DOTUSDT-1m-2026-01-01.zip": "663074da68b99e147d45f5d78b05414dabcba999eb1f37d8fac81ff6c74582aa",
+    "2026-02-01.csv.gz": "cda77f519e5dff7f58cc50efa116621dc16aa4753ade67f84a822c4d83cdebaa",
+    "BTCUSDT-1m-2026-02-01.zip": "be58bceed48ab4b46b4d23f4332cb51095043a21b462984e6e3a219634a0cdfe",
+    "ETHUSDT-1m-2026-02-01.zip": "405e364162e80e4d7a78e9c0a6de7a789e31987791ab32200f4d4c86f3736c89",
+    "SOLUSDT-1m-2026-02-01.zip": "dd10dcf600f473f7b5eab21907418fe5298c582e4d9c74f26b489b4722e677e7",
+    "XRPUSDT-1m-2026-02-01.zip": "cd4c6103ef8fa894fd6efb46c0c930aff3e09789f20172349c70797bbe0531a6",
+    "DOGEUSDT-1m-2026-02-01.zip": "dc44b9788feb19bbac376af88451fe71200cbfca7e9eca2f2883bcdffd8e14de",
+    "BNBUSDT-1m-2026-02-01.zip": "efb060dc25b49dd6d2c44e1ff7bfc6255a65dc60a599052dc1a4b8abd084967d",
+    "LINKUSDT-1m-2026-02-01.zip": "03d3122620e0a4a2c6a0cfef356cf8cf98fa4e90dab29145bed9ee3cb7a5dab4",
+    "ADAUSDT-1m-2026-02-01.zip": "9105f5853f51c74e443ec91efbf623794fff0b202dd26c6a29e9c238ae894297",
+    "AVAXUSDT-1m-2026-02-01.zip": "5a3ff93e150b738d9be0dd196cd127258489054b8cee9cf60dbfa8cdbaff5d21",
+    "DOTUSDT-1m-2026-02-01.zip": "18689b99f7344ba8531cd60ca6a5fef2342bc1650402b945e6c023df1421c0f2",
+    "2026-03-01.csv.gz": "e07b108a9bf361e6a1717daf2b7c0fe1f1deebd492be89faf92e50c216b90c3a",
+    "BTCUSDT-1m-2026-03-01.zip": "111090444d473f89649a90922ecd9dd3295371eed3c59bdeadb3b685cc55b4fd",
+    "ETHUSDT-1m-2026-03-01.zip": "4ccd316e1342d00bee15d58e98ace42f4eb83ac7673504a0625b48cd827649b1",
+    "SOLUSDT-1m-2026-03-01.zip": "93ec88135c261e1033a23e9cdecc7e7ab543892669c82d7419edc0d7711cd2c9",
+    "XRPUSDT-1m-2026-03-01.zip": "bf7481985c29e2ee810037d6478ac6f56293df74a2496099a289cbb795019f6a",
+    "DOGEUSDT-1m-2026-03-01.zip": "b53959ffcdefb6358843e5fd26064542de1b8d505428271a3e626a9e2bed2a10",
+    "BNBUSDT-1m-2026-03-01.zip": "2fd6c7faa8db94a0fe91517d2e64731095ea594abb5b60eb92c5f22b162f4a40",
+    "LINKUSDT-1m-2026-03-01.zip": "ca14b75c352be9c615d9408c02a6144f08c16f3b14a9755ccaa3c1c8e8c76401",
+    "ADAUSDT-1m-2026-03-01.zip": "c55c287175b7880b3764f850930c4b8e2a1465c09547617e09b376998caa8be2",
+    "AVAXUSDT-1m-2026-03-01.zip": "9a9ae068e39c2517f4c78d1f5ceb1b577163b48d07a692c80a2327b6fd1a9158",
+    "DOTUSDT-1m-2026-03-01.zip": "43a114f5d1626a50791c796e62454594b5304c0e25d78b54fe6f5c6d2e5ea310",
+    "2026-04-01.csv.gz": "4d5f25406145c8e9e9782f8aa006751c6b18ba2f541021098d75c9edb91eed5d",
+    "BTCUSDT-1m-2026-04-01.zip": "e1413ca24a9feab945ec9af0f584f6fce275e907b568c33100e487f9afd87627",
+    "ETHUSDT-1m-2026-04-01.zip": "833824aafed1a25f585f7bb4df8da027e9013a1934d26df3ebcdc445b27c7da3",
+    "SOLUSDT-1m-2026-04-01.zip": "46df7dfdba2b3afddf3f622034e98530cc15b8da5b3062d1b5c3056f5a3539e2",
+    "XRPUSDT-1m-2026-04-01.zip": "c60eac019900e88781e540a359131221e863d2d7df3e195cb07e3c19b9b5cbcc",
+    "DOGEUSDT-1m-2026-04-01.zip": "4721db5c9fb69e204af0637283dc6edc85ad5df4281f3a21a892673538afd147",
+    "BNBUSDT-1m-2026-04-01.zip": "3c915d09e1acab3e7e02b8d9de1a6bf520050205140b85d5fc3f88502a8f5053",
+    "LINKUSDT-1m-2026-04-01.zip": "e939d92f166ebe7d788dcc246f02dc398615a61c3adcb21b52e5273657212b81",
+    "ADAUSDT-1m-2026-04-01.zip": "12cf911c43dbaa0c6cbc5b23a86f1243ff3396704aab49c3ad788234e4351b62",
+    "AVAXUSDT-1m-2026-04-01.zip": "1e738f670e2769cc6f90cc5c7e218b0c38bd0fe207e61ac155165570b71b8d46",
+    "DOTUSDT-1m-2026-04-01.zip": "28edd5d762e82e899602e61a37f94e395ec834a41ccd924de97dbf6170552cdc",
+    "2026-05-01.csv.gz": "20f9ddd8787c4833c49a399de47ef4d7419b0f9c7a9c0cac0da648e3a6d090c3",
+    "BTCUSDT-1m-2026-05-01.zip": "792fd35942e8610cc3514df9dc36358ff5acaf068d8dc00c6e5446f018b8e504",
+    "ETHUSDT-1m-2026-05-01.zip": "db16592af2708640163f381b6e611330bc8ed01b0c63eaf7076f701937704569",
+    "SOLUSDT-1m-2026-05-01.zip": "b0859500fe3712b48ca03ce5a77ed3958a6cc26edd7ff861901a0337c03dd05b",
+    "XRPUSDT-1m-2026-05-01.zip": "cd0959cf6f5c05880fac146c45653622e1aa0f57c9c68b3ca08836152dfab8d8",
+    "DOGEUSDT-1m-2026-05-01.zip": "51ddf857b4c2041fa22d40d69042c86d3396908e8c127e3a08e392767444416c",
+    "BNBUSDT-1m-2026-05-01.zip": "bd94debef6532e620270170de6a494c1dcdf1f303b8218fe334549468ae50bcd",
+    "LINKUSDT-1m-2026-05-01.zip": "f2f55ece4f44466bd17b3db5c145e2b486797cea9da8825dea6060807470d4ea",
+    "ADAUSDT-1m-2026-05-01.zip": "21f1ba49d42c52b02052be127c2aa6dd187f9b0aed7e874d3ad4ea323940d028",
+    "AVAXUSDT-1m-2026-05-01.zip": "093b8e1c609727bb975cfa6624c8b0f309ed2a789b60513c99fde2bdece36c58",
+    "DOTUSDT-1m-2026-05-01.zip": "3d996378d413e542a94c6dbf682da33e9969c45cc9d78d493d6bad8105a337ca",
+    "2026-06-01.csv.gz": "f7bcc4c38416264ee824adbb6f5e328483253749fba761eabb5a846a0294adca",
+    "BTCUSDT-1m-2026-06-01.zip": "eb89e1890b446985aae228f332938e66f714cae0e34ae69bc67f92684214669c",
+    "ETHUSDT-1m-2026-06-01.zip": "6b8940f0355de3ac88fdb1105ec043829e6bab5928da4648778b291618410983",
+    "SOLUSDT-1m-2026-06-01.zip": "a8ed8b1b63b629ef8bfecf27674bee4c5b6236aadee90dc2a357c9a169247ad0",
+    "XRPUSDT-1m-2026-06-01.zip": "dc8dbedb46727b02a2db47f0f62595ff1f531f8da0c6a3c2766f56e28b2f7ad3",
+    "DOGEUSDT-1m-2026-06-01.zip": "cbd7019c164c4fcde5a3b7b763a666cff4240f30d6e33543cdbb86a1b921ddbb",
+    "BNBUSDT-1m-2026-06-01.zip": "fc3142d73ef55915c478190715c8357dfd0d38b3a8abaf6259aaafa78ab27f1f",
+    "LINKUSDT-1m-2026-06-01.zip": "8e44e211f3577d842beaaf3ef60bd7767eefa193eb6fb517e46e2a48db11df9e",
+    "ADAUSDT-1m-2026-06-01.zip": "bf2c7f701e413ebf91ff19961c567ddf34413665f22e42192bd0c43c48e2e0a9",
+    "AVAXUSDT-1m-2026-06-01.zip": "1f13cf39f58bf38196ef4ce55426e1d713f4af27ee6ce4bc01f2ef17506d7c96",
+    "DOTUSDT-1m-2026-06-01.zip": "75c32034091505fd7d6f1c75208b9a303cec6a04179b6f8ef7fe72d14637adf4",
+    "2026-07-01.csv.gz": "cf618ef5bbc61f362219b028a2656240d10f62d6a1e58d36519688c7e12aa9c0",
+    "BTCUSDT-1m-2026-07-01.zip": "0eda691583525b9c986d0bd94645c1b72ba04571e16908529aa548f33c0eb9d7",
+    "ETHUSDT-1m-2026-07-01.zip": "7e6d098655b17049bea0d274672b514cbf6f3cdd4043e3a69a8bb9d09e817f37",
+    "SOLUSDT-1m-2026-07-01.zip": "30b746d71bd602c1796baba12ee964f629d269124b3d32d4696597dcf7948af4",
+    "XRPUSDT-1m-2026-07-01.zip": "349c6a8f5f9fbb340935100bffceb82ddd8cb8ad9c45d74b3e83bef7202a5a2c",
+    "DOGEUSDT-1m-2026-07-01.zip": "afc9e077e8d99130b576c2028fe5c784cf2250da291b0a48700de8323369d8a9",
+    "BNBUSDT-1m-2026-07-01.zip": "e84a169316728b35d24d480e997ac9908ff2fd3f2e861e7f8bfa8be59d9d2ee3",
+    "LINKUSDT-1m-2026-07-01.zip": "fb5d00c7dc786af2000d86910a105e46eeadfd2bbadeee81d479fae893ed1f53",
+    "ADAUSDT-1m-2026-07-01.zip": "d23cee2409cea0bc9c9340eb9fa1641067b3a22704136a3733b179fe412fc641",
+    "AVAXUSDT-1m-2026-07-01.zip": "3816f4af3c95d279484c6e04fc38489d6d66dd432afcf455fc3b6ed9ba6959e2",
+    "DOTUSDT-1m-2026-07-01.zip": "a3dd6b1f2186042c2c4776e1e4a830a92a987a7fb6d677ec9f36cc1a1b481b8a",
+    "2026-08-01.csv.gz": "c7e480f16f2a852d36d2df90e8fc486dd0f73f3c7007eea648d89bfababd7928",
+    "BTCUSDT-1m-2026-08-01.zip": "e004538b722b6caf4dcb4f14bd899be6b2b5ace6a7ae486b2b27e27a1e27bae5",
+    "ETHUSDT-1m-2026-08-01.zip": "d7d543adaf4d5401666133eeaf0b9aa0809bb15fa2a9838153a47630948c6c9c",
+    "SOLUSDT-1m-2026-08-01.zip": "bc05089386f5c8d8465c251a7acdb49a258591c30e447f643dab53df45529104",
+    "XRPUSDT-1m-2026-08-01.zip": "a1c25577a4f747bb38f898a0f784e50fea979bf6cf26ffd5997942e7ea9f4395",
+    "DOGEUSDT-1m-2026-08-01.zip": "172f2b0a3de7f87a6929d9cea136106f99dbf5572546379caa541c3a12ba7e56",
+    "BNBUSDT-1m-2026-08-01.zip": "37521a1a020201f26b0cfdcc1e705cb0a0959759104873476b4dcfe566c79d37",
+    "LINKUSDT-1m-2026-08-01.zip": "6b61e8a0cc15272b822bff0b1302d9129df029f1ebd63949ba51151c4e89b61d",
+    "ADAUSDT-1m-2026-08-01.zip": "c72c4ef31296dd1627abcc6f05ce2dd13fbc47378c5fe5fd37de57628dd5f23d",
+    "AVAXUSDT-1m-2026-08-01.zip": "19391615bc8a9e5d6b9239ff328ee25370b4b2b2f2bae02fc7a049ab2f6ba089",
+    "DOTUSDT-1m-2026-08-01.zip": "1732b71503a9dc919561c21c11465f64d3a38ea066c620af6b0ca1624c95b3c3",
+    "2026-09-01.csv.gz": "75c9e12cc79d2c5becdcdb92dc5f381979b2db597c21b59bd6d8ce35b11c5062",
+    "BTCUSDT-1m-2026-09-01.zip": "a71f1d7887a3df468117bd3d7701a9831f43379b37e19cae74f12bd822919464",
+    "ETHUSDT-1m-2026-09-01.zip": "679b07b6cce5dd1ba1fa2fbfddfb9b1bca9dc74748e9373703644fb5a401aea4",
+    "SOLUSDT-1m-2026-09-01.zip": "60b15fee63ef8c5c07e91d72336f609f61c7379bb4a347831a53bd91e68d9c1e",
+    "XRPUSDT-1m-2026-09-01.zip": "084e81647b153fda62ce31c97a75fa77f5253ff0d0da815de11ca77c3dc0d227",
+    "DOGEUSDT-1m-2026-09-01.zip": "99578b50b73bb4c1da239ff83579109144cb52e7dbc6205ee3c296c6c2030a0e",
+    "BNBUSDT-1m-2026-09-01.zip": "34ece1f627729d5163135b6e02c9942a5bc36ce92ed32d0319969c2cd2ca0629",
+    "LINKUSDT-1m-2026-09-01.zip": "5ea5a48ebe843185bf471d610370560d2579faf80f4dd9fda7ffd2966f66e5bf",
+    "ADAUSDT-1m-2026-09-01.zip": "e518e5d9759dd4e9867552da1523ab0b93b22db9805ed4febdc1a330409faf71",
+    "AVAXUSDT-1m-2026-09-01.zip": "df0d9f278b5e7cd1a58f2e0b11c6d99b13c5866e47364c8e5ed90632849f362f",
+    "DOTUSDT-1m-2026-09-01.zip": "082ade87569f7f216c7876a6d4e2df06396623f0a75a83720d594ccc51e63bc4",
+    "2026-10-01.csv.gz": "e236aca7b8e0ba0b32e39779bcf243f08747785c14e6d18539c551f3b4f040b5",
+    "BTCUSDT-1m-2026-10-01.zip": "bec170c60fd2745c9c6e8e9322603899b1dba61c10db4b8be4f07b58dc4683b8",
+    "ETHUSDT-1m-2026-10-01.zip": "4be093b530c52b8251a28303a6c1b1a4301e03d9cbc9fbb8541638cedeedc30f",
+    "SOLUSDT-1m-2026-10-01.zip": "14dc553dcdbfd50b97217bc121e7ce201011d1c8297cdb2605525cc35f7198ce",
+    "XRPUSDT-1m-2026-10-01.zip": "7605c0125415c23605a058d5b968ba2b9997987e6014767641c6e707d7ee9a20",
+    "DOGEUSDT-1m-2026-10-01.zip": "85999f247cc03a9efc8cd538a0102382c1136a63f3268d5e61419d7d72074c79",
+    "BNBUSDT-1m-2026-10-01.zip": "c32a2cc751961d704bc0dc8bc248b3b4110f023166a144866ccd8bfb4d23eb53",
+    "LINKUSDT-1m-2026-10-01.zip": "f44ff965e1faed2cd11bc18cf6bc817e26744becc5e2ba4cc397a9a0af64ff48",
+    "ADAUSDT-1m-2026-10-01.zip": "f0058e6e01875919aa826ae6b376153d982f99e2ca5ff0682643c4c95ac9b064",
+    "AVAXUSDT-1m-2026-10-01.zip": "46796c5770e2987b01a2f6be7b213d28292c97e04e29e8246645018725dbe402",
+    "DOTUSDT-1m-2026-10-01.zip": "ba12b1a1cc8c80e5727384751512276eda02e7c6b7a5a0d4ccf27a00225b01a8",
+    "2026-11-01.csv.gz": "a95ccfd3693ed957d2cc9da82211004f0addc866a1260286f5e43914daa6981c",
+    "BTCUSDT-1m-2026-11-01.zip": "166e586106dda5083a32dbcf68108a80465bea04a60ba05ca3327fab7768a208",
+    "ETHUSDT-1m-2026-11-01.zip": "2a00c3a92769a164d7ecffeffca895bd5d3a06c8ff7059ff6bca0c3ad12e66d8",
+    "SOLUSDT-1m-2026-11-01.zip": "ad6783ee4da06fda1c838283cee51763511522a9017341afe9a3f057d1f97466",
+    "XRPUSDT-1m-2026-11-01.zip": "62340d0cdf479e253f3caee9b70223b8d323d7b6d7743b9a6c6e5e3e33cf9cce",
+    "DOGEUSDT-1m-2026-11-01.zip": "337627f07baa834a46c16ce44a8706d110efddca7ae1fb1ce9f4a2cc465b08f6",
+    "BNBUSDT-1m-2026-11-01.zip": "4ff97cf161fe05aa6ce4bf4507859635f810033b760f051fd925ce80f1680f88",
+    "LINKUSDT-1m-2026-11-01.zip": "d2b25caa60786cc2c0c19a8aae6a4f9cfd68d899356a5389b7440aae31759764",
+    "ADAUSDT-1m-2026-11-01.zip": "8e274ea1fcdccf1defa41b515101d914ef864202d8613d137a62e6743f9e3da0",
+    "AVAXUSDT-1m-2026-11-01.zip": "382e8f3a471d4a9b085ae3f6bae6171e7d14bbe8b69bebff2cb79f4ff97285ab",
+    "DOTUSDT-1m-2026-11-01.zip": "690756b1752e6749cc10e722c5ff1df81d8f5f5df9c5782e0b9808bd6d680b34",
+    "2026-12-01.csv.gz": "c6ed6e203b9984c6c36b052dcd57dc2733316935983967f05430713beab1ced2",
+    "BTCUSDT-1m-2026-12-01.zip": "a5cfcc32116a9f642448b8de20f0862878810deddc610a8d7c9256bf5bbf031c",
+    "ETHUSDT-1m-2026-12-01.zip": "d881d9c9b4a7457dfb8e749e8389125198b505b4e60caac5d47a554f4e9f362a",
+    "SOLUSDT-1m-2026-12-01.zip": "e47fc80f6bc5387b584e91583ce6f9ccf525bb463bd239ab6f09186487bbb82a",
+    "XRPUSDT-1m-2026-12-01.zip": "fb03c4e42aa37768207e17336190858487f1bb5ceb4521f98fe9e6196e95b3e5",
+    "DOGEUSDT-1m-2026-12-01.zip": "2260ab736c98621da9e80db5a23810e903d43a5602b691b90df18507e4f7aa81",
+    "BNBUSDT-1m-2026-12-01.zip": "a25e6ca882f43c3f3cafbd11e5736169270480b7d81f2388b1ddde6e50ffc905",
+    "LINKUSDT-1m-2026-12-01.zip": "fb9eb0f07c8239564cf66383dd21ebb22c0051400bc9a67f1be72bf4dfc921c6",
+    "ADAUSDT-1m-2026-12-01.zip": "ae88ed3c195aad75de8f28c5144239175a940a1a24e990585b22b77076e944c6",
+    "AVAXUSDT-1m-2026-12-01.zip": "4caa455ee0ab82de39e508fe66f830838499d26636ff9210aaf40b4609f843f4",
+    "DOTUSDT-1m-2026-12-01.zip": "474b4e6f60b769f3cc4a3cfae7e5f365eb1c97456748a4fe5d2ee3ec9930ae7a"
+  }
+}
