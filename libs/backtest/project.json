@@ -75,6 +75,8 @@
       "cache": false,
       "options": { "command": "python -B scripts/h22_verify.py" }
     },
+    "h24": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/h24.py"}},
+    "h24-test": {"executor":"nx:run-commands","cache":false,"options":{"command":"python -B scripts/test_h24.py"}},
     "h23-check": {
       "executor": "nx:run-commands",
       "cache": false,
