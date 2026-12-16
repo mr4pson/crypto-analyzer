@@ -11,6 +11,22 @@
       "cache": false,
       "options": { "command": "python -B -m unittest discover -s scripts -p test_h15.py" }
     },
+    "h16-candles": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h16_candles.py" }
+    },
+    "h16-test": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["h16"],
+      "cache": false,
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h16.py" }
+    },
+    "h16": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "python -B scripts/h16.py" }
+    },
     "h15": {
       "executor": "nx:run-commands",
       "cache": false,
