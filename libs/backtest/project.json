@@ -28,6 +28,18 @@
       "cache": false,
       "options": { "command": "python -B -m unittest discover -s scripts -p test_h17.py" }
     },
+    "h18-test": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["h18"],
+      "cache": false,
+      "options": { "command": "python -B -m unittest discover -s scripts -p test_h18.py" }
+    },
+    "h18": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["h16"],
+      "cache": false,
+      "options": { "command": "python -B scripts/h18.py" }
+    },
     "h17": {
       "executor": "nx:run-commands",
       "dependsOn": ["h16"],
